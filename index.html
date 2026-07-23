@@ -1,0 +1,4128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Skill Arsenal — Complete Reference</title>
+    <style>
+      :root {
+        --bg: #f8f7f4;
+        --surface: #fff;
+        --bdr: #e2dfda;
+        --text: #1a1816;
+        --text2: #6b6762;
+        --accent: #d4a043;
+        --accent2: #b8892e;
+        --accent3: #f5e6c8;
+        --danger: #c0392b;
+        --success: #27ae60;
+        --info: #2980b9;
+        --tag-bg: #f0ede8;
+        --shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+        --radius: 8px;
+        --font: 'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;
+        --mono: 'IBM Plex Mono', 'Cascadia Code', 'Fira Code', monospace;
+      }
+      [data-theme='dark'] {
+        --bg: #1a1816;
+        --surface: #2c2924;
+        --bdr: #3d3933;
+        --text: #e8e3dc;
+        --text2: #9e9a94;
+        --accent: #d4a043;
+        --accent2: #e8b44f;
+        --accent3: #3a2e18;
+        --tag-bg: #3d3933;
+        --shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+        font-size: 15px;
+      }
+      body {
+        font-family: var(--font);
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+        display: flex;
+        min-height: 100vh;
+      }
+      a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+      a:hover {
+        color: var(--accent2);
+      }
+      /* Layout */
+      .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: 240px;
+        background: var(--surface);
+        border-right: 1px solid var(--bdr);
+        overflow-y: auto;
+        z-index: 100;
+        padding: 0;
+        transition: transform 0.2s;
+      }
+      .sidebar.hidden {
+        transform: translateX(-240px);
+      }
+      .sidebar-header {
+        padding: 16px 20px;
+        border-bottom: 1px solid var(--bdr);
+      }
+      .sidebar-header h1 {
+        font-size: 1.1rem;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .sidebar-header .count {
+        font-size: 0.75rem;
+        color: var(--text2);
+        margin-top: 2px;
+      }
+      .sidebar-nav {
+        padding: 8px 0;
+      }
+      .nav-cat {
+        display: flex;
+        align-items: center;
+        padding: 6px 20px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--text2);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        cursor: pointer;
+        gap: 6px;
+        user-select: none;
+      }
+      .nav-cat:hover {
+        color: var(--accent);
+      }
+      .nav-cat .badge {
+        margin-left: auto;
+        font-size: 0.65rem;
+        background: var(--tag-bg);
+        padding: 1px 6px;
+        border-radius: 10px;
+      }
+      .nav-cat .collapse-icon {
+        font-size: 0.55rem;
+        color: var(--text2);
+        margin-left: 4px;
+        transition: transform 0.15s;
+      }
+      .nav-cat .collapse-icon.collapsed {
+        transform: rotate(-90deg);
+      }
+      .nav-items {
+        overflow: hidden;
+        transition: max-height 0.2s ease;
+      }
+      .nav-items.collapsed {
+        max-height: 0;
+      }
+      .nav-item {
+        display: block;
+        padding: 5px 20px 5px 28px;
+        font-size: 0.85rem;
+        color: var(--text);
+        cursor: pointer;
+        transition: all 0.1s;
+        border-left: 2px solid transparent;
+      }
+      .nav-item:hover {
+        background: var(--tag-bg);
+        border-left-color: var(--accent);
+      }
+      .nav-item.active {
+        border-left-color: var(--accent);
+        color: var(--accent);
+        font-weight: 500;
+      }
+      .main {
+        flex: 1;
+        margin-left: 240px;
+        min-width: 0;
+        padding: 0;
+        transition: margin 0.2s;
+      }
+      .main.wide {
+        margin-left: 0;
+      }
+      /* Top bar */
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: var(--bg);
+        border-bottom: 1px solid var(--bdr);
+        padding: 12px 24px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .menu-btn {
+        background: none;
+        border: none;
+        color: var(--text);
+        font-size: 1.2rem;
+        cursor: pointer;
+        padding: 4px 8px;
+        border-radius: 4px;
+      }
+      .menu-btn:hover {
+        background: var(--tag-bg);
+      }
+      .search-box {
+        flex: 1;
+        min-width: 140px;
+        position: relative;
+      }
+      .search-box input {
+        width: 100%;
+        padding: 7px 12px 7px 32px;
+        border: 1px solid var(--bdr);
+        border-radius: 20px;
+        background: var(--surface);
+        color: var(--text);
+        font-size: 0.85rem;
+        outline: none;
+      }
+      .search-box input:focus {
+        border-color: var(--accent);
+      }
+      .search-box .icon {
+        position: absolute;
+        left: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--text2);
+        font-size: 0.8rem;
+      }
+      .filter-chips {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .chip {
+        padding: 3px 12px;
+        border-radius: 14px;
+        font-size: 0.75rem;
+        border: 1px solid var(--bdr);
+        background: var(--surface);
+        color: var(--text2);
+        cursor: pointer;
+        transition: all 0.1s;
+        white-space: nowrap;
+      }
+      .chip:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+      .chip.active {
+        background: var(--accent);
+        color: var(--surface);
+        border-color: var(--accent);
+      }
+      .chip-sep {
+        width: 1px; height: 18px; background: var(--bdr); margin: 0 4px; flex-shrink: 0;
+      }
+      .toggle-btn {
+        background: none;
+        border: 1px solid var(--bdr);
+        color: var(--text2);
+        padding: 4px 10px;
+        border-radius: 14px;
+        font-size: 0.75rem;
+        cursor: pointer;
+      }
+      .toggle-btn:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+      /* Content */
+      .content {
+        padding: 24px;
+        max-width: 1400px;
+      }
+      .tab-bar {
+        display: flex;
+        gap: 4px;
+        margin-bottom: 20px;
+        border-bottom: 1px solid var(--bdr);
+      }
+      .tab {
+        padding: 8px 18px;
+        font-size: 0.85rem;
+        font-weight: 500;
+        color: var(--text2);
+        cursor: pointer;
+        border-bottom: 2px solid transparent;
+        transition: all 0.1s;
+      }
+      .tab:hover {
+        color: var(--text);
+      }
+      .tab.active {
+        color: var(--accent);
+        border-bottom-color: var(--accent);
+      }
+      .tab-content {
+        display: none;
+      }
+      .tab-content.active {
+        display: block;
+      }
+      /* Section */
+      .section {
+        margin-bottom: 28px;
+      }
+      .section-title {
+        font-size: 1.05rem;
+        font-weight: 600;
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .section-title .cat-count {
+        font-size: 0.75rem;
+        color: var(--text2);
+        font-weight: 400;
+      }
+      /* Cards */
+      .card-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 12px;
+        align-items: start;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--bdr);
+        border-radius: var(--radius);
+        overflow: hidden;
+        transition: all 0.15s;
+        cursor: pointer;
+      }
+      .card:hover {
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        border-color: var(--accent);
+      }
+      .card-header {
+        padding: 12px 16px 8px;
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .card-name {
+        font-weight: 600;
+        font-size: 0.9rem;
+      }
+      .card-name .gstack-badge {
+        display: inline-block;
+        font-size: 0.6rem;
+        background: var(--accent3);
+        color: var(--accent);
+        padding: 1px 6px;
+        border-radius: 4px;
+        margin-left: 4px;
+        vertical-align: middle;
+      }
+      .card-name .local-badge {
+        display: inline-block;
+        font-size: 0.6rem;
+        background: var(--tag-bg);
+        color: var(--text2);
+        padding: 1px 6px;
+        border-radius: 4px;
+        margin-left: 4px;
+        vertical-align: middle;
+      }
+      .card-score {
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--accent);
+        white-space: nowrap;
+      }
+      .card-cat {
+        font-size: 0.7rem;
+        color: var(--text2);
+        padding: 0 16px 4px;
+      }
+      .card-desc {
+        padding: 0 16px 8px;
+        font-size: 0.8rem;
+        color: var(--text2);
+        line-height: 1.4;
+      }
+      .card-detail {
+        padding: 0 16px 12px;
+        display: none;
+        font-size: 0.78rem;
+        color: var(--text2);
+        border-top: 1px solid var(--bdr);
+        margin-top: 4px;
+      }
+      .card-detail.open {
+        display: block;
+      }
+      .card-detail table {
+        width: 100%;
+        font-size: 0.75rem;
+        margin-top: 8px;
+      }
+      .card-detail td {
+        padding: 3px 6px;
+        vertical-align: top;
+      }
+      .card-detail td:first-child {
+        font-weight: 500;
+        color: var(--text);
+        white-space: nowrap;
+        width: 90px;
+      }
+      .card-expand {
+        padding: 0 16px 10px;
+        font-size: 0.7rem;
+        color: var(--accent);
+        cursor: pointer;
+      }
+      .card-expand:hover {
+        text-decoration: underline;
+      }
+      /* Tables */
+      .table-wrap {
+        overflow-x: auto;
+        margin-bottom: 16px;
+      }
+      table.comp {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.78rem;
+      }
+      table.comp th,
+      table.comp td {
+        padding: 8px 10px;
+        text-align: left;
+        border-bottom: 1px solid var(--bdr);
+        white-space: nowrap;
+      }
+      table.comp th {
+        background: var(--tag-bg);
+        font-weight: 600;
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+        color: var(--text2);
+        position: sticky;
+        top: 0;
+      }
+      table.comp tr:hover {
+        background: var(--tag-bg);
+      }
+      table.comp .score {
+        font-weight: 600;
+        text-align: center;
+      }
+      table.comp .score.high {
+        color: var(--success);
+      }
+      table.comp .score.med {
+        color: var(--accent);
+      }
+      table.comp .score.low {
+        color: var(--danger);
+      }
+      /* Decision tree */
+      .tree {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        padding: 8px 0;
+      }
+      .tree-node {
+        background: var(--surface);
+        border: 1px solid var(--bdr);
+        border-radius: var(--radius);
+        padding: 10px 14px;
+        font-size: 0.82rem;
+      }
+      .tree-node .q {
+        font-weight: 600;
+        display: block;
+        margin-bottom: 4px;
+      }
+      .tree-node .a {
+        display: block;
+        color: var(--text2);
+        padding-left: 16px;
+        font-size: 0.78rem;
+      }
+      .tree-node .a strong {
+        color: var(--accent);
+      }
+      .tree-node .a .note {
+        color: var(--text2);
+        font-size: 0.72rem;
+        display: block;
+        margin-top: 1px;
+      }
+      /* Stats bar */
+      .stats {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+        margin-bottom: 20px;
+      }
+      .stat-box {
+        background: var(--surface);
+        border: 1px solid var(--bdr);
+        border-radius: var(--radius);
+        padding: 12px 18px;
+        flex: 1;
+        min-width: 120px;
+        text-align: center;
+      }
+      .stat-box .num {
+        font-size: 1.6rem;
+        font-weight: 700;
+        color: var(--accent);
+      }
+      .stat-box .lbl {
+        font-size: 0.72rem;
+        color: var(--text2);
+        margin-top: 2px;
+      }
+      /* Empty */
+      .empty {
+        text-align: center;
+        padding: 40px 20px;
+        color: var(--text2);
+        font-size: 0.85rem;
+      }
+      /* Scrollbar */
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--bdr);
+        border-radius: 3px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: var(--text2);
+      }
+      @media (max-width: 768px) {
+        .sidebar {
+          transform: translateX(-240px);
+        }
+        .sidebar.open {
+          transform: translateX(0);
+        }
+        .main {
+          margin-left: 0;
+        }
+        .content {
+          padding: 16px;
+        }
+        .card-grid {
+          grid-template-columns: 1fr;
+        }
+        .topbar {
+          padding: 10px 16px;
+          gap: 8px;
+        }
+        .stats {
+          gap: 8px;
+        }
+        .stat-box {
+          padding: 8px 12px;
+          min-width: 80px;
+        }
+        .stat-box .num {
+          font-size: 1.2rem;
+        }
+      }
+      @media print {
+        @page {
+          margin: 0.5in;
+        }
+        body {
+          font-size: 11pt;
+        }
+        .sidebar,
+        .topbar,
+        .chip,
+        .tab-bar,
+        .menu-btn,
+        .toggle-btn,
+        .card-expand,
+        .search-box {
+          display: none !important;
+        }
+        .main {
+          margin-left: 0 !important;
+        }
+        .content {
+          padding: 0;
+        }
+        .card {
+          break-inside: avoid;
+        }
+        .card-detail {
+          display: block !important;
+        }
+        .tab-content {
+          display: block !important;
+        }
+        .section {
+          page-break-after: auto;
+        }
+      }
+      /* Premium: Animations */
+      .card { transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s; }
+      .card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+      .nav-cat { transition: color 0.12s, padding-left 0.12s; }
+      .nav-cat:hover { padding-left: 24px; }
+      .bookmark-panel, .share-panel, .info-panel { animation: slideIn 0.2s ease; }
+      .bookmark-panel, .share-panel {
+        position: fixed; top: 60px; right: 0; width: 380px; max-height: 85vh;
+        background: var(--surface); border: 1px solid var(--bdr); border-radius: 8px;
+        padding: 16px; z-index: 100; overflow-y: auto; display: none;
+        box-shadow: 0 4px 24px rgba(0,0,0,0.12);
+      }
+      .bookmark-panel.active, .share-panel.active { display: block; }
+      .info-panel {
+        position: fixed; top: 60px; right: 0; width: 380px; max-height: 85vh;
+        background: var(--surface); border: 1px solid var(--bdr); border-radius: 8px;
+        padding: 16px; z-index: 100; overflow-y: auto; display: none;
+        box-shadow: 0 4px 24px rgba(0,0,0,0.12);
+      }
+      .info-panel.active { display: block; }
+      .scroll-top-btn {
+        position: fixed; bottom: 24px; right: 24px; z-index: 90;
+        width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--bdr);
+        background: var(--surface); color: var(--text); cursor: pointer;
+        display: none; align-items: center; justify-content: center;
+        box-shadow: 0 2px 12px rgba(0,0,0,0.1); transition: opacity 0.2s, transform 0.2s;
+      }
+      .scroll-top-btn.visible { display: flex; }
+      .scroll-top-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+      .recent-bar { display:flex; gap:6px; flex-wrap:wrap; padding:0 16px 8px; min-height:0; }
+      .recent-bar .recent-chip {
+        padding: 2px 10px; border-radius: 12px; font-size: .7rem; cursor: pointer;
+        background: var(--tag-bg); color: var(--text2); transition: background 0.08s, color 0.08s;
+      }
+      .recent-bar .recent-chip:hover { background: var(--accent); color: var(--surface); }
+      .recent-bar .recent-label { font-size:.65rem; color:var(--text2); padding:3px 4px 0 0; letter-spacing:.03em; }
+      /* Panel chrome */
+      .panel-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
+      .panel-close { background:none;border:none;cursor:pointer;font-size:1.2rem;color:var(--text2);padding:0 2px;line-height:1; }
+      .panel-close:hover { color:var(--text); }
+      .share-section { margin-bottom:14px; }
+      .share-label { display:block; font-size:.7rem; font-weight:600; color:var(--text2); margin-bottom:4px; text-transform:uppercase; letter-spacing:.04em; }
+      .share-code-row { display:flex; gap:6px; }
+      .share-code-input { flex:1; padding:6px 8px; border:1px solid var(--bdr); border-radius:4px; font-family:monospace; font-size:.8rem; background:var(--tag-bg); color:var(--text); letter-spacing:.08em; }
+      .share-textarea { width:100%; padding:8px; border:1px solid var(--bdr); border-radius:4px; font-size:.75rem; resize:vertical; min-height:60px; margin-bottom:6px; background:var(--tag-bg); color:var(--text); }
+      .share-btn-row { display:flex; gap:6px; }
+      .share-btn { padding:6px 14px; border:none; border-radius:4px; background:var(--accent); color:#fff; font-size:.75rem; cursor:pointer; font-weight:500; }
+      .share-btn:hover { opacity:.85; }
+      .share-btn:disabled { opacity:.5; cursor:default; }
+      .share-btn-outline { padding:6px 14px; border:1px solid var(--bdr); border-radius:4px; background:transparent; color:var(--text); font-size:.75rem; cursor:pointer; }
+      .share-btn-outline:hover { border-color:var(--accent); color:var(--accent); }
+      .bookmark-item { padding:8px; cursor:pointer; border-radius:4px; font-size:.78rem; margin-bottom:2px; display:flex; justify-content:space-between; align-items:center; transition:background 0.08s; }
+      .bookmark-item:hover { background:var(--tag-bg); color:var(--accent); }
+      @keyframes slideIn { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: translateX(0); } }
+      @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+      .cmd-dropdown {
+        position: fixed; top: 48px; right: 172px; z-index: 150;
+        display: none; min-width: 210px;
+        background: var(--surface); border: 1px solid var(--bdr); border-radius: 6px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.12); overflow: hidden;
+      }
+      .cmd-dropdown.active { display: block; animation: fadeIn 0.1s ease; }
+      .cmd-item {
+        padding: 9px 14px; cursor: pointer; font-size: .8rem;
+        display: flex; align-items: center; gap: 8px;
+        color: var(--text); transition: background 0.08s;
+      }
+      .cmd-item:hover { background: var(--tag-bg); color: var(--accent); }
+      .cmd-item svg { flex-shrink: 0; }
+      .cmd-item .shortcut {
+        margin-left: auto; padding: 1px 5px; border: 1px solid var(--bdr); border-radius: 3px;
+        font-size: .6rem; color: var(--text2); letter-spacing: .03em;
+      }
+      .skeleton {
+        background: var(--tag-bg);
+        border-radius: 4px;
+        animation: shimmer 1.2s ease-in-out infinite;
+        display: inline-block;
+      }
+      .skeleton-card {
+        height: 120px;
+        border-radius: 8px;
+        background: var(--tag-bg);
+        animation: shimmer 1.2s ease-in-out infinite;
+      }
+      @keyframes shimmer { 0% { opacity: 0.6; } 50% { opacity: 1; } 100% { opacity: 0.6; } }
+      .badge-pop { animation: badgePop 0.25s ease; }
+      @keyframes badgePop { 0% { transform: scale(0.8); } 60% { transform: scale(1.15); } 100% { transform: scale(1); } }
+      .nav-items { overflow: hidden; transition: max-height 0.25s ease; }
+      .card-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+      .card:hover .card-actions { opacity: 1 !important; }
+      .action-btn {
+        background: none; border: none; cursor: pointer; padding: 4px; border-radius: 4px;
+        color: var(--text2); transition: color 0.1s, background 0.1s; line-height: 1; display: flex;
+      }
+      .action-btn:hover { color: var(--text); background: var(--tag-bg); }
+      .action-btn.bookmarked { color: var(--accent); }
+      .annotation-form {
+        display: none; margin: 8px 0 0; padding: 8px; background: var(--tag-bg);
+        border-radius: 6px; animation: fadeIn 0.15s ease;
+      }
+      .annotation-form.open { display: block; }
+      .annotation-form textarea {
+        width: 100%; padding: 6px; border: 1px solid var(--bdr); border-radius: 4px;
+        font-size: 0.75rem; resize: vertical; min-height: 50px;
+      }
+    </style>
+  </head>
+  <body>
+    <title>Skill Arsenal Premium — Agent Skills & Tools</title>
+    <nav class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <h1 onclick="goHome()" style="cursor:pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:4px"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Skill Arsenal</h1>
+        <div style="display:flex;align-items:center;gap:6px;padding:0 8px">
+          <div class="count" id="totalCount">Loading...</div>
+          <button id="bookmarkHeaderBtn" aria-label="View bookmarks" title="View bookmarks" style="position:relative;border:none;background:none;cursor:pointer;padding:4px;color:var(--text2);display:flex"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg><span class="badge" id="bookmarkBadge" style="display:none;position:absolute;top:-4px;right:-6px;background:var(--accent);color:var(--surface);min-width:14px;height:14px;border-radius:7px;font-size:.5rem;line-height:14px;text-align:center;padding:0 4px">0</span></button>
+        </div>
+      </div>
+      <div class="sidebar-nav" id="sidebarNav"></div>
+    </nav>
+
+    <div class="main" id="main">
+      <div class="topbar">
+        <button class="menu-btn" id="menuBtn" aria-label="Toggle sidebar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+        <div class="search-box">
+          <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Search skills, categories..."
+            aria-label="Search skills"
+          />
+        </div>
+        <button class="menu-btn" id="cmdPaletteBtn" aria-label="Command palette" title="Command palette (Ctrl+K)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 3a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3H6a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3V6a3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3h12a3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg><span style="margin-left:4px;padding:1px 5px;border:1px solid var(--bdr);border-radius:3px;font-size:.6rem;opacity:.7">Ctrl+K</span></button>
+        <button class="menu-btn" id="shareHeaderBtn" aria-label="Sharing" title="Sharing" style="border:none;background:none;cursor:pointer;padding:4px 8px;color:var(--text2)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>
+        <button class="toggle-btn" id="themeToggle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg> Theme</button>
+        <div class="filter-chips" id="filterChips"></div>
+      </div>
+
+      <div class="content">
+        <div class="recent-bar" id="recentBar"></div>
+        <div class="stats" id="statsRow"></div>
+        <div id="statsLegend"></div>
+
+        <div class="tab-bar">
+          <span class="tab active" data-tab="skills"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Skills</span>
+          <span class="tab" data-tab="compare"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg> Comparisons</span>
+          <span class="tab" data-tab="decide"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg> Decision Guide</span>
+        </div>
+
+        <!-- TAB: Skills -->
+        <div class="tab-content active" id="tabSkills"></div>
+
+        <!-- TAB: Comparisons -->
+        <div class="tab-content" id="tabCompare"></div>
+
+        <!-- TAB: Decision Guide -->
+        <div class="tab-content" id="tabDecide"></div>
+      </div>
+    </div>
+
+    <!-- Commands dropdown -->
+    <div class="cmd-dropdown" id="cmdDropdown"></div>
+    <div class="bookmark-panel" id="bookmarkPanel"></div>
+    <div class="share-panel" id="sharePanel"></div>
+    <div class="info-panel" id="infoPanel"></div>
+    <div class="toast" id="toast"></div>
+    <button class="scroll-top-btn" id="scrollTopBtn" aria-label="Scroll to top" title="Scroll to top"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg></button>
+
+    <script>
+      // ========= DATA =========
+      const SKILLS = [
+        // -- Debugging --
+        {
+          name: 'investigate',
+          cat: 'Debugging',
+          src: 'local',
+          gstack: true,
+          score: 9,
+          desc: '4-phase systematic debugging: investigate, analyze, hypothesize, implement. Iron Law: no fixes without root cause.',
+          webAlt: 'Sentry Seer',
+          webScore: 8,
+          detail: {
+            langs: 'Any',
+            ides: 'Terminal',
+            cost: 'Free (OSS)',
+            speed: 'Medium',
+            strengths: 'Root-cause discipline, structured phases',
+            weaknesses: 'Terminal-only, manual',
+            best: 'Production bugs, RCA',
+          },
+        },
+        {
+          name: 'debugger',
+          cat: 'Debugging',
+          src: 'local',
+          gstack: false,
+          score: 8,
+          desc: 'Systematic debugging and RCA for errors, crashes, stack traces, and bugs.',
+          webAlt: 'Chronos (Kodezi)',
+          webScore: 9,
+          detail: {
+            langs: 'Any',
+            ides: 'Terminal',
+            cost: 'Free (OSS)',
+            speed: 'Medium',
+            strengths: 'Structured methodology, stack trace analysis',
+            weaknesses: 'No autonomous fix, manual steps',
+            best: 'Bugs, crashes, regression',
+          },
+        },
+        {
+          name: 'Sentry Seer',
+          cat: 'Debugging',
+          src: 'web',
+          score: 8,
+          desc: 'AI debugging agent with Autofix, RCA, code review. Uses Sentry telemetry context.',
+          url: 'https://sentry.io',
+          detail: {
+            langs: 'Any (GitHub/GitLab)',
+            ides: 'GitHub, GitLab',
+            cost: 'Free tier / paid',
+            speed: 'Fast',
+            strengths: 'Production telemetry integration, Autofix PRs',
+            weaknesses: 'Sentry dependency, limited to supported repos',
+            best: 'Production error triage, RCA',
+          },
+        },
+        {
+          name: 'FixBugs',
+          cat: 'Debugging',
+          src: 'web',
+          score: 8,
+          desc: 'AI agent that triages alerts, detects bugs, and resolves them automatically with validated fixes.',
+          url: 'https://fixbugs.ai',
+          detail: {
+            langs: 'Any',
+            ides: 'VS Code, GitHub',
+            cost: 'Free trial / paid',
+            speed: 'Fast',
+            strengths: 'End-to-end auto-fix, reproduction tests, multi-agent',
+            weaknesses: 'New platform, limited adoption',
+            best: 'Alert-driven debugging, SRE workflows',
+          },
+        },
+        {
+          name: 'Chronos',
+          cat: 'Debugging',
+          src: 'web',
+          score: 9,
+          desc: 'Debugging-first LLM: memory graphs, multi-hop retrieval, causal patch generation. 3-5x outperforms general models.',
+          url: 'https://chronos.so',
+          detail: {
+            langs: 'All major',
+            ides: 'CLI, CI/CD',
+            cost: 'API usage',
+            speed: 'Medium',
+            strengths: '3-5x better than GPT/Claude on debug benchmarks, AGR retrieval',
+            weaknesses: 'Niche (debug-only), new',
+            best: 'Hard bugs, repo-scale RCA',
+          },
+        },
+        {
+          name: 'Undo',
+          cat: 'Debugging',
+          src: 'web',
+          score: 8,
+          desc: 'Time-travel debugging MCP server. Records program execution for deterministic replay RCA.',
+          url: 'https://undo.io',
+          detail: {
+            langs: 'C/C++, others',
+            ides: 'Any MCP-supporting (Cursor, Claude Code)',
+            cost: 'Commercial',
+            speed: 'Fast (replay)',
+            strengths: 'Deterministic replay, MCP server, production recording',
+            weaknesses: 'C/C++ focus, commercial',
+            best: 'Heisenbugs, multithreaded crashes',
+          },
+        },
+        {
+          name: 'Visual Studio Debugger Agent',
+          cat: 'Debugging',
+          src: 'web',
+          score: 7,
+          desc: 'Guided debugging workflow in VS: hypothesis, breakpoints, real-time variable eval, auto-fix.',
+          url: 'https://visualstudio.microsoft.com',
+          detail: {
+            langs: 'C#, .NET, C++',
+            ides: 'Visual Studio',
+            cost: 'Included in VS',
+            speed: 'Medium',
+            strengths: 'Runtime state analysis, interactive workflow',
+            weaknesses: 'VS-only, .NET focus',
+            best: '.NET debugging, IDE-integrated RCA',
+          },
+        },
+        {
+          name: 'debugfa.st',
+          cat: 'Debugging',
+          src: 'web',
+          score: 7,
+          desc: 'AI error tracking for React/Vue: DOM snapshots, state capture, auto-fix PRs.',
+          url: 'https://debugfa.st',
+          detail: {
+            langs: 'JS/TS (React, Vue)',
+            ides: 'GitHub',
+            cost: 'From $29/mo',
+            speed: 'Fast',
+            strengths: 'DOM + state capture, auto-fix PRs',
+            weaknesses: 'Frontend-only, new',
+            best: 'React/Vue production error fixing',
+          },
+        },
+        {
+          name: 'chronos-debugger',
+          cat: 'Debugging',
+          src: 'local',
+          gstack: false,
+          score: 8,
+          desc: 'Chronos-methodology debugger: AGR (Adaptive Graph-Guided Retrieval) + PDM (Persistent Debug Memory) + Autonomous Debugging Loop for systematic root cause analysis.',
+          webAlt: 'Sentry Seer',
+          webScore: 8,
+          detail: {
+            langs: 'Any',
+            ides: 'Terminal',
+            cost: 'Free (OSS)',
+            speed: 'Medium',
+            strengths: 'AGR multi-hop retrieval, PDM persistent memory, autonomous fix loop',
+            weaknesses: 'Methodology-heavy, requires discipline',
+            best: 'Complex multi-file bugs, intermittent failures',
+          },
+        },
+
+        // -- Code Review --
+        {
+          name: 'code-review',
+          cat: 'Code Review',
+          src: 'local',
+          gstack: false,
+          score: 7,
+          desc: 'Default CodeRabbit-powered code review skill: reviews PR diffs for SQL safety, LLM trust boundaries, structural issues. Auto-triggers on review requests.',
+          webAlt: 'CodeRabbit',
+          webScore: 9,
+          detail: {
+            langs: 'Any (GitHub)',
+            ides: 'GitHub',
+            cost: 'Free (OSS)',
+            speed: 'Fast',
+            strengths: 'Self-triggering on review requests, CodeRabbit integration, per-change safety gates',
+            weaknesses: 'CodeRabbit-dependent, git-only, less configurable than direct CodeRabbit',
+            best: 'Automated PR review, safety checks',
+          },
+        },
+        {
+          name: 'review',
+          cat: 'Code Review',
+          src: 'local',
+          gstack: true,
+          score: 7,
+          desc: 'Pre-landing PR review: SQL safety, LLM trust boundaries, conditional side effects, structural issues.',
+          webAlt: 'CodeRabbit',
+          webScore: 9,
+          detail: {
+            langs: 'Any',
+            ides: 'Git',
+            cost: 'Free (OSS)',
+            speed: 'Fast',
+            strengths: 'Structural safety checks, pre-landing focus',
+            weaknesses: 'No inline suggestions, no CI integration',
+            best: 'Pre-merge safety review',
+          },
+        },
+        {
+          name: 'claude',
+          cat: 'Code Review',
+          src: 'local',
+          gstack: true,
+          score: 7,
+          desc: 'Claude Code CLI wrapper: Review (diff review), Challenge (adversarial), Consult (Q&A).',
+          webAlt: 'CodeRabbit',
+          webScore: 9,
+          detail: {
+            langs: 'Any',
+            ides: 'Terminal',
+            cost: 'API usage',
+            speed: 'Medium',
+            strengths: 'Adversarial mode, independent second opinion',
+            weaknesses: 'Requires Claude API key, terminal-only',
+            best: 'Second-opinion review, challenge mode',
+          },
+        },
+        {
+          name: 'plan-eng-review',
+          cat: 'Code Review',
+          src: 'local',
+          gstack: true,
+          score: 8,
+          desc: 'Eng manager-mode plan review: architecture, data flow, diagrams, edge cases, test coverage.',
+          webAlt: 'Greptile',
+          webScore: 8,
+          detail: {
+            langs: 'Any',
+            ides: 'Terminal',
+            cost: 'Free (OSS)',
+            speed: 'Medium',
+            strengths: 'Architecture-level review, diagram generation',
+            weaknesses: 'Pre-implementation only, not PR-based',
+            best: 'Design doc review, pre-impl audit',
+          },
+        },
+        {
+          name: 'plan-devex-review',
+          cat: 'Code Review',
+          src: 'local',
+          gstack: true,
+          score: 7,
+          desc: 'Interactive DX plan review: explores personas, benchmarks competitors, traces friction.',
+          webAlt: 'Greptile',
+          webScore: 8,
+          detail: {
+            langs: 'Any',
+            ides: 'Terminal',
+            cost: 'Free (OSS)',
+            speed: 'Medium',
+            strengths: 'Developer experience focus, competitive benchmarking',
+            weaknesses: 'Plan-stage only, subjective scoring',
+            best: 'API/DX design review',
+          },
+        },
+        {
+          name: 'autofix',
+          cat: 'Code Review',
+          src: 'local',
+          gstack: false,
+          score: 7,
+          desc: 'Safely review and apply CodeRabbit PR review feedback from GitHub with per-change approval.',
+          webAlt: 'CodeRabbit',
+          webScore: 9,
+          detail: {
+            langs: 'Any (GitHub)',
+            ides: 'GitHub',
+            cost: 'Free (OSS)',
+            speed: 'Fast',
+            strengths: 'CodeRabbit integration, per-change approval, safety gates',
+            weaknesses: 'CodeRabbit-dependent, review-thread only',
+            best: 'Applying CodeRabbit suggestions safely',
+          },
+        },
+        {
+          name: 'CodeRabbit',
+          cat: 'Code Review',
+          src: 'web',
+          score: 9,
+          desc: 'AI PR reviewer: summaries, sequence diagrams, inline suggestions, one-click fix. F1 51.2% on 300K real PRs.',
+          url: 'https://coderabbit.ai',
+          detail: {
+            langs: '30+ languages',
+            ides: 'GitHub, GitLab, Bitbucket, Azure DevOps',
+            cost: 'Free / $24/dev/mo',
+            speed: 'Fast (~30s/PR)',
+            strengths: 'Best bug detection (51.2% F1), multi-platform, diagrams',
+            weaknesses: 'High comment volume, can be noisy',
+            best: 'Automated PR review, bug detection',
+          },
+        },
+        {
+          name: 'Qodo Merge',
+          cat: 'Code Review',
+          src: 'web',
+          score: 8,
+          desc: 'Command-based PR review: /review, /improve, /describe, /ask as PR comments.',
+          url: 'https://qodo.ai',
+          detail: {
+            langs: 'All major',
+            ides: 'GitHub, GitLab',
+            cost: 'Free / $30/user/mo',
+            speed: 'Fast',
+            strengths: 'Command model (low noise), generous free tier',
+            weaknesses: 'Opt-in (not auto), less depth than CodeRabbit',
+            best: 'On-demand review, open-source teams',
+          },
+        },
+        {
+          name: 'Greptile',
+          cat: 'Code Review',
+          src: 'web',
+          score: 8,
+          desc: 'Full-codebase-indexing PR review: semantic code graph catches cross-file bugs.',
+          url: 'https://greptile.ai',
+          detail: {
+            langs: 'All major',
+            ides: 'GitHub, GitLab',
+            cost: 'Free / $30/dev/mo',
+            speed: 'Medium',
+            strengths: 'Full codebase context, cross-service bug detection',
+            weaknesses: 'Slower (indexing), fewer integrations',
+            best: 'Large monorepos, multi-service projects',
+          },
+        },
+        {
+          name: 'SonarQube',
+          cat: 'Code Review',
+          src: 'web',
+          score: 9,
+          desc: 'Code quality + SAST platform: 6,500+ rules, quality gates, AI CodeFix.',
+          url: 'https://sonarsource.com',
+          detail: {
+            langs: '30+ (CE), 40+ (Ent)',
+            ides: 'All major via CI',
+            cost: 'Free (CE) / Enterprise',
+            speed: 'Medium (deep analysis)',
+            strengths: 'Quality gates, AI Code Assurance, mature ecosystem',
+            weaknesses: '19% detection rate on security (low), complex setup',
+            best: 'Enterprise quality gates, CI enforcement',
+          },
+        },
+        {
+          name: 'DeepSource',
+          cat: 'Code Review',
+          src: 'web',
+          score: 8,
+          desc: 'Hybrid static + AI review: 5,000+ deterministic rules + LLM agent with codebase context.',
+          url: 'https://deepsource.com',
+          detail: {
+            langs: '30+ languages',
+            ides: 'GitHub, GitLab, Bitbucket',
+            cost: 'Free / $24/user/mo',
+            speed: 'Fast',
+            strengths: 'Zero-FP static pass + AI agent, secrets detection',
+            weaknesses: 'Less known, smaller community',
+            best: 'Security-conscious teams, compliance',
+          },
+        },
+
+        // -- Testing --
+        {
+          name: 'qa',
+          cat: 'Testing',
+          src: 'local',
+          gstack: true,
+          score: 8,
+          desc: 'Systematic web app QA: three tiers (Quick/Standard/Exhaustive), iterative test-fix-verify.',
+          webAlt: 'Playwright + Assrt',
+          webScore: 9,
+          detail: {
+            langs: 'Web apps',
+            ides: 'Browser',
+            cost: 'Free (OSS)',
+            speed: 'Medium',
+            strengths: 'Test-fix-verify loop, tiered approach, screenshot evidence',
+            weaknesses: 'Browser-only, no CI integration',
+            best: 'Web app QA, pre-release testing',
+          },
+        },
+        {
+          name: 'qa-only',
+          cat: 'Testing',
+          src: 'local',
+          gstack: true,
+          score: 6,
+          desc: 'Report-only QA: structured bug report with health score, screenshots, repro steps.',
+          webAlt: 'Playwright',
+          webScore: 9,
+          detail: {
+            langs: 'Web apps',
+            ides: 'Browser',
+            cost: 'Free (OSS)',
+            speed: 'Medium',
+            strengths: 'Structured reports, screenshot evidence, no changes made',
+            weaknesses: 'No auto-fix, manual fix required',
+            best: 'Bug reporting, audit trail',
+          },
+        },
+        {
+          name: 'health',
+          cat: 'Testing',
+          src: 'local',
+          gstack: true,
+          score: 7,
+          desc: 'Code quality dashboard: wraps linter, type-checker, test runner, dead code detector, composite 0-10 score.',
+          webAlt: 'SonarQube',
+          webScore: 9,
+          detail: {
+            langs: 'Any (wraps tools)',
+            ides: 'Terminal',
+            cost: 'Free (OSS)',
+            speed: 'Fast',
+            strengths: 'Composite score, trend tracking, wraps existing tools',
+            weaknesses: 'Requires tool config, no CI integration',
+            best: 'Code health snapshots, trend tracking',
+          },
+        },
+        {
+          name: 'devex-review',
+          cat: 'Testing',
+          src: 'local',
+          gstack: true,
+          score: 7,
+          desc: 'Live DX audit: navigates docs, times TTHW, screenshots errors, scores experience.',
+          webAlt: 'Playwright',
+          webScore: 9,
+          detail: {
+            langs: 'Web apps',
+            ides: 'Browser',
+            cost: 'Free (OSS)',
+            speed: 'Slow (manual-like)',
+            strengths: 'Real user simulation, TTHW timing, screenshot evidence',
+            weaknesses: 'Time-consuming, subjective scoring',
+            best: 'Onboarding audit, DX evaluation',
+          },
+        },
+        {
+          name: 'edms-test-data-generator',
+          cat: 'Testing',
+          src: 'local',
+          gstack: false,
+          score: 7,
+          desc: 'Generate realistic QA test datasets for document management systems: PDFs, OCR, metadata.',
+          webAlt: 'Faker.js / syntha',
+          webScore: 6,
+          detail: {
+            langs: 'Any (doc systems)',
+            ides: 'Terminal',
+            cost: 'Free (OSS)',
+            speed: 'Fast',
+            strengths: 'Domain-specific (EDMS), realistic metadata',
+            weaknesses: 'Niche (EDMS only)',
+            best: 'Document system testing, OCR pipeline testing',
+          },
+        },
+        {
+          name: 'webapp-testing',
+          cat: 'Testing',
+          src: 'local',
+          gstack: false,
+          score: 8,
+          desc: 'Native Python Playwright scripts for testing local web apps with server lifecycle management (auto-start/stop). Reconnaissance-then-action workflow.',
+          webAlt: 'Playwright',
+          webScore: 9,
+          detail: {
+            langs: 'Python',
+            ides: 'Terminal',
+            cost: 'Free (OSS)',
+            speed: 'Medium',
+            strengths: 'Server lifecycle management, networkidle waits, Python-native',
+            weaknesses: 'Python-only, localhost-focused',
+            best: 'Local web app testing, dev server verification',
+          },
+        },
+        {
+          name: 'playwright-best-practices',
+          cat: 'Testing',
+          src: 'local',
+          gstack: false,
+          score: 8,
+          desc: 'Comprehensive reference: 50+ testing patterns — E2E, component, API, visual regression, accessibility, mobile, Electron. Decision trees and flaky test debug.',
+          webAlt: 'Playwright docs',
+          webScore: 7,
+          detail: {
+            langs: 'JS/TS (Playwright)',
+            ides: 'Any',
+            cost: 'Free (OSS)',
+            speed: 'Fast (reference)',
+            strengths: '50+ patterns, decision trees, flaky test fix guide, framework-specific',
+            weaknesses: 'Reference-only (no tooling), Playwright-focused',
+            best: 'Playwright test authoring, flaky test debugging',
+          },
+        },
+        {
+          name: 'Playwright',
+          cat: 'Testing',
+          src: 'web',
+          installed: true,
+          score: 9,
+          desc: 'De facto E2E standard 2026: 30M weekly downloads, single API for Chromium/FF/WebKit.',
+          url: 'https://playwright.dev',
+          detail: {
+            langs: 'JS/TS, Python, .NET, Java',
+            ides: 'All major + CI',
+            cost: 'Free (Apache 2.0)',
+            speed: 'Fast (parallel)',
+            strengths: 'Cross-browser, auto-wait, trace viewer, Playwright MCP',
+            weaknesses: 'Steeper learning curve than Cypress',
+            best: 'E2E testing, cross-browser, CI/CD',
+          },
+        },
+        {
+          name: 'Cypress',
+          cat: 'Testing',
+          src: 'web',
+          score: 8,
+          desc: 'Developer-friendly E2E: in-browser runner, time-travel debugging, component testing.',
+          url: 'https://cypress.io',
+          detail: {
+            langs: 'JS/TS',
+            ides: 'Cypress Runner, VS Code',
+            cost: 'Free (MIT) + Cloud paid',
+            speed: 'Medium',
+            strengths: 'Time-travel debug, component testing, DX',
+            weaknesses: 'Chromium-only, no multi-tab, slower parallel',
+            best: 'Component testing, frontend-heavy dev',
+          },
+        },
+        {
+          name: 'Assrt',
+          cat: 'Testing',
+          src: 'web',
+          score: 7,
+          desc: 'AI-generated Playwright tests from natural language. Self-healing, open-source.',
+          url: 'https://assrt.ai',
+          detail: {
+            langs: 'JS/TS',
+            ides: 'Playwright-based',
+            cost: 'Free (OSS)',
+            speed: 'Fast (AI gen)',
+            strengths: 'AI test generation, self-healing, OSS, zero lock-in',
+            weaknesses: 'New, smaller community',
+            best: 'AI-assisted test creation, reducing manual effort',
+          },
+        },
+
+        // -- Security --
+        {
+          name: 'cso',
+          cat: 'Security',
+          src: 'local',
+          gstack: true,
+          score: 9,
+          desc: 'Chief Security Officer: secrets archaeology, supply chain, CI/CD, LLM security, OWASP Top 10, STRIDE.',
+          webAlt: 'Semgrep + Snyk',
+          webScore: 9,
+          detail: {
+            langs: 'Any',
+            ides: 'Terminal',
+            cost: 'Free (OSS)',
+            speed: 'Medium',
+            strengths: 'Comprehensive (8 dimensions), trend tracking, dual modes',
+            weaknesses: 'Terminal-only, manual interpretation',
+            best: 'Security audit, threat modeling',
+          },
+        },
+        {
+          name: 'careful',
+          cat: 'Security',
+          src: 'local',
+          gstack: true,
+          score: 7,
+          desc: 'Safety guardrails: warns before rm -rf, DROP TABLE, force-push, kubectl delete.',
+          webAlt: 'Git hooks',
+          webScore: 6,
+          detail: {
+            langs: 'Shell',
+            ides: 'Terminal',
+            cost: 'Free (OSS)',
+            speed: 'Instant',
+            strengths: 'Accident prevention, customizable warnings',
+            weaknesses: 'Shell-only, limited scope',
+            best: 'Destructive command protection',
+          },
+        },
+        {
+          name: 'guard',
+          cat: 'Security',
+          src: 'local',
+          gstack: true,
+          score: 7,
+          desc: 'Full safety: /careful + /freeze combined. Destructive warnings + directory-scoped edits.',
+          webAlt: 'Git hooks + policy',
+          webScore: 6,
+          detail: {
+            langs: 'Shell + files',
+            ides: 'Terminal',
+            cost: 'Free (OSS)',
+            speed: 'Instant',
+            strengths: 'Defense in depth, edit scope restriction',
+            weaknesses: 'Can block legitimate operations',
+            best: 'Production session protection',
+          },
+        },
+        {
+          name: 'Semgrep',
+          cat: 'Security',
+          src: 'web',
+          score: 9,
+          desc: 'Fast SAST: 3,000+ community rules, custom YAML, 10-20x faster than traditional SAST.',
+          url: 'https://semgrep.dev',
+          detail: {
+            langs: '30+ languages',
+            ides: 'CLI, CI, VS Code',
+            cost: 'Free OSS / $30/contributor',
+            speed: 'Very fast',
+            strengths: '46% detection rate (best), custom rules, OSS core',
+            weaknesses: 'SAST-only (no SCA/containers)',
+            best: 'Custom SAST rules, security-first teams',
+          },
+        },
+        {
+          name: 'Snyk',
+          cat: 'Security',
+          src: 'web',
+          score: 9,
+          desc: 'Developer security platform: SAST + SCA + containers + IaC in one platform.',
+          url: 'https://snyk.io',
+          detail: {
+            langs: '30+ languages',
+            ides: 'IDE, Git, CI, Container registries',
+            cost: 'Free / $25/dev/mo',
+            speed: 'Fast',
+            strengths: 'Best SCA, AI fix, broadest coverage (code+deps+containers+IaC)',
+            weaknesses: 'SAST detection 11.2% (lowest in benchmarks)',
+            best: 'Full-stack security, dependency scanning',
+          },
+        },
+        {
+          name: 'CodeQL',
+          cat: 'Security',
+          src: 'web',
+          score: 8,
+          desc: 'Semantic data-flow analysis for deep vulnerability hunting. GitHub-native.',
+          url: 'https://codeql.github.com',
+          detail: {
+            langs: 'All major',
+            ides: 'GitHub',
+            cost: 'Free for public repos',
+            speed: 'Slow (deep analysis)',
+            strengths: 'Deep data-flow analysis, semantic queries',
+            weaknesses: 'Steep QL learning curve, GH-only',
+            best: 'Deep vulnerability hunting, research',
+          },
+        },
+        {
+          name: 'Trivy',
+          cat: 'Security',
+          src: 'web',
+          score: 8,
+          desc: 'All-in-one scanner: containers, filesystems, repos, IaC. Lightweight and fast.',
+          url: 'https://trivy.dev',
+          detail: {
+            langs: 'Any',
+            ides: 'CLI, CI',
+            cost: 'Free (Apache 2.0)',
+            speed: 'Very fast',
+            strengths: 'Container + filesystem + IaC, OSS, fast',
+            weaknesses: 'No AI analysis, SAST limited',
+            best: 'Container scanning, CI pipeline security',
+          },
+        },
+        {
+          name: 'GitHub Advanced Security',
+          cat: 'Security',
+          src: 'web',
+          score: 8,
+          desc: 'GitHub-native: SAST (CodeQL), SCA, secrets, Copilot Autofix integration.',
+          url: 'https://github.com/features/security',
+          detail: {
+            langs: 'All major',
+            ides: 'GitHub',
+            cost: '$49/dev/mo / GH Enterprise',
+            speed: 'Fast',
+            strengths: 'Native GitHub integration, Copilot Autofix, CodeQL',
+            weaknesses: 'GitHub-only, expensive for small teams',
+            best: 'GitHub-centric teams, enterprise security',
+          },
+        },
+
+        // -- Performance --
+        {
+          name: 'benchmark',
+          cat: 'Performance',
+          src: 'local',
+          gstack: true,
+          score: 7,
+          desc: 'Performance regression detection: page load times, Core Web Vitals, resource size baselines.',
+          webAlt: 'Lighthouse CI',
+          webScore: 8,
+          detail: {
+            langs: 'Web apps',
+            ides: 'Browser',
+            cost: 'Free (OSS)',
+            speed: 'Medium',
+            strengths: 'CWV focus, before/after comparison',
+            weaknesses: 'Browser-only, limited metrics',
+            best: 'Web performance regression detection',
+          },
+        },
+        {
+          name: 'Lighthouse CI',
+          cat: 'Performance',
+          src: 'web',
+          score: 8,
+          desc: 'Automated performance, accessibility, SEO auditing in CI. Industry standard for web vitals.',
+          url: 'https://github.com/GoogleChrome/lighthouse-ci',
+          detail: {
+            langs: 'Web',
+            ides: 'CI (GH Actions, etc.)',
+            cost: 'Free (Apache 2.0)',
+            speed: 'Medium',
+            strengths: 'Industry standard, comprehensive audits, CI integration',
+            weaknesses: 'Browser-only, heavyweight',
+            best: 'Web performance budgets, CI gates',
+          },
+        },
+        {
+          name: 'WebPageTest',
+          cat: 'Performance',
+          src: 'web',
+          score: 8,
+          desc: 'Deep performance analysis: multi-location, video capture, detailed waterfall charts.',
+          url: 'https://www.webpagetest.org',
+          detail: {
+            langs: 'Web',
+            ides: 'Web UI, API',
+            cost: 'Free / paid',
+            speed: 'Slow (multi-location)',
+            strengths: 'Multi-location testing, video capture, connection throttling',
+            weaknesses: 'Slow, complex output',
+            best: 'Deep performance debugging, geographic testing',
+          },
+        },
+        {
+          name: 'performance',
+          cat: 'Performance',
+          src: 'local',
+          gstack: false,
+          score: 7,
+          desc: 'Web performance optimization: faster loading, reduced bundle sizes, improved Core Web Vitals, Lighthouse audits.',
+          webAlt: 'Lighthouse CI',
+          webScore: 8,
+          detail: {
+            langs: 'Web (HTML/CSS/JS)',
+            ides: 'Browser DevTools',
+            cost: 'Free (OSS)',
+            speed: 'Medium',
+            strengths: 'Performance budgets, CWV focus, bundle analysis, image optimization',
+            weaknesses: 'Web-only, no CI integration, manual trigger',
+            best: 'Site speed optimization, Lighthouse score improvement',
+          },
+        },
+
+        // -- Design --
+        {
+          name: 'design-consultation',
+          cat: 'Design',
+          src: 'local',
+          gstack: true,
+          score: 8,
+          desc: 'Complete design system proposal: aesthetic, typography, color, layout, spacing, motion.',
+          webAlt: 'v0 by Vercel',
+          webScore: 9,
+          detail: {
+            langs: 'Design systems',
+            ides: 'Terminal',
+            cost: 'Free (OSS)',
+            speed: 'Medium',
+            strengths: 'End-to-end design system, research-backed',
+            weaknesses: 'No visual output, text-only proposals',
+            best: 'Design system creation, brand guidelines',
+          },
+        },
+        {
+          name: 'design-review',
+          cat: 'Design',
+          src: 'local',
+          gstack: true,
+          score: 8,
+          desc: "Designer's eye QA: visual inconsistency, spacing, AI slop patterns, fixes in source.",
+          webAlt: 'Figma AI',
+          webScore: 8,
+          detail: {
+            langs: 'CSS/UI code',
+            ides: 'Browser',
+            cost: 'Free (OSS)',
+            speed: 'Medium',
+            strengths: 'Fixes source code atomically, before/after screenshots',
+            weaknesses: 'Requires browser, manual review needed',
+            best: 'Visual QA, UI polish',
+          },
+        },
+        {
+          name: 'design-html',
+          cat: 'Design',
+          src: 'local',
+          gstack: true,
+          score: 7,
+          desc: 'Production HTML/CSS generation from approved mockups. Zero deps, 30KB overhead.',
+          webAlt: 'v0 by Vercel',
+          webScore: 9,
+          detail: {
+            langs: 'HTML/CSS',
+            ides: 'Terminal',
+            cost: 'Free (OSS)',
+            speed: 'Fast',
+            strengths: 'Production-quality HTML, framework-agnostic',
+            weaknesses: 'No interactivity, static only',
+            best: 'HTML/CSS prototyping, documentation sites',
+          },
+        },
+        {
+          name: 'design-shotgun',
+          cat: 'Design',
+          src: 'local',
+          gstack: true,
+          score: 6,
+          desc: 'Generate multiple AI design variants, open comparison board, collect feedback.',
+          webAlt: 'Google Stitch',
+          webScore: 9,
+          detail: {
+            langs: 'UI designs',
+            ides: 'Browser',
+            cost: 'Free (OSS)',
+            speed: 'Medium',
+            strengths: 'Multiple variants, feedback collection, iteration',
+            weaknesses: 'No production output, exploration only',
+            best: 'Design exploration, brainstorming',
+          },
+        },
+        {
+          name: 'plan-design-review',
+          cat: 'Design',
+          src: 'local',
+          gstack: true,
+          score: 7,
+          desc: 'Design plan review: rates each dimension 0-10, explains what would make it a 10.',
+          webAlt: 'Figma AI + UX Pilot',
+          webScore: 8,
+          detail: {
+            langs: 'Design plans',
+            ides: 'Terminal',
+            cost: 'Free (OSS)',
+            speed: 'Fast',
+            strengths: 'Quantified scoring, actionable improvement suggestions',
+            weaknesses: 'Plan-stage only, no visual output',
+            best: 'Design plan critique before building',
+          },
+        },
+        {
+          name: 'clay-briefing',
+          cat: 'Design',
+          src: 'local',
+          gstack: false,
+          score: 6,
+          desc: 'Light clay-toned briefing documents with sidebar nav. IBM Plex, warm palette.',
+          webAlt: 'Framer AI',
+          webScore: 8,
+          detail: {
+            langs: 'HTML',
+            ides: 'Terminal',
+            cost: 'Free (OSS)',
+            speed: 'Fast',
+            strengths: 'Unique warm aesthetic, sidebar nav, framework-agnostic',
+            weaknesses: 'Niche aesthetic, no interactivity',
+            best: 'Briefing docs, analysis reports, roadmaps',
+          },
+        },
+        {
+          name: 'theme-factory',
+          cat: 'Design',
+          src: 'local',
+          gstack: false,
+          score: 6,
+          desc: 'Toolkit for styling artifacts: 10 pre-set themes with colors/fonts.',
+          webAlt: 'v0 by Vercel',
+          webScore: 9,
+          detail: {
+            langs: 'HTML/CSS',
+            ides: 'Terminal',
+            cost: 'Free (OSS)',
+            speed: 'Fast',
+            strengths: '10 ready themes, quick application',
+            weaknesses: 'Limited customization, predefined only',
+            best: 'Quick theming, artifact styling',
+          },
+        },
+        {
+          name: 'algorithmic-art',
+          cat: 'Design',
+          src: 'local',
+          gstack: false,
+          score: 6,
+          desc: 'p5.js generative art: seeded randomness, flow fields, particle systems.',
+          webAlt: 'Midjourney / DALL-E',
+          webScore: 9,
+          detail: {
+            langs: 'p5.js',
+            ides: 'Browser',
+            cost: 'Free (OSS)',
+            speed: 'Fast',
+            strengths: 'Deterministic (seeded), interactive exploration',
+            weaknesses: 'Code-only (no images), niche',
+            best: 'Generative art, data visualization',
+          },
+        },
+        {
+          name: 'impeccable',
+          cat: 'Design',
+          src: 'local',
+          gstack: false,
+          score: 9,
+          desc: 'Full-spectrum UI design: UX review, visual hierarchy, IA, a11y, performance, motion, micro-interactions.',
+          webAlt: 'v0 + Figma AI',
+          webScore: 9,
+          detail: {
+            langs: 'CSS/React/any UI',
+            ides: 'Browser + code',
+            cost: 'Free (OSS)',
+            speed: 'Medium',
+            strengths: 'Broadest coverage (16+ dimensions), bolder/delighter patterns',
+            weaknesses: 'Process-heavy, requires iteration',
+            best: 'Complete UI redesign, polishing',
+          },
+        },
+        {
+          name: 'ui-ux-pro-max',
+          cat: 'Design',
+          src: 'local',
+          gstack: false,
+          score: 8,
+          desc: '50+ styles, 161 color palettes, 57 font pairings, 99 UX guidelines, 25 chart types, 10 stacks.',
+          webAlt: 'Figma AI',
+          webScore: 8,
+          detail: {
+            langs: 'React, Vue, Svelte, SwiftUI, Flutter, HTML/CSS',
+            ides: 'Any',
+            cost: 'Free (OSS)',
+            speed: 'Fast (reference)',
+            strengths: 'Encyclopedic reference (50+ styles, 161 palettes), multi-stack',
+            weaknesses: 'Reference-heavy, less generative',
+            best: 'Style exploration, UX guideline reference',
+          },
+        },
+        {
+          name: 'shadcn-ui',
+          cat: 'Design',
+          src: 'local',
+          gstack: false,
+          score: 7,
+          desc: 'Expert guidance for shadcn/ui: discovery, installation, customization, best practices.',
+          webAlt: 'v0 by Vercel',
+          webScore: 9,
+          detail: {
+            langs: 'React',
+            ides: 'Any',
+            cost: 'Free (OSS)',
+            speed: 'Fast',
+            strengths: 'Deep shadcn/ui expertise, component catalog',
+            weaknesses: 'shadcn/ui only',
+            best: 'shadcn/ui projects, component customization',
+          },
+        },
+        {
+          name: 'frontend-design',
+          cat: 'Design',
+          src: 'local',
+          gstack: false,
+          score: 8,
+          desc: 'Production-grade frontend interfaces with distinctive design, avoids generic AI aesthetics.',
+          webAlt: 'v0 by Vercel',
+          webScore: 9,
+          detail: {
+            langs: 'React/HTML/CSS',
+            ides: 'Terminal',
+            cost: 'Free (OSS)',
+            speed: 'Fast',
+            strengths: 'Distinctive output, production quality',
+            weaknesses: 'No Figma export, code-only',
+            best: 'Production UI components, landing pages',
+          },
+        },
+        {
+          name: 'design-md',
+          cat: 'Design',
+          src: 'local',
+          gstack: false,
+          score: 7,
+          desc: 'Analyze projects and synthesize semantic design system into DESIGN.md.',
+          webAlt: 'Figma AI',
+          webScore: 8,
+          detail: {
+            langs: 'Design tokens',
+            ides: 'Terminal',
+            cost: 'Free (OSS)',
+            speed: 'Fast',
+            strengths: 'Semantic design extraction, documentation',
+            weaknesses: 'Analysis only, no generation',
+            best: 'Design system documentation, audit',
+          },
+        },
+        {
+          name: 'stitch-design',
+          cat: 'Design',
+          src: 'local',
+          gstack: false,
+          score: 8,
+          desc: 'Unified Stitch design: prompt enhancement, design system synthesis, screen generation.',
+          webAlt: 'Google Stitch',
+          webScore: 9,
+          detail: {
+            langs: 'HTML/CSS/React',
+            ides: 'Browser',
+            cost: 'Free (beta)',
+            speed: 'Fast',
+            strengths: 'DESIGN.md integration, Voice Canvas, multi-screen',
+            weaknesses: 'Google Stitch requires browser',
+            best: 'UI generation, design system creation',
+          },
+        },
+        {
+          name: 'enhance-prompt',
+          cat: 'Design',
+          src: 'local',
+          gstack: false,
+          score: 6,
+          desc: 'Transform vague UI ideas into polished, Stitch-optimized prompts.',
+          webAlt: 'Claude Artifacts',
+          webScore: 8,
+          detail: {
+            langs: 'Design prompts',
+            ides: 'Terminal',
+            cost: 'Free (OSS)',
+            speed: 'Instant',
+            strengths: 'Prompt structure, design system context injection',
+            weaknesses: 'Prompt-only, no output',
+            best: 'Prompt engineering for Stitch',
+          },
+        },
+        {
+          name: 'high-end-visual-design',
+          cat: 'Design',
+          src: 'local',
+          gstack: false,
+          score: 7,
+          desc: 'Teaches AI high-end agency design: fonts, spacing, shadows, card structures, animations.',
+          webAlt: 'Framer AI',
+          webScore: 8,
+          detail: {
+            langs: 'CSS',
+            ides: 'Terminal',
+            cost: 'Free (OSS)',
+            speed: 'Fast',
+            strengths: 'Luxury design patterns, blocks generic defaults',
+            weaknesses: 'Reference skill (teaches, not generates)',
+            best: 'Premium visual design, anti-generic',
+          },
+        },
+        {
+          name: 'redesign-existing-projects',
+          cat: 'Design',
+          src: 'local',
+          gstack: false,
+          score: 7,
+          desc: 'Upgrade existing sites to premium quality: audits AI patterns, applies high-end standards.',
+          webAlt: 'Figma AI + Uizard',
+          webScore: 8,
+          detail: {
+            langs: 'CSS/any framework',
+            ides: 'Browser + code',
+            cost: 'Free (OSS)',
+            speed: 'Medium',
+            strengths: 'Existing project focus, backwards-compatible',
+            weaknesses: 'Requires full audit first',
+            best: 'Legacy UI redesign, quality upgrades',
+          },
+        },
+        {
+          name: 'remotion',
+          cat: 'Design',
+          src: 'local',
+          gstack: false,
+          score: 6,
+          desc: 'Generate walkthrough videos using Remotion: smooth transitions, zooming, text overlays.',
+          webAlt: 'Screen Studio / Descript',
+          webScore: 7,
+          detail: {
+            langs: 'React (Remotion)',
+            ides: 'Terminal',
+            cost: 'Free (OSS)',
+            speed: 'Slow (rendering)',
+            strengths: 'Code-driven video, deterministic output',
+            weaknesses: 'Slow rendering, React-only',
+            best: 'Product walkthroughs, tutorial videos',
+          },
+        },
+        {
+          name: 'taste-design',
+          cat: 'Design',
+          src: 'local',
+          gstack: false,
+          score: 7,
+          desc: 'Semantic Design System for Stitch: premium, anti-generic UI standards.',
+          webAlt: 'Google Stitch',
+          webScore: 9,
+          detail: {
+            langs: 'Design tokens',
+            ides: 'Terminal',
+            cost: 'Free (OSS)',
+            speed: 'Fast',
+            strengths: 'Anti-generic enforcement, premium defaults',
+            weaknesses: 'Stitch-ecosystem focus',
+            best: 'Stitch design system generation',
+          },
+        },
+        {
+          name: 'stitch-loop',
+          cat: 'Design',
+          src: 'local',
+          gstack: false,
+          score: 7,
+          desc: 'Autonomous baton-passing loop for iterative website building with Stitch.',
+          webAlt: 'Lovable',
+          webScore: 8,
+          detail: {
+            langs: 'HTML/CSS/React',
+            ides: 'Browser',
+            cost: 'Free (OSS)',
+            speed: 'Medium',
+            strengths: 'Iterative loop, autonomous building',
+            weaknesses: 'Stitch-dependent',
+            best: 'Iterative website building with Stitch',
+          },
+        },
+        {
+          name: 'v0 by Vercel',
+          cat: 'Design',
+          src: 'web',
+          score: 9,
+          desc: 'Industry-leading AI UI generator: shadcn/ui + Tailwind + Next.js. 5M+ developers.',
+          url: 'https://v0.dev',
+          detail: {
+            langs: 'React/Next.js, shadcn/ui',
+            ides: 'Browser',
+            cost: 'Free / $20/mo',
+            speed: 'Fast (~5s)',
+            strengths: 'Production-grade components, shadcn-native, fast',
+            weaknesses: 'shadcn/Next.js lock-in, token-based pricing',
+            best: 'React component generation, landing pages',
+          },
+        },
+        {
+          name: 'Google Stitch',
+          cat: 'Design',
+          src: 'web',
+          score: 9,
+          desc: 'Free AI design tool (ex-Galileo): text-to-UI, voice canvas, multi-screen, DESIGN.md export.',
+          url: 'https://stitch.google',
+          detail: {
+            langs: 'HTML/CSS, React, 7 frameworks',
+            ides: 'Browser',
+            cost: 'Free (beta, 400 credits/day)',
+            speed: 'Fast',
+            strengths: 'Free, DESIGN.md tokens, voice input, Figma export',
+            weaknesses: 'Beta, daily credit limits',
+            best: 'Ideation, design exploration, early-stage',
+          },
+        },
+        {
+          name: 'Figma AI',
+          cat: 'Design',
+          src: 'web',
+          score: 8,
+          desc: 'AI-powered design inside Figma: generate, edit, translate, prototype. Design handoff.',
+          url: 'https://figma.com',
+          detail: {
+            langs: 'Figma prototypes',
+            ides: 'Figma',
+            cost: '$20 add-on + Figma seat',
+            speed: 'Fast',
+            strengths: 'Design system integration, collaborative, Figma-native',
+            weaknesses: 'Design-focused (not code), $20+ add-on',
+            best: 'Design teams, Figma workflows',
+          },
+        },
+        {
+          name: 'Lovable',
+          cat: 'Design',
+          src: 'web',
+          score: 8,
+          desc: 'Full-stack app builder: prompt to React + Supabase. Best for functional MVPs.',
+          url: 'https://lovable.dev',
+          detail: {
+            langs: 'React + Supabase',
+            ides: 'Browser',
+            cost: 'Free / $20-50/mo',
+            speed: 'Fast',
+            strengths: 'Full-stack output, Supabase backend, functional apps',
+            weaknesses: 'React+Supabase only, less design control',
+            best: 'Full-stack MVPs, functional prototypes',
+          },
+        },
+        {
+          name: 'web-design-guidelines',
+          cat: 'Design',
+          src: 'local',
+          score: 8,
+          desc: 'Vercel web interface guidelines: 100+ rules for accessibility, focus, forms, animation, typography, dark mode, i18n, performance.',
+          url: 'https://skills.sh/vercel-labs/agent-skills/web-design-guidelines',
+          detail: {
+            langs: 'React, HTML, CSS, JS',
+            ides: 'All major',
+            cost: 'Free (MIT)',
+            speed: 'Fast',
+            strengths: '100+ rules, ARIA/focus/forms/i18n/dark mode/touch, VS Code clickable output',
+            weaknesses: 'Vercel-flavored (some Next.js bias), needs manual file selection',
+            best: 'UI/UX audits, accessibility checks, design system compliance',
+          },
+        },
+
+        // -- UI/UX --
+        {
+          name: 'frontend-design',
+          cat: 'UI/UX',
+          src: 'local',
+          gstack: false,
+          score: 8,
+          desc: '(also in Design) Production-grade frontend interfaces, avoids generic AI.',
+          webAlt: 'v0 by Vercel',
+          webScore: 9,
+          detail: {
+            langs: 'React/HTML/CSS',
+            ides: 'Terminal',
+            cost: 'Free (OSS)',
+            speed: 'Fast',
+            strengths: 'Distinctive output, production quality',
+            weaknesses: 'Code-only, no visual prototyping',
+            best: 'Production UI, landing pages',
+          },
+        },
+        {
+          name: 'impeccable',
+          cat: 'UI/UX',
+          src: 'local',
+          gstack: false,
+          score: 9,
+          desc: '(also in Design) Full-spectrum: UX, visual hierarchy, a11y, motion, micro-interactions.',
+          webAlt: 'UX Pilot AI',
+          webScore: 8,
+          detail: {
+            langs: 'Any UI framework',
+            ides: 'Browser + code',
+            cost: 'Free (OSS)',
+            speed: 'Medium',
+            strengths: '16+ dimensions, bolder/delighter patterns',
+            weaknesses: 'Process-heavy',
+            best: 'Complete UX redesign',
+          },
+        },
+        {
+          name: 'ui-ux-pro-max',
+          cat: 'UI/UX',
+          src: 'local',
+          gstack: false,
+          score: 8,
+          desc: '(also in Design) 50+ styles, 161 palettes, 57 fonts, 99 UX guidelines, 10 stacks.',
+          webAlt: 'Figma AI',
+          webScore: 8,
+          detail: {
+            langs: 'All major frameworks',
+            ides: 'Any',
+            cost: 'Free (OSS)',
+            speed: 'Fast (reference)',
+            strengths: 'Encyclopedic reference, multi-stack',
+            weaknesses: 'Reference-heavy',
+            best: 'Style/UX guideline reference',
+          },
+        },
+        {
+          name: 'shadcn-ui',
+          cat: 'UI/UX',
+          src: 'local',
+          gstack: false,
+          score: 7,
+          desc: '(also in Design) shadcn/ui component guidance, customization, best practices.',
+          webAlt: 'v0 by Vercel',
+          webScore: 9,
+          detail: {
+            langs: 'React',
+            ides: 'Any',
+            cost: 'Free (OSS)',
+            speed: 'Fast',
+            strengths: 'Deep shadcn expertise',
+            weaknesses: 'shadcn-only',
+            best: 'shadcn/ui projects',
+          },
+        },
+
+        // -- Project Planning --
+        {
+          name: 'plan-ceo-review',
+          cat: 'Project Planning',
+          src: 'local',
+          gstack: true,
+          score: 8,
+          desc: 'CEO mode plan review: rethink problem, find 10x product, 4 modes (expansion/hold/reduction).',
+          webAlt: 'Spec + Office Hours',
+          webScore: 7,
+          detail: {
+            langs: 'Plans',
+            ides: 'Terminal',
+            cost: 'Free (OSS)',
+            speed: 'Medium',
+            strengths: 'Strategic thinking, scope options',
+            weaknesses: 'Subjective, no metrics',
+            best: 'Early strategy, scope evaluation',
+          },
+        },
+        {
+          name: 'plan-tune',
+          cat: 'Project Planning',
+          src: 'local',
+          gstack: true,
+          score: 6,
+          desc: 'Self-tuning question sensitivity + developer psychographic profile.',
+          webAlt: 'N/A',
+          webScore: 0,
+          detail: {
+            langs: 'Meta',
+            ides: 'Terminal',
+            cost: 'Free (OSS)',
+            speed: 'Instant',
+            strengths: 'Personalized tuning, behavioral profile',
+            weaknesses: 'Only affects gstack questions',
+            best: 'Reducing friction with gstack tools',
+          },
+        },
+        {
+          name: 'office-hours',
+          cat: 'Project Planning',
+          src: 'local',
+          gstack: true,
+          score: 8,
+          desc: 'YC-style: 6 forcing questions (startup) or design thinking (builder). Design doc output.',
+          webAlt: 'Spec',
+          webScore: 7,
+          detail: {
+            langs: 'Ideas',
+            ides: 'Terminal',
+            cost: 'Free (OSS)',
+            speed: 'Medium',
+            strengths: 'Structured ideation, design doc output',
+            weaknesses: 'No automation, manual reflection',
+            best: 'Validating ideas, brainstorming',
+          },
+        },
+        {
+          name: 'autoplan',
+          cat: 'Project Planning',
+          src: 'local',
+          gstack: true,
+          score: 8,
+          desc: 'Auto-review pipeline: runs CEO + design + eng + DX reviews sequentially.',
+          webAlt: 'Spec',
+          webScore: 7,
+          detail: {
+            langs: 'Plans',
+            ides: 'Terminal',
+            cost: 'Free (OSS)',
+            speed: 'Medium',
+            strengths: 'Multi-perspective, auto-decisions with 6 principles',
+            weaknesses: 'Only as good as individual reviewers',
+            best: 'Full plan review pipeline',
+          },
+        },
+        {
+          name: 'retro',
+          cat: 'Project Planning',
+          src: 'local',
+          gstack: true,
+          score: 7,
+          desc: 'Weekly engineering retro: commit history, work patterns, code quality, trend tracking.',
+          webAlt: 'Sprintly / Linear',
+          webScore: 7,
+          detail: {
+            langs: 'Git repos',
+            ides: 'Terminal',
+            cost: 'Free (OSS)',
+            speed: 'Fast',
+            strengths: 'Data-driven retro, trend tracking, team awareness',
+            weaknesses: 'Git-only, no integration with PM tools',
+            best: 'Weekly engineering retros',
+          },
+        },
+        {
+          name: 'spec',
+          cat: 'Project Planning',
+          src: 'local',
+          gstack: true,
+          score: 8,
+          desc: 'Turn vague intent into precise executable spec: 5 phases, files issue, spawns agent.',
+          webAlt: 'Linear + AI',
+          webScore: 7,
+          detail: {
+            langs: 'Any',
+            ides: 'Terminal + GitHub',
+            cost: 'Free (OSS)',
+            speed: 'Medium',
+            strengths: 'Structured 5-phase process, GitHub issue filing',
+            weaknesses: 'Requires GH token, spawns external agent',
+            best: 'Spec writing, ticket creation',
+          },
+        },
+        {
+          name: 'write-implementation-plan',
+          cat: 'Project Planning',
+          src: 'local',
+          gstack: false,
+          score: 8,
+          desc: 'Consolidate planning into handoff-ready plan doc with vertical-slice phases, exact paths.',
+          webAlt: 'N/A',
+          webScore: 0,
+          detail: {
+            langs: 'Any',
+            ides: 'Terminal',
+            cost: 'Free (OSS)',
+            speed: 'Medium',
+            strengths: 'Vertical slices, exact file paths, handoff-ready',
+            weaknesses: 'No standard format, text-heavy',
+            best: 'Implementation plan for agent handoff',
+          },
+        },
+        {
+          name: 'planseal',
+          cat: 'Project Planning',
+          src: 'local',
+          gstack: false,
+          score: 8,
+          desc: 'Create, review, repair, and preflight executable technical plans with mandatory GORE goal traceability, grounded evidence, work-package DAGs, verification, rollback, and readiness verdicts.',
+          webAlt: 'N/A',
+          webScore: 0,
+          detail: {
+            langs: 'Any',
+            ides: 'Terminal',
+            cost: 'Free (OSS)',
+            speed: 'Medium',
+            strengths: 'GORE goal traceability, 4 profiles (Focused/Standard/Migration/Master), evidence-grounded, verdict-gated readiness, self-review/repair',
+            weaknesses: 'Methodology-heavy, verbose template, no CI integration',
+            best: 'Implementation plans, migration plans, architecture plans, plan review and repair',
+          },
+        },
+        {
+          name: 'grill-with-docs',
+          cat: 'Project Planning',
+          src: 'local',
+          gstack: false,
+          score: 7,
+          desc: 'Challenge plan against domain model, sharpen terminology, update docs inline.',
+          webAlt: 'N/A',
+          webScore: 0,
+          detail: {
+            langs: 'Any',
+            ides: 'Terminal',
+            cost: 'Free (OSS)',
+            speed: 'Medium',
+            strengths: 'Domain model enforcement, doc updates as decisions crystallize',
+            weaknesses: 'Requires existing docs, conversational',
+            best: 'Stress-testing plans against codebase',
+          },
+        },
+
+        // -- Code Generation --
+        {
+          name: 'implement',
+          cat: 'Code Generation',
+          src: 'local',
+          gstack: false,
+          score: 9,
+          desc: 'Systematic implementation: single fix to multi-phase build, plan-driven, plans/ tracking.',
+          webAlt: 'Claude Code',
+          webScore: 10,
+          detail: {
+            langs: 'Any',
+            ides: 'Any',
+            cost: 'Free (OSS)',
+            speed: 'Variable',
+            strengths: 'Plan-driven, multi-phase, test verification',
+            weaknesses: 'Requires plan, no auto-commit',
+            best: 'Full feature implementation',
+          },
+        },
+        {
+          name: 'rebuild-feature',
+          cat: 'Code Generation',
+          src: 'local',
+          gstack: false,
+          score: 8,
+          desc: 'Audit, plan, surgically rebuild AI-generated features to production quality.',
+          webAlt: 'Claude Code',
+          webScore: 10,
+          detail: {
+            langs: 'Any',
+            ides: 'Any',
+            cost: 'Free (OSS)',
+            speed: 'Medium',
+            strengths: 'Production quality focus, audit-before-fix',
+            weaknesses: 'Heavyweight for small fixes',
+            best: 'Rebuilding poorly-implemented features',
+          },
+        },
+        {
+          name: 'prototype',
+          cat: 'Code Generation',
+          src: 'local',
+          gstack: false,
+          score: 7,
+          desc: 'Throwaway prototype: terminal app for logic or multiple UI variations.',
+          webAlt: 'v0 / Bolt.new',
+          webScore: 9,
+          detail: {
+            langs: 'Any (terminal/UI)',
+            ides: 'Terminal + browser',
+            cost: 'Free (OSS)',
+            speed: 'Fast',
+            strengths: 'Quick exploration, UI variations toggle',
+            weaknesses: 'Throwaway code, not production',
+            best: 'Design exploration, logic validation',
+          },
+        },
+        {
+          name: 'react:components',
+          cat: 'Code Generation',
+          src: 'local',
+          gstack: false,
+          score: 7,
+          desc: 'Convert Stitch designs into modular Vite + React components with AST validation.',
+          webAlt: 'v0 by Vercel',
+          webScore: 9,
+          detail: {
+            langs: 'React',
+            ides: 'Terminal',
+            cost: 'Free (OSS)',
+            speed: 'Medium',
+            strengths: 'AST validation, modular output, design-to-code',
+            weaknesses: 'Stitch-dependent, React-only',
+            best: 'Stitch design to React components',
+          },
+        },
+        {
+          name: 'stitch-loop',
+          cat: 'Code Generation',
+          src: 'local',
+          gstack: false,
+          score: 7,
+          desc: 'Autonomous baton-passing loop for building websites with Stitch.',
+          webAlt: 'Lovable',
+          webScore: 8,
+          detail: {
+            langs: 'HTML/CSS/React',
+            ides: 'Browser',
+            cost: 'Free (OSS)',
+            speed: 'Medium',
+            strengths: 'Autonomous iteration, baton-pass pattern',
+            weaknesses: 'Stitch-dependent',
+            best: 'Autonomous website building',
+          },
+        },
+        {
+          name: 'Claude Code',
+          cat: 'Code Generation',
+          src: 'web',
+          score: 10,
+          desc: 'Best-in-class autonomous agent: 200K context, sub-agents, hooks, MCP. Won 5/6 benchmark categories.',
+          url: 'https://docs.anthropic.com',
+          detail: {
+            langs: 'Any',
+            ides: 'Terminal-first',
+            cost: '$20/mo (Pro) / $100-200/mo (Max)',
+            speed: 'Fast',
+            strengths: 'Best reasoning, 200K context, multi-agent, memory, MCP',
+            weaknesses: 'Terminal-first (no IDE autocomplete), $20-200/mo',
+            best: 'Complex refactors, multi-file tasks, autonomous coding',
+          },
+        },
+        {
+          name: 'Cursor',
+          cat: 'Code Generation',
+          src: 'web',
+          score: 9,
+          desc: 'Best IDE AI: tab completion, multi-file Composer, 8 parallel agents, wide model choice.',
+          url: 'https://cursor.com',
+          detail: {
+            langs: 'Any',
+            ides: 'Cursor (VS Code fork)',
+            cost: 'Free / $20/mo',
+            speed: 'Fastest (inline)',
+            strengths: 'Best autocomplete, visual diffs, 8-agent parallelism',
+            weaknesses: 'Credit-based pricing (Claude burns 2.4x), $20-200/mo',
+            best: 'Daily coding, rapid iteration, UI work',
+          },
+        },
+        {
+          name: 'OpenAI Codex CLI',
+          cat: 'Code Generation',
+          src: 'web',
+          score: 9,
+          desc: "OpenAI's autonomous agent: sandboxed execution, highest Terminal-Bench 2.0 (77.3%).",
+          url: 'https://codex.openai.com',
+          detail: {
+            langs: 'Any',
+            ides: 'CLI + Cloud',
+            cost: '$20/mo (Plus)',
+            speed: 'Fast',
+            strengths: 'Highest Terminal-Bench, sandboxed, async cloud tasks',
+            weaknesses: 'Newer ecosystem, OpenAI dependency',
+            best: 'Async ticket work, CI integration',
+          },
+        },
+        {
+          name: 'Aider',
+          cat: 'Code Generation',
+          src: 'web',
+          score: 8,
+          desc: 'Best OSS agent: Git-native (auto-commit), 100+ LLMs, model-agnostic, architect mode.',
+          url: 'https://aider.chat',
+          detail: {
+            langs: 'Any',
+            ides: 'Terminal',
+            cost: 'Free (OSS, pay API)',
+            speed: 'Fast',
+            strengths: 'Git-native auto-commit, 100+ models, model-agnostic, cost control',
+            weaknesses: 'No IDE integration, interactive-only (no background agents)',
+            best: 'Budget-constrained, privacy-first, Git-heavy PRs',
+          },
+        },
+
+        // -- Documentation --
+        {
+          name: 'document-generate',
+          cat: 'Documentation',
+          src: 'local',
+          gstack: true,
+          score: 7,
+          desc: 'Generate docs from scratch: Diataxis (tutorial/how-to/reference/explanation).',
+          webAlt: 'Mintlify / GitBook AI',
+          webScore: 7,
+          detail: {
+            langs: 'Any',
+            ides: 'Terminal',
+            cost: 'Free (OSS)',
+            speed: 'Medium',
+            strengths: 'Diataxis structured output, comprehensive coverage',
+            weaknesses: 'No hosted platform, markdown-only',
+            best: 'Project documentation from scratch',
+          },
+        },
+        {
+          name: 'document-release',
+          cat: 'Documentation',
+          src: 'local',
+          gstack: true,
+          score: 7,
+          desc: 'Post-ship doc update: Diataxis coverage map, README/ARCHITECTURE/CONTRIBUTING sync.',
+          webAlt: 'Mintlify',
+          webScore: 7,
+          detail: {
+            langs: 'Any',
+            ides: 'Terminal',
+            cost: 'Free (OSS)',
+            speed: 'Medium',
+            strengths: 'Diff-based, diagram drift detection, CHANGELOG polish',
+            weaknesses: 'Ship-dependent, no hosting',
+            best: 'Post-release documentation sync',
+          },
+        },
+        {
+          name: 'teach',
+          cat: 'Documentation',
+          src: 'local',
+          gstack: false,
+          score: 7,
+          desc: 'Structured teaching workspace: MISSION.md, interactive HTML lessons, reference cheatsheets, learning records, spaced repetition with retrieval practice and interleaving.',
+          webAlt: 'N/A',
+          webScore: 0,
+          detail: {
+            langs: 'N/A',
+            ides: 'Terminal',
+            cost: 'Free (OSS)',
+            speed: 'Medium',
+            strengths: 'Structured workspace, spaced repetition pedagogy, zone of proximal development, reference docs',
+            weaknesses: 'Requires multiple sessions, manual lesson authoring',
+            best: 'Teaching technical concepts, onboarding, skill development',
+          },
+        },
+
+        // -- Data Processing --
+        {
+          name: 'scrape',
+          cat: 'Data Processing',
+          src: 'local',
+          gstack: true,
+          score: 7,
+          desc: 'Web scraping: prototype via browser, subsequent calls ~200ms via browser-skill.',
+          webAlt: 'Firecrawl / Apify',
+          webScore: 8,
+          detail: {
+            langs: 'Web',
+            ides: 'Browser',
+            cost: 'Free (OSS)',
+            speed: 'Fast (~200ms cached)',
+            strengths: 'Self-improving (skillify), low-latency for repeated scrapes',
+            weaknesses: 'Requires browser for first run',
+            best: 'Structured data extraction, site monitoring',
+          },
+        },
+        {
+          name: 'xlsx',
+          cat: 'Data Processing',
+          src: 'local',
+          gstack: false,
+          score: 7,
+          desc: 'Create/edit spreadsheets: formulas, formatting, charting, data cleaning.',
+          webAlt: 'Pandas / OpenPyXL',
+          webScore: 7,
+          detail: {
+            langs: 'Any (via code)',
+            ides: 'Terminal',
+            cost: 'Free (OSS)',
+            speed: 'Fast',
+            strengths: 'Full spreadsheet manipulation, data cleaning',
+            weaknesses: 'Code-only, no GUI',
+            best: 'Spreadsheet automation, data export',
+          },
+        },
+        {
+          name: 'docx',
+          cat: 'Data Processing',
+          src: 'local',
+          gstack: false,
+          score: 7,
+          desc: 'Create, read, edit Word documents: TOC, headings, page numbers, letterheads, images, tracked changes.',
+          webAlt: 'Pandoc / LibreOffice',
+          webScore: 7,
+          detail: {
+            langs: 'Any (via code)',
+            ides: 'Terminal',
+            cost: 'Free (OSS)',
+            speed: 'Fast',
+            strengths: 'Full document manipulation, formatting, templates',
+            weaknesses: 'Code-only, no GUI',
+            best: 'Word document generation, report automation',
+          },
+        },
+        {
+          name: 'pptx',
+          cat: 'Data Processing',
+          src: 'local',
+          gstack: false,
+          score: 7,
+          desc: 'Create, read, edit PowerPoint presentations: slide decks, templates, layouts, speaker notes, charts.',
+          webAlt: 'Pandoc / LibreOffice',
+          webScore: 7,
+          detail: {
+            langs: 'Any (via code)',
+            ides: 'Terminal',
+            cost: 'Free (OSS)',
+            speed: 'Fast',
+            strengths: 'Full slide deck manipulation, templates, speaker notes',
+            weaknesses: 'Code-only, no GUI',
+            best: 'Presentation generation, slide automation',
+          },
+        },
+        {
+          name: 'pdf',
+          cat: 'Data Processing',
+          src: 'local',
+          gstack: false,
+          score: 7,
+          desc: 'Read, create, review PDFs with visual rendering: reportlab for generation, pdfplumber/pypdf for extraction, Poppler for page rendering.',
+          webAlt: 'Pandoc / LibreOffice',
+          webScore: 7,
+          detail: {
+            langs: 'Any (via code)',
+            ides: 'Terminal',
+            cost: 'Free (OSS)',
+            speed: 'Fast',
+            strengths: 'Visual page rendering, reportlab generation, pdfplumber extraction, Poppler previews',
+            weaknesses: 'System deps (Poppler), code-only',
+            best: 'PDF generation, visual review, text extraction',
+          },
+        },
+
+        // -- Automation --
+        {
+          name: 'military-ops-innovation-adviser',
+          cat: 'Automation',
+          src: 'local',
+          gstack: false,
+          score: 6,
+          desc: 'Identify and architect internal apps/automation in military/operational contexts.',
+          webAlt: 'N/A (domain-specific)',
+          webScore: 0,
+          detail: {
+            langs: 'Process analysis',
+            ides: 'Terminal',
+            cost: 'Free (OSS)',
+            speed: 'Medium',
+            strengths: 'Domain-specific (military ops), structured discovery',
+            weaknesses: 'Niche domain, advisory only',
+            best: 'Military workflow digitization',
+          },
+        },
+
+        // -- Browser/QA --
+        {
+          name: 'browse',
+          cat: 'Browser/QA',
+          src: 'local',
+          gstack: true,
+          score: 8,
+          desc: 'Fast headless browser: navigate, interact, screenshot, assert, form testing.',
+          webAlt: 'Playwright',
+          webScore: 9,
+          detail: {
+            langs: 'Web',
+            ides: 'Headless browser',
+            cost: 'Free (OSS)',
+            speed: 'Fast (~100ms/cmd)',
+            strengths: 'Fast, interactive, screenshot, form testing, responsive checks',
+            weaknesses: 'No CI integration, single-browser',
+            best: 'Quick QA, dogfooding, form testing',
+          },
+        },
+        {
+          name: 'setup-browser-cookies',
+          cat: 'Browser/QA',
+          src: 'local',
+          gstack: true,
+          score: 6,
+          desc: 'Import Chrome cookies into headless browse for authenticated testing.',
+          webAlt: 'Playwright storageState',
+          webScore: 8,
+          detail: {
+            langs: 'Web',
+            ides: 'Browser',
+            cost: 'Free (OSS)',
+            speed: 'Fast',
+            strengths: 'Interactive cookie picker, authenticated sessions',
+            weaknesses: 'Chrome-only, browser-specific',
+            best: 'Authenticated site testing',
+          },
+        },
+        {
+          name: 'pair-agent',
+          cat: 'Browser/QA',
+          src: 'local',
+          gstack: true,
+          score: 7,
+          desc: 'Pair remote AI agent with your browser: scoped tab, setup key.',
+          webAlt: 'BrowserStack Live',
+          webScore: 6,
+          detail: {
+            langs: 'Web',
+            ides: 'Browser',
+            cost: 'Free (OSS)',
+            speed: 'Fast',
+            strengths: 'Remote agent pairing, scoped access, multi-agent support',
+            weaknesses: 'Requires browser open, beta quality',
+            best: 'Remote collaboration, multi-agent testing',
+          },
+        },
+        {
+          name: 'open-gstack-browser',
+          cat: 'Browser/QA',
+          src: 'local',
+          gstack: true,
+          score: 7,
+          desc: 'Launch AI-controlled Chromium with sidebar extension, live activity feed.',
+          webAlt: 'Playwright',
+          webScore: 9,
+          detail: {
+            langs: 'Web',
+            ides: 'Chromium',
+            cost: 'Free (OSS)',
+            speed: 'Fast',
+            strengths: 'Visible browser, sidebar activity feed, anti-bot stealth',
+            weaknesses: 'Standalone browser, not scriptable',
+            best: 'Visual QA, watching agent actions',
+          },
+        },
+        {
+          name: 'agent-browser',
+          cat: 'Browser/QA',
+          src: 'local',
+          gstack: false,
+          score: 9,
+          desc: 'Fast persistent browser automation for AI agents: Chrome/Chromium via CDP with accessibility-tree snapshots, 15+ command types, session continuity.',
+          webAlt: 'Playwright',
+          webScore: 9,
+          detail: {
+            langs: 'Web',
+            ides: 'Terminal (CLI)',
+            cost: 'Free (OSS, via npm)',
+            speed: 'Fast (~100ms/cmd)',
+            strengths:
+              'Session continuity, accessibility-tree refs, 3 browser modes, cloud sessions',
+            weaknesses: 'Requires npm global install, Chrome/Chromium only',
+            best: 'Browser automation, E2E testing, form filling, screenshots',
+          },
+        },
+
+        // -- AI/LLM --
+        {
+          name: 'benchmark-models',
+          cat: 'AI/LLM',
+          src: 'local',
+          gstack: true,
+          score: 7,
+          desc: 'Cross-model benchmarks: Claude vs GPT vs Gemini, latency/tokens/cost.',
+          webAlt: 'Artificial Analysis',
+          webScore: 8,
+          detail: {
+            langs: 'N/A',
+            ides: 'Terminal',
+            cost: 'Free (OSS)',
+            speed: 'Slow (model calls)',
+            strengths: 'Side-by-side comparison, cost analysis, latency data',
+            weaknesses: 'Requires API keys for all models',
+            best: 'Model selection, cost optimization',
+          },
+        },
+        {
+          name: 'enhance-prompt',
+          cat: 'AI/LLM',
+          src: 'local',
+          gstack: false,
+          score: 6,
+          desc: 'Transform vague UI ideas into polished, Stitch-optimized prompts.',
+          webAlt: 'Claude Artifacts',
+          webScore: 8,
+          detail: {
+            langs: 'Design prompts',
+            ides: 'Terminal',
+            cost: 'Free (OSS)',
+            speed: 'Instant',
+            strengths: 'Design UI/UX keywords, structured output',
+            weaknesses: 'Design-focused only, Stitch-specific',
+            best: 'Prompt engineering for UI generation',
+          },
+        },
+
+        // -- Context Optimization --
+        {
+          name: 'Headroom',
+          cat: 'AI/LLM',
+          src: 'local',
+          gstack: false,
+          score: 9,
+          desc: 'Context optimization layer for LLM agents: compresses tool outputs, logs, DB reads, RAG results 70-95% transparently via proxy/SDK/MCP. Lossless CCR retrieval. 100% answer accuracy.',
+          webAlt: 'LLMLingua',
+          webScore: 7,
+          detail: {
+            langs: 'Any (Python/TS SDKs)',
+            ides: 'Terminal, OpenCode (MCP), Claude Code, Cursor',
+            cost: 'Free (Apache 2.0)',
+            speed: 'Fast (~10ms compression)',
+            strengths: '87% avg token reduction, content-aware compressors (JSON/code/logs/text), transparent proxy, MCP tools, CCR lossless retrieval, cache optimization',
+            weaknesses: 'Requires Python runtime, ML compressors need torch, proxy runs separately from agent',
+            best: 'Reducing LLM token costs, accelerating agents, context window management',
+          },
+        },
+        {
+          name: 'caveman',
+          cat: 'AI/LLM',
+          src: 'local',
+          gstack: false,
+          score: 6,
+          desc: 'Ultra-compressed communication mode: cuts token usage ~75% by dropping filler, articles, pleasantries while keeping full technical accuracy.',
+          webAlt: 'N/A',
+          webScore: 0,
+          detail: {
+            langs: 'N/A',
+            ides: 'Terminal',
+            cost: 'Free (OSS)',
+            speed: 'Instant',
+            strengths: 'Massive token savings, full technical accuracy retained',
+            weaknesses: 'Only affects output style, no actual context compression',
+            best: 'Token-conscious sessions, reducing API costs',
+          },
+        },
+
+        // -- Research --
+        {
+          name: 'last30days',
+          cat: 'Research',
+          src: 'local',
+          gstack: false,
+          score: 7,
+          desc: 'Research what people say about any topic: Reddit, X, YouTube, TikTok, HN, GitHub.',
+          webAlt: 'N/A (web search)',
+          webScore: 0,
+          detail: {
+            langs: 'N/A',
+            ides: 'Terminal',
+            cost: 'Free (OSS)',
+            speed: 'Medium',
+            strengths: 'Multi-platform coverage, recent content (30 days)',
+            weaknesses: 'No historical, summary-only',
+            best: 'Market research, trend spotting',
+          },
+        },
+
+        // -- Architecture --
+        {
+          name: 'understand',
+          cat: 'Architecture & Design',
+          src: 'local',
+          gstack: false,
+          score: 8,
+          desc: 'Codebase analysis: interactive knowledge graph of architecture, components, relationships.',
+          webAlt: 'Augment Code / Sourcegraph',
+          webScore: 9,
+          detail: {
+            langs: 'Any',
+            ides: 'Terminal + Web UI',
+            cost: 'Free (OSS)',
+            speed: 'Medium (indexing)',
+            strengths: 'Interactive graph, language-specific depth, sub-skills',
+            weaknesses: 'Requires local setup, indexing time',
+            best: 'Codebase onboarding, architecture discovery',
+          },
+        },
+        {
+          name: 'understand-anything',
+          cat: 'Architecture & Design',
+          src: 'local',
+          gstack: false,
+          score: 7,
+          desc: 'Full plugin system for codebase analysis: knowledge graphs, multi-repo support, domain extraction, onboarding guides, diff analysis.',
+          webAlt: 'Augment Code / Sourcegraph',
+          webScore: 9,
+          detail: {
+            langs: 'Any',
+            ides: 'Terminal + Web UI',
+            cost: 'Free (OSS)',
+            speed: 'Medium (indexing)',
+            strengths: 'Plugin system, sub-skills (domain, explain, diff, onboard), multi-repo',
+            weaknesses: 'Heavier setup than understand, indexing time',
+            best: 'Comprehensive codebase intelligence, team onboarding',
+          },
+        },
+        {
+          name: 'understand-chat',
+          cat: 'Architecture & Design',
+          src: 'local',
+          gstack: false,
+          score: 7,
+          desc: 'Ask questions about a codebase or understand code using a knowledge graph.',
+          webAlt: 'Sourcegraph Cody',
+          webScore: 8,
+          detail: {
+            langs: 'Any',
+            ides: 'Terminal',
+            cost: 'Free (OSS)',
+            speed: 'Fast',
+            strengths: 'Knowledge graph queries, codebase Q&A',
+            weaknesses: 'Requires understand graph, sub-skill',
+            best: 'Codebase exploration and Q&A',
+          },
+        },
+        {
+          name: 'understand-dashboard',
+          cat: 'Architecture & Design',
+          src: 'local',
+          gstack: false,
+          score: 7,
+          desc: 'Launch interactive web dashboard to visualize a codebase knowledge graph.',
+          webAlt: 'Sourcegraph Cody',
+          webScore: 8,
+          detail: {
+            langs: 'Any',
+            ides: 'Web Browser',
+            cost: 'Free (OSS)',
+            speed: 'Fast',
+            strengths: 'Visual knowledge graph, interactive exploration',
+            weaknesses: 'Requires understand graph, sub-skill',
+            best: 'Visual codebase exploration, team demos',
+          },
+        },
+        {
+          name: 'understand-diff',
+          cat: 'Architecture & Design',
+          src: 'local',
+          gstack: false,
+          score: 7,
+          desc: 'Analyze git diffs or pull requests: changed files, affected components, and risks.',
+          webAlt: 'CodeRabbit',
+          webScore: 9,
+          detail: {
+            langs: 'Any (Git)',
+            ides: 'Terminal',
+            cost: 'Free (OSS)',
+            speed: 'Fast',
+            strengths: 'Diff-aware analysis, risk assessment, affected component tracing',
+            weaknesses: 'Requires understand graph, sub-skill',
+            best: 'PR review support, change impact analysis',
+          },
+        },
+        {
+          name: 'understand-domain',
+          cat: 'Architecture & Design',
+          src: 'local',
+          gstack: false,
+          score: 7,
+          desc: 'Extract business domain knowledge from a codebase and generate an interactive domain flow graph.',
+          webAlt: 'N/A',
+          webScore: 0,
+          detail: {
+            langs: 'Any',
+            ides: 'Terminal + Web UI',
+            cost: 'Free (OSS)',
+            speed: 'Medium (indexing)',
+            strengths: 'Domain extraction, flow graph visualization',
+            weaknesses: 'Requires understand graph, sub-skill',
+            best: 'Understanding business logic, domain-driven design',
+          },
+        },
+        {
+          name: 'understand-explain',
+          cat: 'Architecture & Design',
+          src: 'local',
+          gstack: false,
+          score: 8,
+          desc: 'Deep-dive explanation of a specific file, function, or module in the codebase.',
+          webAlt: 'Sourcegraph Cody',
+          webScore: 8,
+          detail: {
+            langs: 'Any',
+            ides: 'Terminal',
+            cost: 'Free (OSS)',
+            speed: 'Fast',
+            strengths: 'Granular deep-dives, function/module level, contextual',
+            weaknesses: 'Requires understand graph, sub-skill',
+            best: 'Understanding unfamiliar code, onboarding',
+          },
+        },
+        {
+          name: 'understand-knowledge',
+          cat: 'Architecture & Design',
+          src: 'local',
+          gstack: false,
+          score: 7,
+          desc: 'Analyze a Karpathy-pattern LLM wiki knowledge base: entity extraction, implicit relationships, topic clustering.',
+          webAlt: 'N/A',
+          webScore: 0,
+          detail: {
+            langs: 'Markdown/wiki format',
+            ides: 'Terminal + Web UI',
+            cost: 'Free (OSS)',
+            speed: 'Medium (indexing)',
+            strengths: 'LLM wiki analysis, entity extraction, relationship discovery',
+            weaknesses: 'Requires understand graph, wiki format input',
+            best: 'LLM knowledge base analysis, wiki structuring',
+          },
+        },
+        {
+          name: 'understand-onboard',
+          cat: 'Architecture & Design',
+          src: 'local',
+          gstack: false,
+          score: 7,
+          desc: 'Generate onboarding guides for new team members joining a project.',
+          webAlt: 'N/A',
+          webScore: 0,
+          detail: {
+            langs: 'Any',
+            ides: 'Terminal',
+            cost: 'Free (OSS)',
+            speed: 'Fast',
+            strengths: 'Tailored onboarding, project-specific, team-focused',
+            weaknesses: 'Requires understand graph, sub-skill',
+            best: 'New team member onboarding, project handoff',
+          },
+        },
+
+        // -- APIs --
+        {
+          name: 'mcp-builder',
+          cat: 'APIs',
+          src: 'local',
+          gstack: false,
+          score: 7,
+          desc: 'Create MCP servers for LLM-tool integration: Python (FastMCP) or Node/TS.',
+          webAlt: 'FastMCP / MCP SDK',
+          webScore: 7,
+          detail: {
+            langs: 'Python, TypeScript',
+            ides: 'Any',
+            cost: 'Free (OSS)',
+            speed: 'Fast',
+            strengths: 'Best practices, dual-language, MCP-native',
+            weaknesses: 'Only MCP servers (not general APIs)',
+            best: 'Building MCP tools for LLMs',
+          },
+        },
+
+        // -- Utility --
+        {
+          name: 'diagram',
+          cat: 'Utility',
+          src: 'local',
+          gstack: true,
+          score: 8,
+          desc: 'English/mermaid → diagram triplet: source, excalidraw, SVG+PNG. Fully offline.',
+          webAlt: 'Excalidraw + Mermaid Live',
+          webScore: 8,
+          detail: {
+            langs: 'Text description',
+            ides: 'Terminal',
+            cost: 'Free (OSS)',
+            speed: 'Fast',
+            strengths: 'Offline, triplet output, editable excalidraw',
+            weaknesses: 'Excalidraw dependency',
+            best: 'Architecture diagrams, flowcharts',
+          },
+        },
+        {
+          name: 'make-pdf',
+          cat: 'Utility',
+          src: 'local',
+          gstack: true,
+          score: 8,
+          desc: 'Markdown → publication-quality PDF: margins, page breaks, cover, TOC, DRAFT watermark.',
+          webAlt: 'Pandoc / WeasyPrint',
+          webScore: 8,
+          detail: {
+            langs: 'Markdown',
+            ides: 'Terminal',
+            cost: 'Free (OSS)',
+            speed: 'Medium',
+            strengths: 'Publication quality, DRAFT watermark, TOC, page numbers',
+            weaknesses: 'Markdown-only input',
+            best: 'Document generation, report output',
+          },
+        },
+        {
+          name: 'freeze',
+          cat: 'Utility',
+          src: 'local',
+          gstack: true,
+          score: 6,
+          desc: 'Restrict edits to a directory. Blocks Edit/Write outside allowed path.',
+          webAlt: 'Git worktree',
+          webScore: 6,
+          detail: {
+            langs: 'Filesystem',
+            ides: 'Terminal',
+            cost: 'Free (OSS)',
+            speed: 'Instant',
+            strengths: 'Edit safety, scope restriction',
+            weaknesses: 'Session-scoped only',
+            best: 'Focused debugging, preventing scope creep',
+          },
+        },
+        {
+          name: 'unfreeze',
+          cat: 'Utility',
+          src: 'local',
+          gstack: true,
+          score: 6,
+          desc: 'Clear the /freeze edit boundary: allows edits to all directories again.',
+          webAlt: 'N/A',
+          webScore: 0,
+          detail: {
+            langs: 'Filesystem',
+            ides: 'Terminal',
+            cost: 'Free (OSS)',
+            speed: 'Instant',
+            strengths: 'Complements /freeze, session-scoped safety release',
+            weaknesses: 'Requires prior /freeze, gstack-only',
+            best: 'Unlocking edit scope after focused debugging',
+          },
+        },
+
+        // -- DevOps --
+        {
+          name: 'canary',
+          cat: 'DevOps',
+          src: 'local',
+          gstack: true,
+          score: 7,
+          desc: 'Post-deploy monitoring: console errors, performance regressions, page failures.',
+          webAlt: 'Datadog RUM / Sentry',
+          webScore: 9,
+          detail: {
+            langs: 'Web',
+            ides: 'Browser',
+            cost: 'Free (OSS)',
+            speed: 'Fast',
+            strengths: 'Before/after comparison, periodic checks',
+            weaknesses: 'Browser-only, no alerting infrastructure',
+            best: 'Post-deploy verification',
+          },
+        },
+        {
+          name: 'setup-deploy',
+          cat: 'DevOps',
+          src: 'local',
+          gstack: true,
+          score: 6,
+          desc: 'Configure deploy settings for /land-and-deploy: platform detection, health checks.',
+          webAlt: 'Vercel / Netlify',
+          webScore: 7,
+          detail: {
+            langs: 'Any',
+            ides: 'Terminal',
+            cost: 'Free (OSS)',
+            speed: 'Fast',
+            strengths: 'Auto-detection, CLAUDE.md config',
+            weaknesses: 'One-time setup, opinionated',
+            best: 'Initial deploy configuration',
+          },
+        },
+        {
+          name: 'landing-report',
+          cat: 'DevOps',
+          src: 'local',
+          gstack: true,
+          score: 6,
+          desc: 'Queue dashboard: VERSION slots, open PRs, sibling workspace WIP.',
+          webAlt: 'GitHub Projects',
+          webScore: 7,
+          detail: {
+            langs: 'Git',
+            ides: 'Terminal',
+            cost: 'Free (OSS)',
+            speed: 'Instant',
+            strengths: 'Workspace-aware, zero mutations',
+            weaknesses: 'Local-only, no web UI',
+            best: 'Pre-ship queue check',
+          },
+        },
+        {
+          name: 'sync-gbrain',
+          cat: 'DevOps',
+          src: 'local',
+          gstack: true,
+          score: 6,
+          desc: 'Keep gbrain current with repo code and agent search guidance.',
+          webAlt: 'Sourcegraph Cody',
+          webScore: 8,
+          detail: {
+            langs: 'Any',
+            ides: 'Terminal',
+            cost: 'Free (OSS)',
+            speed: 'Medium',
+            strengths: 'Code-surface registration, capability checks',
+            weaknesses: 'Requires gbrain setup, gbrain-dependent',
+            best: 'Agent search optimization',
+          },
+        },
+        {
+          name: 'setup-gbrain',
+          cat: 'DevOps',
+          src: 'local',
+          gstack: true,
+          score: 6,
+          desc: 'Set up gbrain for this coding agent: install CLI, init PGLite/Supabase brain, register MCP, capture trust policy.',
+          webAlt: 'Sourcegraph Cody',
+          webScore: 8,
+          detail: {
+            langs: 'Any',
+            ides: 'Terminal',
+            cost: 'Free (OSS)',
+            speed: 'Fast',
+            strengths: 'One-command setup, dual backend (PGLite/Supabase), MCP registration',
+            weaknesses: 'One-time use, gbrain-specific, requires database',
+            best: 'Initial gbrain configuration, agent memory setup',
+          },
+        },
+
+        // -- Deployment --
+        {
+          name: 'ship',
+          cat: 'Deployment',
+          src: 'local',
+          gstack: true,
+          score: 8,
+          desc: 'Full ship workflow: merge base, tests, diff, VERSION bump, CHANGELOG, commit, push, PR.',
+          webAlt: 'GitHub Actions + Release Please',
+          webScore: 8,
+          detail: {
+            langs: 'Any (Git)',
+            ides: 'Terminal',
+            cost: 'Free (OSS)',
+            speed: 'Medium',
+            strengths: 'End-to-end, conventional commits, structured',
+            weaknesses: 'Terminal-only, gstack workflow',
+            best: 'Structured release workflow',
+          },
+        },
+        {
+          name: 'land-and-deploy',
+          cat: 'Deployment',
+          src: 'local',
+          gstack: true,
+          score: 7,
+          desc: 'Land PR + deploy + canary verify. Post-merge production health check.',
+          webAlt: 'Vercel / Railway auto-deploy',
+          webScore: 8,
+          detail: {
+            langs: 'Any',
+            ides: 'Terminal',
+            cost: 'Free (OSS)',
+            speed: 'Medium',
+            strengths: 'Ship-to-production pipeline, canary verification',
+            weaknesses: 'Opinionated workflow',
+            best: 'Production deployment with verification',
+          },
+        },
+
+        // -- iOS --
+        {
+          name: 'ios-qa',
+          cat: 'iOS',
+          src: 'local',
+          gstack: true,
+          score: 8,
+          desc: 'Live-device iOS QA: USB CoreDevice tunnel, vision-driven agent loop.',
+          webAlt: 'Xcode UI Testing',
+          webScore: 6,
+          detail: {
+            langs: 'SwiftUI',
+            ides: 'Real iOS device',
+            cost: 'Free (OSS)',
+            speed: 'Medium',
+            strengths: 'Real device, vision-driven, autonomous loop',
+            weaknesses: 'iOS-only, requires device',
+            best: 'iOS UI testing on real devices',
+          },
+        },
+        {
+          name: 'ios-fix',
+          cat: 'iOS',
+          src: 'local',
+          gstack: true,
+          score: 7,
+          desc: 'Autonomous iOS bug fixer: find bug → fix → rebuild → redeploy → verify.',
+          webAlt: 'Xcode Fix-it',
+          webScore: 5,
+          detail: {
+            langs: 'Swift',
+            ides: 'Real device',
+            cost: 'Free (OSS)',
+            speed: 'Medium',
+            strengths: 'Zero human intervention, regression test fixture',
+            weaknesses: 'iOS-only, requires device, /ios-qa dependency',
+            best: 'Automated iOS bug fixing',
+          },
+        },
+        {
+          name: 'ios-design-review',
+          cat: 'iOS',
+          src: 'local',
+          gstack: true,
+          score: 7,
+          desc: 'iOS visual design audit: real-device screenshots, Apple HIG, DESIGN.md.',
+          webAlt: 'SwiftUI Preview',
+          webScore: 5,
+          detail: {
+            langs: 'SwiftUI',
+            ides: 'Real device',
+            cost: 'Free (OSS)',
+            speed: 'Medium',
+            strengths: 'Apple HIG evaluation, real device, 0-10 scoring',
+            weaknesses: 'iOS-only, requires device',
+            best: 'iOS design QA',
+          },
+        },
+        {
+          name: 'ios-clean',
+          cat: 'iOS',
+          src: 'local',
+          gstack: true,
+          score: 6,
+          desc: 'Remove DebugBridge SPM, #if DEBUG wiring, StateServer, DebugOverlay.',
+          webAlt: 'Swift Lint + script',
+          webScore: 5,
+          detail: {
+            langs: 'Swift',
+            ides: 'Terminal',
+            cost: 'Free (OSS)',
+            speed: 'Fast',
+            strengths: 'Thorough cleanup, structural guard',
+            weaknesses: 'iOS-only, post-QA cleanup only',
+            best: 'Cleanup after iOS QA session',
+          },
+        },
+        {
+          name: 'ios-sync',
+          cat: 'iOS',
+          src: 'local',
+          gstack: true,
+          score: 6,
+          desc: 'Regenerate iOS debug bridge: StateServer, DebugOverlay, accessors.',
+          webAlt: 'N/A (custom)',
+          webScore: 0,
+          detail: {
+            langs: 'Swift',
+            ides: 'Terminal',
+            cost: 'Free (OSS)',
+            speed: 'Fast',
+            strengths: 'Template-driven, accessor generation',
+            weaknesses: 'iOS-only, gstack-specific',
+            best: 'iOS debug bridge refresh',
+          },
+        },
+
+        // -- Meta --
+        {
+          name: 'ai-session-handoff',
+          cat: 'Meta',
+          src: 'local',
+          gstack: false,
+          score: 8,
+          desc: 'Audit long AI session, inspect Git state, produce compact continuation plan.',
+          webAlt: 'N/A',
+          webScore: 0,
+          detail: {
+            langs: 'N/A',
+            ides: 'Terminal',
+            cost: 'Free (OSS)',
+            speed: 'Medium',
+            strengths: 'Zero-context-loss resume, git-aware',
+            weaknesses: 'Session-scoped',
+            best: 'Long session continuation',
+          },
+        },
+        {
+          name: 'handoff',
+          cat: 'Meta',
+          src: 'local',
+          gstack: false,
+          score: 7,
+          desc: 'Compact conversation into handoff doc for another agent.',
+          webAlt: 'N/A',
+          webScore: 0,
+          detail: {
+            langs: 'N/A',
+            ides: 'Terminal',
+            cost: 'Free (OSS)',
+            speed: 'Fast',
+            strengths: 'Agent-to-agent handoff, compact output',
+            weaknesses: 'Conversation-scoped',
+            best: 'Agent handoff between sessions',
+          },
+        },
+        {
+          name: 'context-save',
+          cat: 'Meta',
+          src: 'local',
+          gstack: true,
+          score: 7,
+          desc: 'Save working context: git state, decisions, remaining work for resume.',
+          webAlt: 'N/A',
+          webScore: 0,
+          detail: {
+            langs: 'N/A',
+            ides: 'Terminal',
+            cost: 'Free (OSS)',
+            speed: 'Fast',
+            strengths: 'Git state + decisions capture',
+            weaknesses: 'Manual trigger',
+            best: 'Mid-session checkpointing',
+          },
+        },
+        {
+          name: 'context-restore',
+          cat: 'Meta',
+          src: 'local',
+          gstack: true,
+          score: 7,
+          desc: 'Restore saved context from /context-save across workspace handoffs.',
+          webAlt: 'N/A',
+          webScore: 0,
+          detail: {
+            langs: 'N/A',
+            ides: 'Terminal',
+            cost: 'Free (OSS)',
+            speed: 'Fast',
+            strengths: 'Cross-workspace restore',
+            weaknesses: 'Requires prior save',
+            best: 'Resuming interrupted work',
+          },
+        },
+        {
+          name: 'skill-creator',
+          cat: 'Meta',
+          src: 'local',
+          gstack: false,
+          score: 7,
+          desc: 'Create, modify, improve skills. Run evals, benchmark, optimize triggering.',
+          webAlt: 'N/A',
+          webScore: 0,
+          detail: {
+            langs: 'SKILL.md format',
+            ides: 'Terminal',
+            cost: 'Free (OSS)',
+            speed: 'Medium',
+            strengths: 'Full skill lifecycle, evals, benchmarking',
+            weaknesses: 'Self-referential (skill about skills)',
+            best: 'Building new skills',
+          },
+        },
+        {
+          name: 'write-a-skill',
+          cat: 'Meta',
+          src: 'local',
+          gstack: false,
+          score: 6,
+          desc: 'Create new agent skills with proper structure and progressive disclosure.',
+          webAlt: 'N/A',
+          webScore: 0,
+          detail: {
+            langs: 'SKILL.md format',
+            ides: 'Terminal',
+            cost: 'Free (OSS)',
+            speed: 'Fast',
+            strengths: 'Structured skill creation, bundled resources',
+            weaknesses: 'Simpler than skill-creator',
+            best: 'Quick skill creation',
+          },
+        },
+        {
+          name: 'gstack',
+          cat: 'Meta',
+          src: 'local',
+          gstack: true,
+          score: 6,
+          desc: 'Router for gstack suite: sends requests to right skill (planning, review, QA, etc.).',
+          webAlt: 'N/A',
+          webScore: 0,
+          detail: {
+            langs: 'N/A',
+            ides: 'Terminal',
+            cost: 'Free (OSS)',
+            speed: 'Instant',
+            strengths: 'Unified entry point, routing',
+            weaknesses: 'Router only, no direct value',
+            best: 'Accessing gstack skills',
+          },
+        },
+        {
+          name: 'learn',
+          cat: 'Meta',
+          src: 'local',
+          gstack: true,
+          score: 6,
+          desc: 'Manage project learnings: review, search, prune, export cross-session.',
+          webAlt: 'N/A',
+          webScore: 0,
+          detail: {
+            langs: 'N/A',
+            ides: 'Terminal',
+            cost: 'Free (OSS)',
+            speed: 'Fast',
+            strengths: 'Cross-session knowledge persistence',
+            weaknesses: 'gstack-specific, requires setup',
+            best: 'Capturing recurring patterns',
+          },
+        },
+        {
+          name: 'find-skills',
+          cat: 'Meta',
+          src: 'local',
+          gstack: false,
+          score: 5,
+          desc: 'Discover and install agent skills for specific capabilities.',
+          webAlt: 'N/A',
+          webScore: 0,
+          detail: {
+            langs: 'N/A',
+            ides: 'Terminal',
+            cost: 'Free (OSS)',
+            speed: 'Fast',
+            strengths: 'Skill discovery assistant',
+            weaknesses: 'Only finds installed skills',
+            best: 'Finding relevant skills',
+          },
+        },
+        {
+          name: 'opencode-agents-reformatter',
+          cat: 'Meta',
+          src: 'local',
+          gstack: false,
+          score: 6,
+          desc: 'Reformat Claude Code rule files into opencode-compatible format. Split AGENTS.md.',
+          webAlt: 'N/A',
+          webScore: 0,
+          detail: {
+            langs: 'Markdown/rules',
+            ides: 'Terminal',
+            cost: 'Free (OSS)',
+            speed: 'Fast',
+            strengths: 'Format migration, progressive disclosure',
+            weaknesses: 'Format-specific, one-time use',
+            best: 'Migrating from Claude Code to opencode',
+          },
+        },
+        {
+          name: 'skillify',
+          cat: 'Meta',
+          src: 'local',
+          gstack: true,
+          score: 7,
+          desc: 'Codify successful scrape into permanent browser-skill. ~200ms future calls.',
+          webAlt: 'N/A',
+          webScore: 0,
+          detail: {
+            langs: 'TypeScript',
+            ides: 'Terminal',
+            cost: 'Free (OSS)',
+            speed: 'Fast',
+            strengths: 'Performance optimization, self-improving',
+            weaknesses: 'Scrape-dependent, TS output',
+            best: 'Persisting scraped data flows',
+          },
+        },
+        {
+          name: 'gstack-upgrade',
+          cat: 'Meta',
+          src: 'local',
+          gstack: true,
+          score: 5,
+          desc: 'Upgrade gstack to the latest version: detects global vs vendored install, shows changelog.',
+          webAlt: 'npm update',
+          webScore: 5,
+          detail: {
+            langs: 'Shell',
+            ides: 'Terminal',
+            cost: 'Free (OSS)',
+            speed: 'Fast',
+            strengths: 'Auto-detection of install type, changelog display',
+            weaknesses: 'gstack-specific, single-purpose, one-time per upgrade',
+            best: 'Keeping gstack current',
+          },
+        },
+      ]
+
+      // ========= CATEGORIES =========
+      const CAT_ORDER = [
+        'Debugging', 'Code Review', 'Testing', 'Security', 'Performance',
+        'Design', 'UI/UX', 'Project Planning', 'Code Generation', 'Documentation',
+        'Data Processing', 'Automation', 'Browser/QA', 'AI/LLM', 'Research',
+        'Architecture & Design', 'APIs', 'Utility', 'DevOps', 'Deployment', 'iOS', 'Meta',
+      ]
+      const CAT_ICONS = {
+        Debugging:'\uD83D\uDD0D','Code Review':'\uD83D\uDC40',Testing:'\u2705',Security:'\uD83D\uDD12',
+        Performance:'\u26A1',Design:'\uD83C\uDFA8','UI/UX':'\uD83D\uDD8C\uFE0F',
+        'Project Planning':'\uD83D\uDCCA','Code Generation':'\u2328\uFE0F',Documentation:'\uD83D\uDCC4',
+        'Data Processing':'\uD83D\uDDC2\uFE0F',Automation:'\u2699\uFE0F','Browser/QA':'\uD83C\uDF10',
+        'AI/LLM':'\uD83E\uDD16',Research:'\uD83D\uDD0D','Architecture & Design':'\uD83C\uDFD7\uFE0F',
+        APIs:'\uD83D\uDD17',Utility:'\uD83D\uDD27',DevOps:'\uD83D\uDE80',Deployment:'\uD83D\uDEC2\uFE0F',
+        iOS:'\uD8B3\uDE0A',Meta:'\u2699\uFE0F',
+      }
+
+      // ========= APP STATE =========
+      let currentTab = 'skills'
+      let currentFilter = 'all'
+      let searchQuery = ''
+      let expandedCards = new Set()
+      let recentlyViewed = JSON.parse(localStorage.getItem('arsenal_recently_viewed') || '[]')
+      let bookmarks = JSON.parse(localStorage.getItem('arsenal_bookmarks') || '{}')
+      let annotations = JSON.parse(localStorage.getItem('arsenal_annotations') || '{}')
+      let teamCode = localStorage.getItem('arsenal_team_code') || ''
+      let analytics = JSON.parse(localStorage.getItem('arsenal_analytics') || '{"views":{},"expands":{},"searches":0}')
+      let exportConfig = { title: 'Skill Arsenal Report', subtitle: 'Curated agent skills & tools', brandColor: '#3b82f6', filterBookmarks: false }
+
+      function saveBookmarks() { localStorage.setItem('arsenal_bookmarks', JSON.stringify(bookmarks)) }
+      function saveAnnotations() { localStorage.setItem('arsenal_annotations', JSON.stringify(annotations)) }
+      function saveAnalytics() { localStorage.setItem('arsenal_analytics', JSON.stringify(analytics)) }
+      function saveRecentlyViewed() { localStorage.setItem('arsenal_recently_viewed', JSON.stringify(recentlyViewed)) }
+
+      function trackView(name) { analytics.views[name] = (analytics.views[name] || 0) + 1; saveAnalytics() }
+      function trackExpand(cat) { analytics.expands[cat] = (analytics.expands[cat] || 0) + 1; saveAnalytics() }
+      function trackSearch() { analytics.searches++; saveAnalytics() }
+      function trackRecentlyViewed(name) {
+        recentlyViewed = recentlyViewed.filter(n => n !== name)
+        recentlyViewed.unshift(name)
+        if (recentlyViewed.length > 20) recentlyViewed = recentlyViewed.slice(0, 20)
+        saveRecentlyViewed()
+      }
+      function copySkillName(name) { navigator.clipboard.writeText(name).then(() => showToast('Copied: ' + name)).catch(() => {}) }
+      function recentlyClicked(name) {
+        currentFilter = 'all'; searchQuery = ''; document.getElementById('searchInput').value = ''
+        render()
+        setTimeout(() => {
+          const card = document.querySelector(`.card[data-name="${name}"]`)
+          if (card) { card.scrollIntoView({behavior:'smooth',block:'center'}); card.style.outline='2px solid var(--accent)'; setTimeout(()=>card.style.outline='',2000) }
+        }, 50)
+      }
+
+      // ========= RENDER =========
+      function renderFilterChips() {
+        const cats = [...new Set(SKILLS.map(s => s.cat))].sort((a,b) => CAT_ORDER.indexOf(a) - CAT_ORDER.indexOf(b))
+        const chips = document.getElementById('filterChips')
+        chips.innerHTML = `<span class="chip ${currentFilter==='all'?'active':''}" data-filter="all">All</span><span class="chip ${currentFilter==='local'?'active':''}" data-filter="local">Local</span><span class="chip ${currentFilter==='web'?'active':''}" data-filter="web">Web</span><span class="chip-sep"></span>`
+        cats.forEach(c => {
+          chips.innerHTML += `<span class="chip ${currentFilter===('cat:'+c)?'active':''}" data-filter="cat:${c}">${CAT_ICONS[c]||''} ${c}</span>`
+        })
+      }
+
+      function render() {
+        const filtered = SKILLS.filter((s) => {
+          if (currentFilter === 'local' && s.src !== 'local') return false
+          if (currentFilter === 'web' && s.src !== 'web') return false
+          if (currentFilter.startsWith('cat:') && s.cat !== currentFilter.slice(4)) return false
+          if (searchQuery) {
+            const q = searchQuery.toLowerCase()
+            const match = s.name.toLowerCase().includes(q) || s.cat.toLowerCase().includes(q) || s.desc.toLowerCase().includes(q) || (s.webAlt || '').toLowerCase().includes(q)
+            if (!match) return false
+          }
+          return true
+        })
+        renderFilterChips()
+        const localCount = SKILLS.filter((s) => s.src === 'local').length
+        const webCount = SKILLS.filter((s) => s.src === 'web').length
+        document.getElementById('totalCount').textContent = `${SKILLS.length} skills (${localCount} local, ${webCount} web)`
+        document.getElementById('statsRow').innerHTML = `
+          <div class="stat-box"><div class="num">${SKILLS.length}</div><div class="lbl">Total Skills</div></div>
+          <div class="stat-box"><div class="num">${localCount}</div><div class="lbl">Local Installed</div></div>
+          <div class="stat-box"><div class="num">${webCount}</div><div class="lbl">Web Discovered</div></div>
+          <div class="stat-box"><div class="num">${CAT_ORDER.filter(c => SKILLS.some(s => s.cat === c)).length}</div><div class="lbl">Categories</div></div>`
+        document.getElementById('statsLegend').innerHTML = `<div style="font-size:.7rem;color:var(--text2);text-align:center;padding:0 16px;line-height:1.5"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:2px"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg> <strong>local</strong> = agent skill · <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:2px"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> <strong>web</strong> = external tool · <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:2px"><polyline points="20 6 9 17 4 12"/></svg> <strong>npm</strong> badge = also installed locally</div>`
+
+        // Recently viewed bar
+        const recentItems = recentlyViewed.filter(n => SKILLS.some(s => s.name === n)).slice(0, 8)
+        const recentBar = document.getElementById('recentBar')
+        if (recentItems.length) {
+          recentBar.innerHTML = `<span class="recent-label">Recent:</span>${recentItems.map(n => `<span class="recent-chip" onclick="recentlyClicked('${n.replace(/'/g,"\\'")}')">${n}</span>`).join('')}`
+        } else { recentBar.innerHTML = '' }
+
+        // Nav
+        const catCounts = {}
+        SKILLS.forEach(s => { catCounts[s.cat] = (catCounts[s.cat] || 0) + 1 })
+        let navHtml = ''
+        CAT_ORDER.filter(c => catCounts[c]).forEach(c => {
+          navHtml += `<div class="nav-cat" data-cat="${c}">${CAT_ICONS[c]||''} ${c} <span class="badge">${catCounts[c]}</span> <span class="collapse-icon collapsed">&#9660;</span></div><div class="nav-items collapsed" data-cat="${c}">`
+          SKILLS.filter(s => s.cat === c).forEach(s => {
+            navHtml += `<a class="nav-item" data-cat="${c}" data-name="${s.name}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:4px">${s.src==='local'?'<path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>':'<circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>'}</svg> ${s.name}${s.installed?' <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-left:2px;color:var(--success)"><polyline points="20 6 9 17 4 12"/></svg>':''}</a>`
+          })
+          navHtml += `</div>`
+        })
+        document.getElementById('sidebarNav').innerHTML = navHtml
+        if (currentTab === 'skills') renderSkills(filtered)
+        else if (currentTab === 'compare') renderCompare(filtered)
+        else if (currentTab === 'decide') renderDecide()
+        updateBookmarkBadge()
+      }
+
+      function renderSkills(skills) {
+        const grouped = {}
+        CAT_ORDER.forEach(c => { const s = skills.filter(x => x.cat === c); if (s.length) grouped[c] = s })
+        let html = ''
+        Object.keys(grouped).forEach(cat => {
+          html += `<div class="section" data-cat="${cat}"><div class="section-title">${CAT_ICONS[cat]||''} ${cat} <span class="cat-count">(${grouped[cat].length})</span></div><div class="card-grid">`
+          grouped[cat].forEach(s => {
+            const isLocal = s.src === 'local'
+            const badgeHtml = isLocal ? (s.gstack ? '<span class="gstack-badge">gstack</span>' : '<span class="local-badge">local</span>') : `<span class="gstack-badge" style="background:var(--accent);color:var(--surface)">web</span>${s.installed?' <span class="npm-badge">npm ✔</span>':''}`
+            const webAltHtml = s.webAlt && s.webScore ? `<div style="font-size:.7rem;color:var(--text2);padding:0 16px 4px">vs ${s.webAlt} (${s.webScore}/10)</div>` : ''
+            const isExpanded = expandedCards.has(s.name)
+            const d = s.detail || {}
+            html += `<div class="card" data-name="${s.name}" data-cat="${s.cat}" data-src="${s.src}">
+        <div class="card-header">
+          <div><div class="card-name">${s.name} ${badgeHtml}</div></div>
+          <div style="display:flex;align-items:center;gap:2px;opacity:0;transition:opacity 0.12s" class="card-actions">
+            <button class="action-btn" onclick="event.stopPropagation();copySkillName('${s.name.replace(/'/g,"\\'")}')" title="Copy name"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+            <button class="action-btn ${bookmarks[s.name]?'bookmarked':''}" onclick="toggleBookmark('${s.name.replace(/'/g,"\\'")}');event.stopPropagation()" title="Bookmark"><svg width="14" height="14" viewBox="0 0 24 24" fill="${bookmarks[s.name]?'currentColor':'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
+            <button class="action-btn" onclick="event.stopPropagation();toggleAnnotationForm('${s.name.replace(/'/g,"\\'")}')" title="Add note"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></button>
+          </div>
+          <div class="card-score">${s.score}/10</div>
+        </div>
+        <div class="card-cat">${cat}</div>
+        <div class="card-desc">${s.desc}</div>
+        ${webAltHtml}
+        <div class="card-detail ${isExpanded?'open':''}" id="detail-${s.name.replace(/\s/g,'_')}">
+          ${s.url?`<div style="margin-bottom:6px"><a href="${s.url}" target="_blank">${s.url}</a></div>`:''}
+          ${(()=>{const r=[],p=(l,v)=>{if(v)r.push(`<tr><td>${l}</td><td>${v}</td></tr>`)};p('Languages',d.langs);p('IDEs',d.ides);p('Cost',d.cost);p('Speed',d.speed);p('Strengths',d.strengths);p('Weaknesses',d.weaknesses);p('Best for',d.best);return r.length?`<table>${r.join('')}</table>`:''})()}
+        </div>
+        <div class="card-expand" data-name="${s.name}">${isExpanded?'▲ Less':'▼ More'}</div>
+      </div>`
+          })
+          html += '</div></div>'
+        })
+        if (!Object.keys(grouped).length) html = `<div class="empty">No skills match your filters. Try a different search.</div>`
+        document.getElementById('tabSkills').innerHTML = html
+        document.querySelectorAll('.card-expand').forEach(el => {
+          el.addEventListener('click', e => { e.stopPropagation(); const n=el.dataset.name; if(expandedCards.has(n)) { expandedCards.delete(n) } else { expandedCards.add(n); trackRecentlyViewed(n) }; render() })
+        })
+        document.querySelectorAll('.card').forEach(card => {
+          card.addEventListener('click', e => {
+            if (e.target.closest('.card-expand')||e.target.closest('a')||e.target.closest('.action-btn')) return
+            const n=card.dataset.name; if(expandedCards.has(n)) { expandedCards.delete(n) } else { expandedCards.add(n); trackRecentlyViewed(n) }; render()
+          })
+        })
+      }
+
+      function renderCompare(skills) {
+        let html = '<p style="font-size:.85rem;color:var(--text2);margin-bottom:16px">Local skills vs web alternatives ranked 1-10 across key dimensions. Higher is better.</p>'
+        const compareCats = ['Debugging','Code Review','Testing','Security','Design','Code Generation','Performance']
+        compareCats.forEach(cat => {
+          const local = SKILLS.filter(s=>s.cat===cat&&s.src==='local').sort((a,b)=>b.score-a.score)
+          const web = SKILLS.filter(s=>s.cat===cat&&s.src==='web').sort((a,b)=>b.score-a.score)
+          if (!local.length&&!web.length) return
+          html += `<div class="section"><div class="section-title">${CAT_ICONS[cat]||''} ${cat} — Best Picks</div><div class="table-wrap"><table class="comp"><tr><th>Rank</th><th>Skill</th><th>Type</th><th>Score</th><th>Cost</th><th>Best For</th></tr>`
+          let rank = 1; [...local,...web].sort((a,b)=>b.score-a.score).slice(0,8).forEach(s => {
+            const d=s.detail||{}; const sc=s.score>=8?'high':s.score>=6?'med':'low'
+            html += `<tr><td>${rank}</td><td><strong>${s.name}</strong></td><td>${s.src==='local'?'📂 Local':'🌐 Web'+(s.installed?' <span style="font-size:.65rem;background:var(--success);color:#fff;padding:0 4px;border-radius:2px">npm</span>':'')}</td><td class="score ${sc}">${s.score}</td><td>${d.cost||'-'}</td><td>${d.best||s.cat}</td></tr>`
+            rank++
+          })
+          html += '</table></div></div>'
+        })
+        html += '<div class="section"><div class="section-title">🏆 Overall Top 20</div><div class="table-wrap"><table class="comp"><tr><th>Rank</th><th>Skill</th><th>Category</th><th>Type</th><th>Score</th><th>Best For</th></tr>'
+        ;[...SKILLS].sort((a,b)=>b.score-a.score).slice(0,20).forEach((s,i)=>{
+          const d=s.detail||{}; const sc=s.score>=8?'high':s.score>=6?'med':'low'
+          html+=`<tr><td>${i+1}</td><td><strong>${s.name}</strong></td><td>${s.cat}</td><td>${s.src==='local'?'Local':'Web'+(s.installed?' <span style="font-size:.65rem;background:var(--success);color:#fff;padding:0 4px;border-radius:2px">npm</span>':'')}</td><td class="score ${sc}">${s.score}</td><td>${d.best||'-'}</td></tr>`
+        })
+        html+='</table></div></div>'; document.getElementById('tabCompare').innerHTML = html
+      }
+
+      const DECIDE_NODES = [
+        {q:'🔍 Debug a production bug',a:['<strong>chronos-debugger</strong> (local) — AGR + PDM + autonomous fix loop','<strong>investigate</strong> (local) — 4-phase RCA, Iron Law','→ <strong>Sentry Seer</strong> (web) — Sentry telemetry + Autofix PRs','→ <strong>Chronos</strong> (web) — time-travel debugging for JS/TS','<span class="note">Fallback: debugger skill for stack trace analysis</span>']},
+        {q:'📝 Review a pull request',a:['<strong>review</strong> (local) — pre-landing safety check (SQL, trust boundaries)','<strong>code-review</strong> (local) — CodeRabbit-powered default skill','→ <strong>CodeRabbit</strong> (web) — best all-around. F1 51.2%','→ <strong>Greptile</strong> (web) — full-repo indexing for large codebases','<span class="note">Fallback: claude skill for adversarial second opinion</span>']},
+        {q:'🎨 Design a new feature UI',a:['<strong>frontend-design</strong> or <strong>impeccable</strong> (local) — production-grade design','→ <strong>v0 by Vercel</strong> (web) — fastest path to React/shadcn','→ <strong>Google Stitch</strong> (web) — free ideation with DESIGN.md','→ <strong>Figma AI</strong> (web) — Figma-native team workflow','<span class="note">Fallback: design-consultation for design system from scratch</span>']},
+        {q:'⚙️ Improve performance',a:['<strong>performance</strong> (local) — Web perf: CWV, bundle, Lighthouse','<strong>benchmark</strong> (local) — CWV baselines, before/after','→ <strong>Lighthouse CI</strong> (web) — automated perf budgets in CI','→ <strong>WebPageTest</strong> (web) — deep multi-location analysis','<span class="note">Fallback: manual profiling with browser DevTools</span>']},
+        {q:'🔒 Run a security audit',a:['<strong>cso</strong> (local) — secrets, supply chain, CI/CD, OWASP, STRIDE','→ <strong>Semgrep + Snyk</strong> (web) — SAST + full-stack','→ <strong>CodeQL</strong> (web) — deep semantic data-flow analysis','<span class="note">Fallback: careful/guard for operational safety</span>']},
+        {q:'✨ Generate production code',a:['<strong>implement</strong> (local) — systematic plan-driven multi-phase impl','→ <strong>Claude Code</strong> (web) — best-in-class autonomous agent','→ <strong>Cursor</strong> (web) — fastest daily editing, tab completions','→ <strong>Aider</strong> (web) — free, open-source, Git-native','<span class="note">Fallback: rebuild-feature for fixing AI-generated code</span>']},
+        {q:'✅ Run QA on a web app',a:['<strong>qa</strong> (local) — 3-tier (Quick/Standard/Exhaustive) test-fix-verify','→ <strong>Playwright</strong> (web) — 30M weekly downloads, trace viewer','→ <strong>Cypress</strong> (web) — best DX for component testing','→ <strong>Assrt</strong> (web) — AI-generated Playwright tests','<span class="note">Fallback: browse for quick manual QA checks</span>']},
+        {q:'💡 Plan a feature / brainstorm',a:['<strong>office-hours</strong> (local) — YC 6-forcing-questions','<strong>plan-ceo-review</strong> (local) — strategic scope evaluation','→ <strong>spec</strong> (local) — intent → executable spec + GitHub issue','→ <strong>write-implementation-plan</strong> (local) — handoff-ready plan','→ <strong>planseal</strong> (local) — GORE-grounded plans with verdicts','<span class="note">Fallback: grill-with-docs to stress-test against codebase</span>']},
+        {q:'📘 Write / update documentation',a:['<strong>document-generate</strong> (local) — Diataxis framework','<strong>document-release</strong> (local) — post-ship diff-based sync','→ <strong>Mintlify</strong> or <strong>GitBook AI</strong> (web) — hosted docs + AI','<span class="note">Fallback: make-pdf for PDF output of markdown docs</span>']},
+        {q:'🛠️ Understand an unfamiliar codebase',a:['<strong>understand</strong> (local) — interactive knowledge graph (8 sub-skills)','<strong>understand-explain</strong> (local) — deep-dive file explanation','<strong>understand-chat</strong> (local) — codebase Q&A via knowledge graph','→ <strong>Sourcegraph Cody</strong> or <strong>Augment Code</strong> (web)','<span class="note">Fallback: diagram for architecture visualization</span>']},
+        {q:'🚀 Ship a release',a:['<strong>ship</strong> (local) — merge, tests, version bump, CHANGELOG, PR','<strong>land-and-deploy</strong> (local) — ship + deploy + canary verify','→ <strong>GitHub Actions + Release Please</strong> (web)','<span class="note">Fallback: landing-report to check queue before shipping</span>']},
+        {q:'📱 Test / debug iOS app on device',a:['<strong>ios-qa</strong> (local) — live device, vision-driven agent loop','<strong>ios-fix</strong> (local) — auto-fix: find → fix → rebuild → verify','→ <strong>Xcode UI Testing</strong> (web) — native Apple framework','<span class="note">Fallback: ios-design-review for visual polish checks</span>']},
+        {q:'🔍 Research recent opinions on a topic',a:['<strong>last30days</strong> (local) — Reddit, X, YouTube, TikTok, HN, GitHub','→ Google / Perplexity (web) — broader historical research','<span class="note">Fallback: scrape for targeted data extraction</span>']},
+        {q:'🤖 Compare LLM models for a task',a:['<strong>benchmark-models</strong> (local) — Claude vs GPT vs Gemini','→ <strong>Artificial Analysis</strong> (web) — independent benchmarks','<span class="note">Fallback: run manual comparison with Aider</span>']},
+        {q:'💨 Reduce LLM token costs / compress context',a:['<strong>Headroom</strong> (local) — compresses tool output 70-95%','→ Run headroom proxy + set provider baseURL','→ <strong>LLMLingua</strong> (web) — alternative compression','<span class="note">Fallback: caveman skill for output-style compression</span>']},
+      ]
+      function renderDecide() {
+        document.getElementById('tabDecide').innerHTML = `<p style="font-size:.85rem;color:var(--text2);margin-bottom:16px">"If I need to …" — pick the right skill for your task.</p><div class="tree">${DECIDE_NODES.map(n=>`<div class="tree-node"><span class="q">${n.q}</span>${n.a.map(a=>`<span class="a">${a}</span>`).join('')}</div>`).join('')}</div>`
+      }
+
+      // ========= BOOKMARKS =========
+      function toggleBookmark(name) {
+        if (bookmarks[name]) delete bookmarks[name]
+        else bookmarks[name] = { added: Date.now() }
+        saveBookmarks(); render(); updateBookmarkBadge()
+      }
+      function updateBookmarkBadge() {
+        const count = Object.keys(bookmarks).length
+        const badge = document.getElementById('bookmarkBadge')
+        if (badge) { badge.textContent = count; badge.style.display = count > 0 ? '' : 'none'; if (count>0) { badge.classList.remove('badge-pop'); void badge.offsetWidth; badge.classList.add('badge-pop') } }
+      }
+
+      function toggleAnnotationForm(name) {
+        const form = document.querySelector(`.annotation-form[data-name="${name}"]`)
+        if (form) { form.classList.toggle('open'); if (!form.classList.contains('open')) render(); return }
+        const card = document.querySelector(`.card[data-name="${name}"]`)
+        const div = document.createElement('div'); div.className = 'annotation-form open'; div.dataset.name = name
+        div.innerHTML = `<textarea placeholder="Add a note about this skill...">${annotations[name]||''}</textarea><div class="share-btn-row"><button class="share-btn" onclick="saveAnnotation('${name.replace(/'/g,"\\'")}')">Save</button></div>`
+        card.appendChild(div)
+        div.querySelector('textarea').focus()
+      }
+
+      function saveAnnotation(name) {
+        const form = document.querySelector(`.annotation-form[data-name="${name}"]`)
+        if (!form) return
+        const val = form.querySelector('textarea').value.trim()
+        if (val) annotations[name] = val; else delete annotations[name]
+        saveAnnotations(); form.classList.remove('open'); render()
+      }
+
+      function openBookmarksPanel() {
+        const panel = document.getElementById('bookmarkPanel')
+        document.querySelectorAll('.share-panel.active,.info-panel.active').forEach(p=>p.classList.remove('active'))
+        if (panel.classList.contains('active')) { panel.classList.remove('active'); return }
+        const items = Object.entries(bookmarks).sort((a,b)=>b[1].added-a[1].added)
+        panel.innerHTML = `
+          <div class="panel-header">
+            <h4 style="margin:0;font-size:.85rem"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:6px"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg> Bookmarks (${items.length})</h4>
+            <button class="panel-close" onclick="document.getElementById('bookmarkPanel').classList.remove('active')" aria-label="Close bookmarks panel">&times;</button>
+          </div>
+          ${items.length===0?'<p style="font-size:.75rem;color:var(--text2)">No bookmarks yet. Click the bookmark icon on any skill card.</p>':items.map(([name,data])=>`
+            <div class="bookmark-item" onclick="navigateToCard('${name}')">${name} <span style="font-size:.65rem;color:var(--text2);margin-left:6px">${new Date(data.added).toLocaleDateString()}</span></div>`).join('')}`
+        panel.classList.add('active')
+      }
+
+      function navigateToCard(name) {
+        document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'))
+        document.querySelector('.tab[data-tab="skills"]').classList.add('active')
+        document.querySelectorAll('.tab-content').forEach(tc=>tc.classList.remove('active'))
+        document.getElementById('tabSkills').classList.add('active'); currentTab = 'skills'
+        if (searchQuery) { searchQuery=''; document.getElementById('searchInput').value='' }
+        render()
+        const card = document.querySelector(`.card[data-name="${name}"]`)
+        if (card) { card.scrollIntoView({behavior:'smooth',block:'center'}); card.style.outline='2px solid var(--accent)'; setTimeout(()=>card.style.outline='',2000) }
+        document.querySelectorAll('.bookmark-panel.active').forEach(p=>p.classList.remove('active'))
+      }
+
+      // ========= TOAST =========
+      function closeAllPanels() {
+        ['bookmarkPanel','sharePanel','infoPanel'].forEach(id => {
+          const el = document.getElementById(id); if (el) el.classList.remove('active')
+        })
+      }
+      function goHome() {
+        currentTab = 'skills'; currentFilter = 'all'; searchQuery = ''; expandedCards.clear()
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'))
+        document.querySelector('.tab[data-tab="skills"]').classList.add('active')
+        document.querySelectorAll('.tab-content').forEach(tc => tc.classList.remove('active'))
+        document.getElementById('tabSkills').classList.add('active')
+        const inp = document.getElementById('searchInput'); if (inp) inp.value = ''
+        closeAllPanels(); render(); window.scrollTo({ top: 0, behavior: 'smooth' })
+      }
+      function showToast(msg) {
+        const t = document.getElementById('toast')
+        if (!t) return; t.textContent = msg; t.classList.add('active')
+        clearTimeout(t._hide); t._hide = setTimeout(()=>t.classList.remove('active'), 2500)
+      }
+
+      // ========= TEAM / SHARING =========
+      function generateTeamCode() { teamCode = Array.from({length:8},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.floor(Math.random()*32)]).join(''); localStorage.setItem('arsenal_team_code',teamCode); return teamCode }
+      function getOrCreateTeamCode() { if (!teamCode) teamCode = generateTeamCode(); return teamCode }
+
+      function openSharePanel() {
+        const panel = document.getElementById('sharePanel'); panel.classList.toggle('active')
+        if (panel.classList.contains('active')) renderSharePanel()
+      }
+
+      function renderSharePanel() {
+        const panel = document.getElementById('sharePanel'); const code = getOrCreateTeamCode()
+        panel.innerHTML = `
+          <div class="panel-header">
+            <h4 style="margin:0;font-size:.85rem"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:6px"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>Sharing</h4>
+            <button class="panel-close" onclick="document.getElementById('sharePanel').classList.remove('active')" aria-label="Close sharing panel">&times;</button>
+          </div>
+          <div class="share-section">
+            <label class="share-label">Your Team Code</label>
+            <div class="share-code-row">
+              <input type="text" class="share-code-input" id="teamCodeDisplay" value="${code}" readonly spellcheck="false">
+              <button class="share-btn-outline" onclick="copyTeamCode()" title="Copy code">Copy</button>
+              <button class="share-btn-outline" onclick="generateTeamCode();renderSharePanel()" title="Generate new code">Regen</button>
+            </div>
+          </div>
+          <div class="share-section">
+            <label class="share-label">Import from Teammate</label>
+            <textarea class="share-textarea" id="importData" placeholder="Paste your teammate's JSON here..."></textarea>
+            <button class="share-btn" onclick="importTeamData()">Import</button>
+          </div>
+          <div class="share-section">
+            <label class="share-label">Export Your Data</label>
+            <p style="margin:0 0 8px;font-size:.7rem;color:var(--text2);line-height:1.4">Share your bookmarks and notes with teammates.</p>
+            <div class="share-btn-row">
+              <button class="share-btn" onclick="downloadTeamData()">Download JSON</button>
+              <button class="share-btn-outline" onclick="copyExportData()">Copy to clipboard</button>
+            </div>
+          </div>`
+      }
+
+      function copyTeamCode() { const i=document.getElementById('teamCodeDisplay'); i.select(); navigator.clipboard.writeText(i.value).then(()=>showToast('Team code copied!')).catch(()=>{}) }
+      function copyExportData() {
+        const d=JSON.stringify({version:1,exportedAt:new Date().toISOString(),teamCode:teamCode,bookmarks:bookmarks,annotations:annotations},null,2)
+        navigator.clipboard.writeText(d).then(()=>showToast('Data copied! Share this JSON with your team.')).catch(()=>{})
+      }
+      function downloadTeamData() {
+        const d=JSON.stringify({version:1,exportedAt:new Date().toISOString(),teamCode:teamCode,bookmarks:bookmarks,annotations:annotations},null,2)
+        const b=new Blob([d],{type:'application/json'}); const u=URL.createObjectURL(b); const a=document.createElement('a'); a.href=u; a.download=`skill-arsenal-team-${teamCode}.json`; a.click(); URL.revokeObjectURL(u); showToast('Team data downloaded!')
+      }
+      function importTeamData() {
+        const text = document.getElementById('importData').value.trim()
+        if (!text) { showToast('Paste some JSON data first!'); return }
+        const btn = document.querySelector('#sharePanel .share-btn');
+        if (btn) { btn.textContent = 'Importing...'; btn.disabled = true }
+        setTimeout(() => {
+          try { const data=JSON.parse(text)
+            if (!data.bookmarks&&!data.annotations) { showToast('Invalid format: missing bookmarks or annotations'); if(btn){btn.textContent='Import';btn.disabled=false}; return }
+            let merged=0
+            if (data.bookmarks) { Object.assign(bookmarks,data.bookmarks); saveBookmarks(); merged++ }
+            if (data.annotations) { Object.assign(annotations,data.annotations); saveAnnotations(); merged++ }
+            if (data.teamCode&&!teamCode) { teamCode=data.teamCode; localStorage.setItem('arsenal_team_code',teamCode) }
+            showToast(`Imported ${merged} data set${merged>1?'s':''} from team!`); document.getElementById('importData').value=''; render()
+          } catch(e) { showToast('Invalid JSON. Check the format and try again.') }
+          if (btn) { btn.textContent = 'Import'; btn.disabled = false }
+        }, 100)
+      }
+
+      // ========= ANALYTICS =========
+      function openAnalytics() {
+        const panel = document.getElementById('infoPanel')
+        const views = Object.entries(analytics.views).sort((a,b)=>b[1]-a[1])
+        const expands = Object.entries(analytics.expands).sort((a,b)=>b[1]-a[1])
+        document.querySelectorAll('.share-panel.active,.bookmark-panel.active,.info-panel.active').forEach(p=>p.classList.remove('active'))
+        panel.innerHTML = `
+          <h4 style="margin-bottom:12px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:4px"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg> Analytics Dashboard</h4>
+          <div style="margin-bottom:12px;padding:8px 12px;background:var(--tag-bg);border-radius:6px;display:flex;gap:16px">
+            <div><div style="font-size:1.2rem;font-weight:700">${analytics.searches}</div><div style="font-size:.65rem;color:var(--text2)">Searches</div></div>
+            <div><div style="font-size:1.2rem;font-weight:700">${Object.keys(analytics.views).length}</div><div style="font-size:.65rem;color:var(--text2)">Skills Viewed</div></div>
+            <div><div style="font-size:1.2rem;font-weight:700">${Object.keys(analytics.expands).length}</div><div style="font-size:.65rem;color:var(--text2)">Categories Expanded</div></div>
+          </div>
+          <div style="font-size:.75rem;font-weight:600;margin-bottom:6px">Most Viewed Skills</div>
+          ${views.length===0?'<p style="font-size:.7rem;color:var(--text2);margin-bottom:12px">No views recorded yet. Browse skills to build your analytics.</p>':views.slice(0,10).map(([n,c],i)=>`<div class="team-insight-item"><span>${i+1}. ${n}</span><span>${c} views</span></div>`).join('')}
+          <div style="font-size:.75rem;font-weight:600;margin:12px 0 6px">Categories Expanded</div>
+          ${expands.length===0?'<p style="font-size:.7rem;color:var(--text2)">No category expansions yet.</p>':expands.slice(0,10).map(([n,c])=>`<div class="team-insight-item"><span>${n}</span><span>${c}x</span></div>`).join('')}
+          <div class="share-btn-row" style="margin-top:12px"><button class="share-btn-outline" onclick="resetAnalytics()">Reset data</button><button class="share-btn-outline" onclick="closeInfoPanel()">Close</button></div>`
+        panel.classList.add('active')
+      }
+      function closeInfoPanel() { document.querySelectorAll('.info-panel.active,.bookmark-panel.active,.share-panel.active').forEach(p=>p.classList.remove('active')) }
+      function resetAnalytics() { analytics={views:{},expands:{},searches:0}; saveAnalytics(); openAnalytics(); showToast('Analytics reset') }
+
+      // ========= AI RECOMMENDATIONS =========
+      function showRecommendations() {
+        const panel = document.getElementById('infoPanel')
+        document.querySelectorAll('.share-panel.active,.bookmark-panel.active,.info-panel.active').forEach(p=>p.classList.remove('active'))
+        const bmmed = Object.keys(bookmarks)
+        const techStack = (localStorage.getItem('arsenal_tech')||'').split(',').filter(Boolean)
+        const scored = SKILLS.map(s=>{
+          let score = s.score
+          bookmarks[s.name] ? score+=3 : 0
+          if (s.gstack) score+=0.5
+          techStack.forEach(t=>{ const l=t.toLowerCase(); if (s.desc.toLowerCase().includes(l)||s.name.toLowerCase().includes(l)) score+=2 })
+          return {...s, _score: score}
+        }).sort((a,b)=>b._score-a._score).slice(0,5)
+        panel.innerHTML = `
+          <h4><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:4px"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> AI Recommendations</h4>
+          <div class="field"><label>Tech stack (comma-separated)</label><input type="text" id="techInput" value="${techStack.join(', ')}" placeholder="react, node, python..." oninput="localStorage.setItem('arsenal_tech',this.value)"></div>
+          <div style="margin:12px 0;font-size:.75rem;font-weight:600;color:var(--text2)">Top picks for you:</div>
+          ${scored.map((s,i)=>`<div class="bookmark-item" onclick="navigateToCard('${s.name}')"><div style="display:flex;justify-content:space-between;align-items:center"><span><strong>${i+1}.</strong> ${s.name}</span><span style="font-size:.65rem;color:var(--accent);font-weight:600">${s._score} pts</span></div><div style="font-size:.65rem;color:var(--text2);margin-top:2px">${s.desc.substring(0,80)}${s.desc.length>80?'...':''}</div></div>`).join('')}
+          <div class="share-btn-row" style="margin-top:8px"><button class="share-btn-outline" onclick="closeInfoPanel()">Close</button></div>`
+        panel.classList.add('active')
+      }
+
+      // ========= EXPORT / PDF =========
+      function openExportConfig() {
+        const panel = document.getElementById('infoPanel')
+        document.querySelectorAll('.share-panel.active,.bookmark-panel.active,.info-panel.active').forEach(p=>p.classList.remove('active'))
+        panel.innerHTML = `
+          <h4 style="margin-bottom:12px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:4px"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> Export to PDF</h4>
+          <div class="field"><label>Title</label><input type="text" id="exportTitle" value="${exportConfig.title}"></div>
+          <div class="field"><label>Subtitle</label><input type="text" id="exportSubtitle" value="${exportConfig.subtitle}"></div>
+          <div class="field"><label>Brand color</label><input type="color" id="exportColor" value="${exportConfig.brandColor}" style="width:100%;height:32px;padding:2px;border:1px solid var(--bdr);border-radius:4px;background:var(--surface)"></div>
+          <div class="field"><label><input type="checkbox" id="exportFilterBm" ${exportConfig.filterBookmarks?'checked':''}> Only bookmarked skills</label></div>
+          <div class="share-btn-row"><button class="share-btn" onclick="saveExportConfig();generatePDF()">Generate PDF</button><button class="share-btn-outline" onclick="closeInfoPanel()">Cancel</button></div>`
+        panel.classList.add('active')
+      }
+      function saveExportConfig() {
+        const t=document.getElementById('exportTitle'); if(t) exportConfig.title=t.value
+        const s=document.getElementById('exportSubtitle'); if(s) exportConfig.subtitle=s.value
+        const c=document.getElementById('exportColor'); if(c) exportConfig.brandColor=c.value
+        const f=document.getElementById('exportFilterBm'); if(f) exportConfig.filterBookmarks=f.checked
+      }
+
+      function generatePDF() {
+        let skills = SKILLS
+        if (exportConfig.filterBookmarks) skills = SKILLS.filter(s=>bookmarks[s.name])
+        const w = window.open('','_blank')
+        w.document.write(`<!DOCTYPE html><html><head><title>${exportConfig.title}</title><style>
+          body{font-family:'Segoe UI',system-ui,sans-serif;max-width:800px;margin:0 auto;padding:40px;color:#1a1a2e}
+          h1{font-size:28px;margin-bottom:4px} h2{font-size:18px;color:#666;font-weight:400;margin-bottom:30px}
+          .section{margin-bottom:24px} .section-title{font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:${exportConfig.brandColor};margin-bottom:8px;border-bottom:2px solid ${exportConfig.brandColor};padding-bottom:4px}
+          .card{margin-bottom:8px;padding:6px 0;border-bottom:1px solid #eee}
+          .name{font-size:13px;font-weight:600} .score{float:right;font-size:12px;color:#666}
+          .desc{font-size:11px;color:#666;margin-top:2px} .badge{font-size:10px;padding:1px 4px;border-radius:2px;margin-left:4px}
+          .badge-local{background:#e8f5e9;color:#2e7d32} .badge-web{background:#e3f2fd;color:#1565c0}
+          .footer{margin-top:40px;font-size:10px;color:#999;text-align:center}
+          @media print{body{padding:20px} .no-print{display:none}}
+        </style></head><body>
+        <h1>${exportConfig.title}</h1><h2>${exportConfig.subtitle}</h2>
+        ${CAT_ORDER.filter(c=>skills.some(s=>s.cat===c)).map(c=>`
+          <div class="section"><div class="section-title">${c}</div>
+          ${skills.filter(s=>s.cat===c).sort((a,b)=>b.score-a.score).map(s=>`
+            <div class="card"><span class="name">${s.name} <span class="badge badge-${s.src==='local'?'local':'web'}">${s.src}</span></span><span class="score">${s.score}/10</span>
+            <div class="desc">${s.desc}</div></div>`).join('')}</div>`).join('')}
+        <div class="footer">Generated by Skill Arsenal Premium · ${new Date().toLocaleDateString()} · ${skills.length} skills</div>
+        <div class="no-print" style="text-align:center;margin-top:20px"><button onclick="window.print()" style="padding:10px 24px;background:${exportConfig.brandColor};color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:14px">Print / Save as PDF</button></div>
+        </body></html>`)
+        w.document.close()
+      }
+
+      // ========= COMMANDS DROPDOWN =========
+      function toggleCmdDropdown() {
+        const d = document.getElementById('cmdDropdown')
+        if (d.classList.contains('active')) { d.classList.remove('active'); return }
+        d.innerHTML = COMMANDS.map(c => `<div class="cmd-item" data-idx="${c.idx}">${c.icon} ${c.name}${c.shortcut?`<span class="shortcut">${c.shortcut}</span>`:''}</div>`).join('')
+        d.querySelectorAll('.cmd-item').forEach(el => {
+          const c = COMMANDS[parseInt(el.dataset.idx)]
+          if (c) el.addEventListener('click', () => { d.classList.remove('active'); c.action() })
+        })
+        d.classList.add('active')
+      }
+      function closeCmdDropdown() { document.getElementById('cmdDropdown').classList.remove('active') }
+
+      const COMMANDS = [
+        { name:'Search skills', shortcut:'/', action:()=>{closeCmdDropdown();document.getElementById('searchInput').focus()}, icon:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>' },
+        { name:'View bookmarks', shortcut:'', action:()=>{closeCmdDropdown();openBookmarksPanel()}, icon:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>' },
+        { name:'AI recommendations', shortcut:'', action:()=>{closeCmdDropdown();showRecommendations()}, icon:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>' },
+        { name:'Export to PDF', shortcut:'', action:()=>{closeCmdDropdown();openExportConfig()}, icon:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>' },
+        { name:'Analytics dashboard', shortcut:'', action:()=>{closeCmdDropdown();openAnalytics()}, icon:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>' },
+        { name:'Toggle sidebar', shortcut:'', action:()=>{closeCmdDropdown();document.getElementById('menuBtn').click()}, icon:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg>' },
+        { name:'Toggle dark mode', shortcut:'', action:()=>{closeCmdDropdown();document.getElementById('themeToggle').click()}, icon:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>' },
+      ]
+      COMMANDS.forEach((c,i) => c.idx = i)
+
+      // ========= SKELETON LOADING =========
+      function showSkeleton() {
+        const tab = document.getElementById('tabSkills')
+        let h = ''
+        for (let c=0; c<4; c++) { h+=`<div class="section"><div class="section-title"><span class="skeleton" style="width:120px;height:18px">&nbsp;</span></div><div class="card-grid>`; for (let i=0;i<4;i++) h+=`<div class="skeleton-card"></div>`; h+=`</div></div>` }
+        tab.innerHTML = h
+      }
+
+      // ========= EVENT BINDING =========
+      document.addEventListener('DOMContentLoaded', () => {
+        showSkeleton()
+        setTimeout(() => render(), 250)
+
+        // Theme
+        const themeToggle = document.getElementById('themeToggle')
+        const savedTheme = localStorage.getItem('theme')
+        if (savedTheme === 'dark') document.documentElement.setAttribute('data-theme', 'dark')
+        themeToggle.addEventListener('click', () => {
+          const isDark = document.documentElement.getAttribute('data-theme') === 'dark'
+          document.documentElement.setAttribute('data-theme', isDark ? '' : 'dark')
+          localStorage.setItem('theme', isDark ? '' : 'dark')
+        })
+
+        // Menu
+        document.getElementById('menuBtn').addEventListener('click', () => {
+          document.getElementById('sidebar').classList.toggle('hidden')
+          document.getElementById('main').classList.toggle('wide')
+        })
+
+        // Command palette button
+        document.getElementById('cmdPaletteBtn').addEventListener('click', () => toggleCmdDropdown())
+
+        // Share header button
+        const shareBtn = document.getElementById('shareHeaderBtn')
+        if (shareBtn) shareBtn.addEventListener('click', e => { e.stopPropagation(); openSharePanel() })
+
+        // Bookmark header button
+        const bmBtn = document.getElementById('bookmarkHeaderBtn')
+        if (bmBtn) bmBtn.addEventListener('click', e => { e.stopPropagation(); openBookmarksPanel() })
+
+        // Tabs
+        document.querySelectorAll('.tab').forEach(tab => {
+          tab.addEventListener('click', () => {
+            document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'))
+            tab.classList.add('active')
+            document.querySelectorAll('.tab-content').forEach(tc=>tc.classList.remove('active'))
+            document.getElementById('tab'+tab.dataset.tab.charAt(0).toUpperCase()+tab.dataset.tab.slice(1)).classList.add('active')
+            currentTab = tab.dataset.tab; render()
+          })
+        })
+
+        // Sidebar nav (delegation — items are dynamically rendered)
+        document.getElementById('sidebarNav').addEventListener('click', e => {
+          const navItem = e.target.closest('.nav-item')
+          if (navItem) {
+            const name = navItem.dataset.name
+            let card = document.querySelector(`.card[data-name="${name}"]`)
+            if (!card && searchQuery) { searchQuery = ''; document.getElementById('searchInput').value = ''; render(); card = document.querySelector(`.card[data-name="${name}"]`) }
+            if (card) { card.scrollIntoView({ behavior: 'smooth', block: 'center' }); card.style.outline = '2px solid var(--accent)'; setTimeout(() => card.style.outline = '', 2000) }
+            return
+          }
+          const navCat = e.target.closest('.nav-cat')
+          if (navCat) {
+            const cat = navCat.dataset.cat; const items = document.querySelector(`.nav-items[data-cat="${cat}"]`); const icon = navCat.querySelector('.collapse-icon')
+            const wasCollapsed = items && items.classList.contains('collapsed')
+            document.querySelectorAll('.nav-cat').forEach(other => {
+              if (other !== navCat) {
+                const oItems = document.querySelector(`.nav-items[data-cat="${other.dataset.cat}"]`); const oIcon = other.querySelector('.collapse-icon')
+                if (oItems && !oItems.classList.contains('collapsed')) { oItems.classList.add('collapsed'); if (oIcon) oIcon.classList.add('collapsed') }
+              }
+            })
+            if (items) { items.classList.toggle('collapsed'); if (icon) icon.classList.toggle('collapsed') }
+            if (!wasCollapsed) return
+            if (!items || !items.classList.contains('collapsed')) {
+              if (!items || items.classList.contains('collapsed')) { } else { trackExpand(cat) }
+              if (currentTab !== 'skills') {
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'))
+                document.querySelector('.tab[data-tab="skills"]').classList.add('active')
+                document.querySelectorAll('.tab-content').forEach(tc => tc.classList.remove('active'))
+                document.getElementById('tabSkills').classList.add('active'); currentTab = 'skills'; render()
+              }
+              const section = document.querySelector(`.section[data-cat="${cat}"]`)
+              if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' })
+            }
+          }
+        })
+
+        // Filter chips (delegation — chips are dynamically rendered)
+        document.getElementById('filterChips').addEventListener('click', e => {
+          const chip = e.target.closest('[data-filter]')
+          if (!chip) return
+          document.querySelectorAll('[data-filter]').forEach(c => c.classList.remove('active'))
+          chip.classList.add('active'); currentFilter = chip.dataset.filter; render()
+        })
+
+        // Scroll-to-top
+        document.getElementById('scrollTopBtn').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }))
+        window.addEventListener('scroll', () => {
+          document.getElementById('scrollTopBtn').classList.toggle('visible', window.scrollY > 400)
+        }, { passive: true })
+
+        // Search
+        let searchTimer
+        document.getElementById('searchInput').addEventListener('input', e => {
+          clearTimeout(searchTimer)
+          searchTimer = setTimeout(() => { searchQuery = e.target.value; render() }, 200)
+        })
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', e => {
+          if (e.key === 'Escape') {
+            if (document.getElementById('cmdDropdown').classList.contains('active')) { closeCmdDropdown(); return }
+            document.getElementById('searchInput').value = ''; searchQuery = ''; render()
+          }
+          if ((e.metaKey || e.ctrlKey) && e.key === 'k') { e.preventDefault(); toggleCmdDropdown() }
+          if (e.key === '/' && !e.ctrlKey && !e.metaKey && document.activeElement !== document.getElementById('searchInput') && !document.getElementById('cmdDropdown').classList.contains('active')) {
+            e.preventDefault(); document.getElementById('searchInput').focus()
+          }
+        })
+
+        // Command dropdown click outside
+        document.addEventListener('click', e => {
+          const dd = document.getElementById('cmdDropdown')
+          if (dd.classList.contains('active') && !e.target.closest('#cmdPaletteBtn') && !e.target.closest('#cmdDropdown')) { dd.classList.remove('active') }
+        })
+      })
+    </script>
+  </body>
+</html>
