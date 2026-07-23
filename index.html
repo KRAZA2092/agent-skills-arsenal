@@ -3563,6 +3563,7 @@
       let teamCode = localStorage.getItem('arsenal_team_code') || ''
       let analytics = JSON.parse(localStorage.getItem('arsenal_analytics') || '{"views":{},"expands":{},"searches":0}')
       let exportConfig = { title: 'Skill Arsenal Report', subtitle: 'Curated agent skills & tools', brandColor: '#3b82f6', filterBookmarks: false }
+      let shareContext = { type: 'all' }
 
       function saveBookmarks() { localStorage.setItem('arsenal_bookmarks', JSON.stringify(bookmarks)) }
       function saveAnnotations() { localStorage.setItem('arsenal_annotations', JSON.stringify(annotations)) }
@@ -3683,12 +3684,12 @@
         if (!Object.keys(grouped).length) html = `<div class="empty">No skills match your filters. Try a different search.</div>`
         document.getElementById('tabSkills').innerHTML = html
         document.querySelectorAll('.card-expand').forEach(el => {
-          el.addEventListener('click', e => { e.stopPropagation(); const n=el.dataset.name; if(expandedCards.has(n)) { expandedCards.delete(n) } else { expandedCards.add(n); trackRecentlyViewed(n) }; render() })
+          el.addEventListener('click', e => { e.stopPropagation(); const n=el.dataset.name; if(expandedCards.has(n)) { expandedCards.delete(n); if (!expandedCards.size) shareContext = { type: 'all' } } else { expandedCards.add(n); shareContext = { type: 'skill', value: n }; trackRecentlyViewed(n) }; render() })
         })
         document.querySelectorAll('.card').forEach(card => {
           card.addEventListener('click', e => {
             if (e.target.closest('.card-expand')||e.target.closest('a')||e.target.closest('.action-btn')) return
-            const n=card.dataset.name; if(expandedCards.has(n)) { expandedCards.delete(n) } else { expandedCards.add(n); trackRecentlyViewed(n) }; render()
+            const n=card.dataset.name; if(expandedCards.has(n)) { expandedCards.delete(n); if (!expandedCards.size) shareContext = { type: 'all' } } else { expandedCards.add(n); shareContext = { type: 'skill', value: n }; trackRecentlyViewed(n) }; render()
           })
         })
       }
@@ -3788,6 +3789,7 @@
         document.querySelectorAll('.tab-content').forEach(tc=>tc.classList.remove('active'))
         document.getElementById('tabSkills').classList.add('active'); currentTab = 'skills'
         if (searchQuery) { searchQuery=''; document.getElementById('searchInput').value='' }
+        shareContext = { type: 'skill', value: name }
         render()
         const card = document.querySelector(`.card[data-name="${name}"]`)
         if (card) { card.scrollIntoView({behavior:'smooth',block:'center'}); card.style.outline='2px solid var(--accent)'; setTimeout(()=>card.style.outline='',2000) }
@@ -3801,7 +3803,7 @@
         })
       }
       function goHome() {
-        currentTab = 'skills'; currentFilter = 'all'; searchQuery = ''; expandedCards.clear()
+        currentTab = 'skills'; currentFilter = 'all'; searchQuery = ''; expandedCards.clear(); shareContext = { type: 'all' }
         document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'))
         document.querySelector('.tab[data-tab="skills"]').classList.add('active')
         document.querySelectorAll('.tab-content').forEach(tc => tc.classList.remove('active'))
@@ -3820,12 +3822,20 @@
       function getOrCreateTeamCode() { if (!teamCode) teamCode = generateTeamCode(); return teamCode }
 
       function openSharePanel() {
-        const panel = document.getElementById('sharePanel'); panel.classList.toggle('active')
+        const panel = document.getElementById('sharePanel')
+        document.querySelectorAll('.bookmark-panel.active,.info-panel.active').forEach(p=>p.classList.remove('active'))
+        panel.classList.toggle('active')
         if (panel.classList.contains('active')) renderSharePanel()
       }
 
       function renderSharePanel() {
         const panel = document.getElementById('sharePanel'); const code = getOrCreateTeamCode()
+        let ctxLabel = 'All skills'
+        if (shareContext.type === 'section') { const n = SKILLS.filter(s => s.cat === shareContext.value).length; ctxLabel = `${shareContext.value} section (${n} skills)` }
+        else if (shareContext.type === 'skill') ctxLabel = `Skill: ${shareContext.value}`
+        else if (currentFilter === 'local') ctxLabel = 'Local skills only'
+        else if (currentFilter === 'web') ctxLabel = 'Web tools only'
+        else if (currentFilter.startsWith('cat:')) ctxLabel = `${currentFilter.slice(4)} category`
         panel.innerHTML = `
           <div class="panel-header">
             <h4 style="margin:0;font-size:.85rem"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:6px"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>Sharing</h4>
@@ -3851,7 +3861,59 @@
               <button class="share-btn" onclick="downloadTeamData()">Download JSON</button>
               <button class="share-btn-outline" onclick="copyExportData()">Copy to clipboard</button>
             </div>
+          </div>
+          <div class="share-section">
+            <label class="share-label">Share as PDF</label>
+            <p style="margin:0 0 8px;font-size:.7rem;color:var(--text2);line-height:1.4">Generate a clean PDF of what's on screen. The print dialog opens automatically — choose "Save as PDF".</p>
+            <div style="font-size:.7rem;color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent);padding:4px 8px;border-radius:4px;margin-bottom:8px;font-weight:500">${ctxLabel}</div>
+            <div style="margin-bottom:6px"><label style="display:block;font-size:.65rem;font-weight:600;color:var(--text2);margin-bottom:2px">Title</label><input type="text" id="sharePdfTitle" value="${exportConfig.title}" style="width:100%;padding:6px;border:1px solid var(--bdr);border-radius:4px;font-size:.75rem;background:var(--tag-bg);color:var(--text);box-sizing:border-box"></div>
+            <div style="margin-bottom:8px"><label style="display:block;font-size:.65rem;font-weight:600;color:var(--text2);margin-bottom:2px">Subtitle</label><input type="text" id="sharePdfSubtitle" value="${exportConfig.subtitle}" style="width:100%;padding:6px;border:1px solid var(--bdr);border-radius:4px;font-size:.75rem;background:var(--tag-bg);color:var(--text);box-sizing:border-box"></div>
+            <label style="display:flex;align-items:center;gap:6px;font-size:.7rem;color:var(--text2);margin-bottom:10px"><input type="checkbox" id="sharePdfFilterBm" ${exportConfig.filterBookmarks?'checked':''}> Only bookmarked skills</label>
+            <button class="share-btn" onclick="shareAsPdf()">Generate &amp; Share as PDF</button>
           </div>`
+      }
+
+      function shareAsPdf() {
+        const titleInput = document.getElementById('sharePdfTitle')
+        const subInput = document.getElementById('sharePdfSubtitle')
+        const filterInput = document.getElementById('sharePdfFilterBm')
+        if (titleInput) exportConfig.title = titleInput.value
+        if (subInput) exportConfig.subtitle = subInput.value
+        if (filterInput) exportConfig.filterBookmarks = filterInput.checked
+        let skills = SKILLS
+        if (shareContext.type === 'skill') skills = SKILLS.filter(s => s.name === shareContext.value)
+        else if (shareContext.type === 'section') skills = SKILLS.filter(s => s.cat === shareContext.value)
+        else {
+          if (currentFilter === 'local') skills = SKILLS.filter(s => s.src === 'local')
+          else if (currentFilter === 'web') skills = SKILLS.filter(s => s.src === 'web')
+          else if (currentFilter.startsWith('cat:')) skills = SKILLS.filter(s => s.cat === currentFilter.slice(4))
+          if (exportConfig.filterBookmarks) skills = skills.filter(s => bookmarks[s.name])
+        }
+        if (!skills.length) { showToast('No skills match the current context.'); return }
+        let ctxPdfLabel = ''
+        if (shareContext.type === 'skill') ctxPdfLabel = ` · ${shareContext.value}`
+        else if (shareContext.type === 'section') ctxPdfLabel = ` · ${shareContext.value}`
+        const w = window.open('', '_blank')
+        w.document.write(`<!DOCTYPE html><html><head><title>${exportConfig.title}</title><style>
+          body{font-family:'Segoe UI',system-ui,sans-serif;max-width:800px;margin:0 auto;padding:40px;color:#1a1a2e}
+          h1{font-size:28px;margin-bottom:4px} h2{font-size:18px;color:#666;font-weight:400;margin-bottom:30px}
+          .section{margin-bottom:24px} .section-title{font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:${exportConfig.brandColor};margin-bottom:8px;border-bottom:2px solid ${exportConfig.brandColor};padding-bottom:4px}
+          .card{margin-bottom:8px;padding:6px 0;border-bottom:1px solid #eee}
+          .name{font-size:13px;font-weight:600} .score{float:right;font-size:12px;color:#666}
+          .desc{font-size:11px;color:#666;margin-top:2px} .badge{font-size:10px;padding:1px 4px;border-radius:2px;margin-left:4px}
+          .badge-local{background:#e8f5e9;color:#2e7d32} .badge-web{background:#e3f2fd;color:#1565c0}
+          .footer{margin-top:40px;font-size:10px;color:#999;text-align:center}
+          @media print{body{padding:20px}}
+        </style></head><body onload="window.print()">
+        <h1>${exportConfig.title}</h1><h2>${exportConfig.subtitle}${ctxPdfLabel}</h2>
+        ${CAT_ORDER.filter(c=>skills.some(s=>s.cat===c)).map(c=>`
+          <div class="section"><div class="section-title">${c}</div>
+          ${skills.filter(s=>s.cat===c).sort((a,b)=>b.score-a.score).map(s=>`
+            <div class="card"><span class="name">${s.name} <span class="badge badge-${s.src==='local'?'local':'web'}">${s.src}</span></span><span class="score">${s.score}/10</span>
+            <div class="desc">${s.desc}</div></div>`).join('')}</div>`).join('')}
+        <div class="footer">Generated by Skill Arsenal Premium · ${new Date().toLocaleDateString()} · ${skills.length} skills</div>
+        </body></html>`)
+        w.document.close()
       }
 
       function copyTeamCode() { const i=document.getElementById('teamCodeDisplay'); i.select(); navigator.clipboard.writeText(i.value).then(()=>showToast('Team code copied!')).catch(()=>{}) }
@@ -4031,11 +4093,11 @@
 
         // Share header button
         const shareBtn = document.getElementById('shareHeaderBtn')
-        if (shareBtn) shareBtn.addEventListener('click', e => { e.stopPropagation(); openSharePanel() })
+        if (shareBtn) shareBtn.addEventListener('click', e => { openSharePanel() })
 
         // Bookmark header button
         const bmBtn = document.getElementById('bookmarkHeaderBtn')
-        if (bmBtn) bmBtn.addEventListener('click', e => { e.stopPropagation(); openBookmarksPanel() })
+        if (bmBtn) bmBtn.addEventListener('click', e => { openBookmarksPanel() })
 
         // Tabs
         document.querySelectorAll('.tab').forEach(tab => {
@@ -4044,7 +4106,7 @@
             tab.classList.add('active')
             document.querySelectorAll('.tab-content').forEach(tc=>tc.classList.remove('active'))
             document.getElementById('tab'+tab.dataset.tab.charAt(0).toUpperCase()+tab.dataset.tab.slice(1)).classList.add('active')
-            currentTab = tab.dataset.tab; render()
+            currentTab = tab.dataset.tab; shareContext = { type: 'all' }; render()
           })
         })
 
@@ -4053,6 +4115,7 @@
           const navItem = e.target.closest('.nav-item')
           if (navItem) {
             const name = navItem.dataset.name
+            shareContext = { type: 'skill', value: name }
             let card = document.querySelector(`.card[data-name="${name}"]`)
             if (!card && searchQuery) { searchQuery = ''; document.getElementById('searchInput').value = ''; render(); card = document.querySelector(`.card[data-name="${name}"]`) }
             if (card) { card.scrollIntoView({ behavior: 'smooth', block: 'center' }); card.style.outline = '2px solid var(--accent)'; setTimeout(() => card.style.outline = '', 2000) }
@@ -4079,7 +4142,7 @@
                 document.getElementById('tabSkills').classList.add('active'); currentTab = 'skills'; render()
               }
               const section = document.querySelector(`.section[data-cat="${cat}"]`)
-              if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' })
+              if (section) { shareContext = { type: 'section', value: cat }; section.scrollIntoView({ behavior: 'smooth', block: 'start' }) }
             }
           }
         })
@@ -4089,7 +4152,7 @@
           const chip = e.target.closest('[data-filter]')
           if (!chip) return
           document.querySelectorAll('[data-filter]').forEach(c => c.classList.remove('active'))
-          chip.classList.add('active'); currentFilter = chip.dataset.filter; render()
+          chip.classList.add('active'); currentFilter = chip.dataset.filter; shareContext = { type: 'all' }; render()
         })
 
         // Scroll-to-top
@@ -4102,14 +4165,14 @@
         let searchTimer
         document.getElementById('searchInput').addEventListener('input', e => {
           clearTimeout(searchTimer)
-          searchTimer = setTimeout(() => { searchQuery = e.target.value; render() }, 200)
+          searchTimer = setTimeout(() => { searchQuery = e.target.value; shareContext = { type: 'all' }; render() }, 200)
         })
 
         // Keyboard shortcuts
         document.addEventListener('keydown', e => {
           if (e.key === 'Escape') {
             if (document.getElementById('cmdDropdown').classList.contains('active')) { closeCmdDropdown(); return }
-            document.getElementById('searchInput').value = ''; searchQuery = ''; render()
+            document.getElementById('searchInput').value = ''; searchQuery = ''; shareContext = { type: 'all' }; render()
           }
           if ((e.metaKey || e.ctrlKey) && e.key === 'k') { e.preventDefault(); toggleCmdDropdown() }
           if (e.key === '/' && !e.ctrlKey && !e.metaKey && document.activeElement !== document.getElementById('searchInput') && !document.getElementById('cmdDropdown').classList.contains('active')) {
@@ -4121,6 +4184,16 @@
         document.addEventListener('click', e => {
           const dd = document.getElementById('cmdDropdown')
           if (dd.classList.contains('active') && !e.target.closest('#cmdPaletteBtn') && !e.target.closest('#cmdDropdown')) { dd.classList.remove('active') }
+        })
+
+        // Panels click outside
+        document.addEventListener('click', e => {
+          ['sharePanel','bookmarkPanel','infoPanel'].forEach(id => {
+            const panel = document.getElementById(id)
+            if (!panel || !panel.classList.contains('active')) return
+            if (e.target.closest(`#${id}`) || e.target.closest('#shareHeaderBtn') || e.target.closest('#bookmarkHeaderBtn')) return
+            panel.classList.remove('active')
+          })
         })
       })
     </script>
