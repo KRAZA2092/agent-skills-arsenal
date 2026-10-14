@@ -9,6 +9,7 @@ const SKILLS = [
     webAlt: 'Sentry Seer',
     webScore: 8,
     repo: 'https://github.com/anomalyco/opencode/tree/main/skills/investigate',
+    installed: true,
     readmeSummary: '## Process\n\n### Phase 1: Investigate\nGather all available evidence - error messages, stack traces, logs, reproduction steps, environment state.\n\n### Phase 2: Analyze\nTrace the failure path. Identify the root cause chain. Map inputs → expected behavior → actual behavior.\n\n### Phase 3: Hypothesize\nFormulate specific, testable hypotheses about the root cause. Rank by probability and impact.\n\n### Phase 4: Implement\nApply the fix. Verify the root cause is eliminated. Run tests. Do not skip to fixes without completing phases 1-3.\n\n**Iron Law**: No production fix without root cause identification.',
     commands: [
       'investigate', 'analyze', 'hypothesize', 'implement'
@@ -32,6 +33,7 @@ const SKILLS = [
     webAlt: 'Chronos (Kodezi)',
     webScore: 9,
     repo: 'https://github.com/anomalyco/opencode/tree/main/skills/debugger',
+    installed: true,
     readmeSummary: '## Process\n\n1. **Capture** - Collect error output, stack traces, logs, and reproduction context.\n2. **Isolate** - Narrow to the minimal reproduction case. Identify the failing component.\n3. **Analyze** - Walk backward from the crash site. Check inputs, state, and assumptions.\n4. **Fix** - Apply the minimal correction. Verify with the reproduction case.\n5. **Prevent** - Add regression tests and defensive checks.\n\nBest for: bugs, crashes, regression analysis.',
     commands: [
       'capture', 'isolate', 'analyze', 'fix', 'prevent'
@@ -181,6 +183,7 @@ const SKILLS = [
     webAlt: 'Sentry Seer',
     webScore: 8,
     repo: 'https://github.com/anomalyco/opencode/tree/main/skills/chronos-debugger',
+    installed: true,
     readmeSummary: '## Methodology\n\n### AGR - Adaptive Graph-Guided Retrieval\nBuild a dynamic dependency graph of the relevant code. Traverse it along error-propagation paths.\n\n### PDM - Persistent Debug Memory\nMaintain a session-scoped memory of past hypotheses, tested paths, and results. Avoid revisiting dead ends.\n\n### Autonomous Debugging Loop\n1. Retrieve context via AGR\n2. Consult PDM for similar past issues\n3. Formulate hypothesis\n4. Run targeted diagnostics\n5. Apply fix and verify\n6. Update PDM with outcome\n\nBest for: complex multi-file bugs, intermittent failures.',
     commands: [
       'agr', 'pdm', 'autonomous-debug'
@@ -204,6 +207,7 @@ const SKILLS = [
     webAlt: 'CodeRabbit',
     webScore: 9,
     repo: 'https://github.com/anomalyco/opencode/tree/main/skills/code-review',
+    installed: true,
     readmeSummary: 'Two-axis review of the diff between `HEAD` and a fixed point the user supplies:\n\n- **Standards** - does the code conform to this repo\'s documented coding standards?\n- **Spec** - does the code faithfully implement the originating issue / PRD / spec?\n\nBoth axes run as **parallel sub-agents** so they don\'t pollute each other\'s context, then this skill aggregates their findings.\n\nThe issue tracker should have been provided to you - run `/setup-matt-pocock-skills` if `docs/agents/issue-tracker.md` is missing.\n\n## Process\n\n### 1. Pin the fixed point\n\nWhatever the user said is the fixed point - a commit SHA, branch name, tag, `main`, `HEAD~5`, etc. If they didn\'t specify one, ask for it.\n\nCapture the diff command once: `git diff <fixed-point>...HEAD` (three-dot, so the comparison is against the m...',
     commands: [
       'review-since', 'review-pr'
@@ -221,12 +225,13 @@ const SKILLS = [
   {
     name: 'review',
     cat: 'Code Review',
-    src: 'web',
+    src: 'local',
     score: 7,
     desc: 'Pre-landing PR review: SQL safety, LLM trust boundaries, conditional side effects, structural issues.',
     webAlt: 'CodeRabbit',
     webScore: 9,
-    repo: 'https://github.com/anomalyco/opencode',
+    repo: 'https://github.com/anomalyco/opencode/tree/main/skills/review',
+    installed: true,
     commands: [
       'safety-check', 'pre-merge'
     ],
@@ -272,6 +277,7 @@ const SKILLS = [
     webAlt: 'Greptile',
     webScore: 8,
     repo: 'https://github.com/anomalyco/opencode/tree/main/skills/plan-eng-review',
+    installed: true,
     readmeSummary: '## Review Axes\n\n1. **Architecture** - Component boundaries, data flow direction, coupling, cohesion\n2. **Data Flow** - Input → processing → storage → output. Validate each step.\n3. **Diagrams** - Generate architecture diagrams for the plan (use diagram skill)\n4. **Edge Cases** - Empty states, error states, race conditions, concurrent access, overflow\n5. **Test Coverage** - What should be tested? Unit, integration, E2E boundaries\n6. **Performance** - N+1 queries, memory allocation, caching strategy\n7. **Security** - Input validation, auth checks, injection vectors\n\nBest for: design doc review, pre-implementation audit.',
     commands: [
       'arch-review', 'data-flow', 'edge-cases', 'test-coverage'
@@ -295,6 +301,7 @@ const SKILLS = [
     webAlt: 'GitHub Issues + Linear',
     webScore: 7,
     repo: 'https://github.com/anomalyco/opencode/tree/main/skills/triage',
+    installed: true,
     readmeSummary: '# Triage\n\nMove issues on the project issue tracker through a small state machine of triage roles.\n\nIf this repo treats external pull requests as a request surface (see the issue-tracker config), triage covers them too: **a PR is an issue with attached code** - same roles, same states, same machine, with a few deltas marked "for a PR" below. Resolve a bare `#42` to an issue or PR per the tracker config.\n\nEvery comment or issue posted to the issue tracker during triage **must** start with this disclaimer:\n\n```\n> *This was generated by AI during triage.*\n```\n\n## Reference docs\n\n- [AGENT-BRIEF.md](AGENT-BRIEF.md) - how to write durable agent briefs\n- [OUT-OF-SCOPE.md](OUT-OF-SCOPE.md) - how the `.out-of-scope/` knowledge base works\n\n## Roles\n\nTwo **category** roles:\n\n- `bug` - something is bro...',
     commands: [
       'categorize', 'verify', 'grill', 'brief'
@@ -312,12 +319,13 @@ const SKILLS = [
   {
     name: 'plan-devex-review',
     cat: 'Code Review',
-    src: 'web',
+    src: 'local',
     score: 7,
     desc: 'Interactive DX plan review: explores personas, benchmarks competitors, traces friction.',
     webAlt: 'Greptile',
     webScore: 8,
-    repo: 'https://github.com/anomalyco/opencode',
+    repo: 'https://github.com/anomalyco/opencode/tree/main/skills/plan-devex-review',
+    installed: true,
     commands: [
       'dx-audit', 'benchmark-dx'
     ],
@@ -334,12 +342,13 @@ const SKILLS = [
   {
     name: 'autofix',
     cat: 'Code Review',
-    src: 'web',
+    src: 'local',
     score: 7,
     desc: 'Safely review and apply CodeRabbit PR review feedback from GitHub with per-change approval.',
     webAlt: 'CodeRabbit',
     webScore: 9,
-    repo: 'https://github.com/anomalyco/opencode',
+    repo: 'https://github.com/anomalyco/opencode/tree/main/skills/autofix',
+    installed: true,
     commands: [
       'apply-suggestion', 'approve-change'
     ],
@@ -468,6 +477,7 @@ const SKILLS = [
     webAlt: 'Playwright + Assrt',
     webScore: 9,
     repo: 'https://github.com/anomalyco/opencode/tree/main/skills/qa',
+    installed: true,
     readmeSummary: '# QA Session\n\nRun an interactive QA session. The user describes problems they\'re encountering. You clarify, explore the codebase for context, and file GitHub issues that are durable, user-focused, and use the project\'s domain language.\n\n## For each issue the user raises\n\n### 1. Listen and lightly clarify\n\nLet the user describe the problem in their own words. Ask **at most 2-3 short clarifying questions** focused on:\n\n- What they expected vs what actually happened\n- Steps to reproduce (if not obvious)\n- Whether it\'s consistent or intermittent\n\nDo NOT over-interview. If the description is clear enough to file, move on.\n\n### 2. Explore the codebase in the background\n\nWhile talking to the user, kick off an Agent (subagent_type=Explore) in the background to understand the relevant area. The goa...',
     commands: [
       'quick', 'standard', 'exhaustive'
@@ -485,12 +495,13 @@ const SKILLS = [
   {
     name: 'qa-only',
     cat: 'Testing',
-    src: 'web',
+    src: 'local',
     score: 6,
     desc: 'Report-only QA: structured bug report with health score, screenshots, repro steps.',
     webAlt: 'Playwright',
     webScore: 9,
-    repo: 'https://github.com/anomalyco/opencode',
+    repo: 'https://github.com/anomalyco/opencode/tree/main/skills/qa-only',
+    installed: true,
     commands: [
       'report', 'health-score'
     ],
@@ -514,6 +525,7 @@ const SKILLS = [
     webAlt: 'SonarQube',
     webScore: 9,
     repo: 'https://github.com/anomalyco/opencode/tree/main/skills/health',
+    installed: true,
     readmeSummary: 'Generates a composite code quality score by running existing tools:\n1. Run linter (eslint/ruff/etc) - count issues\n2. Run type-checker (tsc/mypy/etc) - count errors\n3. Run test suite - pass/fail rate\n4. Run dead code detector (knip/etc) - unused exports\n5. Aggregate into a 0-10 composite score with trend tracking\n\nBest for: code health snapshots, trend tracking.',
     commands: [
       'lint', 'typecheck', 'test', 'deadcode', 'score'
@@ -538,6 +550,7 @@ const SKILLS = [
     webAlt: 'Playwright',
     webScore: 9,
     repo: 'https://github.com/anomalyco/opencode/tree/main/skills/devex-review',
+    installed: true,
     readmeSummary: '## Process\n\n1. Navigate the project\'s documentation and onboarding flow\n2. Time Time-To-Hello-World (TTHW) - how long until first meaningful task\n3. Screenshot any errors, confusing states, or broken flows\n4. Score the developer experience (0-10) across: docs clarity, setup friction, API ergonomics, error messaging\n\nBest for: onboarding audit, DX evaluation.',
     commands: [
       'audit', 'tthw', 'score'
@@ -561,6 +574,7 @@ const SKILLS = [
     webAlt: 'Faker.js / syntha',
     webScore: 6,
     repo: 'https://github.com/anomalyco/opencode/tree/main/skills/edms-test-data-generator',
+    installed: true,
     readmeSummary: 'Generates realistic test data for Electronic Document Management Systems:\n- PDF documents with varied content (text, tables, scanned images)\n- OCR metadata extraction pipelines\n- Document metadata (author, dates, categories, tags)\n- Hierarchical folder structures\n- Access control scenarios\n\nBest for: document system testing, OCR pipeline testing.',
     commands: [
       'generate', 'pdf', 'ocr', 'metadata'
@@ -584,6 +598,7 @@ const SKILLS = [
     webAlt: 'Playwright',
     webScore: 9,
     repo: 'https://github.com/anomalyco/opencode/tree/main/skills/webapp-testing',
+    installed: true,
     readmeSummary: '## Workflow\n\n1. **Reconnaissance** - Start the local dev server, discover pages and endpoints\n2. **Action** - Generate Python Playwright test scripts\n3. **Server Lifecycle** - Auto-start server before tests, auto-stop after completion\n\n## Test Patterns\n- Page load and content verification\n- Form submission and validation\n- Navigation and routing\n- API endpoint testing\n- Responsive viewport testing\n\nBest for: local web app testing, dev server verification.',
     commands: [
       'recon', 'test', 'server-lifecycle'
@@ -607,6 +622,7 @@ const SKILLS = [
     webAlt: 'Playwright docs',
     webScore: 7,
     repo: 'https://github.com/anomalyco/opencode/tree/main/skills/playwright-best-practices',
+    installed: true,
     readmeSummary: '## Pattern Categories\n\n1. **E2E Patterns** - Page object model, fixture setup, data-driven tests, authentication flows\n2. **Component Testing** - Mount, interact, assert isolated components\n3. **API Testing** - Request interception, mock APIs, network assertion\n4. **Visual Regression** - Screenshot comparison, per-component snapshots\n5. **Accessibility** - Axe-core integration, ARIA assertion, keyboard navigation\n6. **Mobile** - Device emulation, touch events, viewport testing\n7. **Electron** - Desktop app testing, IPC verification\n8. **Flaky Test Debugging** - Trace viewer, retry logic, isolation strategies\n\nBest for: Playwright test authoring, flaky test debugging.',
     commands: [
       'e2e', 'component', 'api', 'visual', 'mobile', 'electron'
@@ -630,6 +646,7 @@ const SKILLS = [
     webAlt: 'N/A',
     webScore: 0,
     repo: 'https://github.com/anomalyco/opencode/tree/main/skills/tdd',
+    installed: true,
     readmeSummary: '# Test-Driven Development\n\nTDD is the red → green loop. This skill is the reference that makes that loop produce tests worth keeping: what a good test is, where tests go, the anti-patterns, and the rules of the loop. Every section applies on every cycle - consult them before and during the loop, not after.\n\nWhen exploring the codebase, read `CONTEXT.md` (if it exists) so test names and interface vocabulary match the project\'s domain language, and respect ADRs in the area you\'re touching.\n\n## What a good test is\n\nTests verify behavior through public interfaces, not implementation details. Code can change entirely; tests shouldn\'t. A good test reads like a specification - "user can checkout with valid cart" tells you exactly what capability exists - and survives refactors because it doesn\'t ...',
     commands: [
       'red', 'green', 'refactor', 'test-first'
@@ -718,6 +735,7 @@ const SKILLS = [
     webAlt: 'Semgrep + Snyk',
     webScore: 9,
     repo: 'https://github.com/anomalyco/opencode/tree/main/skills/cso',
+    installed: true,
     readmeSummary: '## Security Audit Dimensions\n\n1. **Secrets Archaeology** - Scan for hardcoded keys, tokens, passwords in git history and configs.\n2. **Supply Chain** - Audit dependencies for known vulnerabilities, typo-squatting, malicious packages.\n3. **CI/CD Security** - Review pipeline configs for credential leaks, insecure artifacts,权限 escalation.\n4. **LLM Security** - Prompt injection, data leakage, model poisoning risks.\n5. **OWASP Top 10** - Systematic check against the current OWASP Top 10 Web Application Security Risks.\n6. **STRIDE** - Per-feature threat modeling: Spoofing, Tampering, Repudiation, Info Disclosure, DoS, Elevation.\n7. **Access Control** - Review authZ/authN, session management, permission boundaries.\n8. **Compliance** - GDPR, SOC2, HIPAA, or relevant regulatory requirements.\n\n## Mo...',
     commands: [
       'secrets', 'supply-chain', 'ci-cd', 'llm', 'owasp', 'stride', 'docker', 'infra'
@@ -742,6 +760,7 @@ const SKILLS = [
     webAlt: 'Git hooks',
     webScore: 6,
     repo: 'https://github.com/anomalyco/opencode/tree/main/skills/careful',
+    installed: true,
     readmeSummary: '## Guardrails\n\nThe careful skill intercepts dangerous commands and warns before execution:\n\n- **Filesystem** - rm -rf, rm /, chmod -R 777, dd, > /dev/sda\n- **Database** - DROP TABLE, DROP DATABASE, TRUNCATE, DELETE FROM (no WHERE)\n- **Git** - force push, branch -D, reset --hard, clean -fd\n- **Kubernetes** - kubectl delete (without --dry-run), delete namespace\n- **Docker** - rm -f all containers, rmi -f, system prune -a\n\nBest for: destructive command protection.',
     commands: [
       'protect', 'warn'
@@ -766,6 +785,7 @@ const SKILLS = [
     webAlt: 'Git hooks + policy',
     webScore: 6,
     repo: 'https://github.com/anomalyco/opencode/tree/main/skills/guard',
+    installed: true,
     readmeSummary: '## Capabilities\n\nCombines two safety mechanisms:\n\n1. **careful** - Warns before destructive commands (rm -rf, DROP TABLE, force-push, etc.)\n2. **freeze** - Restricts file edits to a specified directory\n\nUse this when you want defense-in-depth during production sessions or when working in sensitive environments.\n\nBest for: production session protection.',
     commands: [
       'protect', 'freeze'
@@ -916,6 +936,7 @@ const SKILLS = [
     webAlt: 'Lighthouse CI',
     webScore: 8,
     repo: 'https://github.com/anomalyco/opencode/tree/main/skills/benchmark',
+    installed: true,
     readmeSummary: '## Metrics Tracked\n\n1. **Page Load** - First paint, first contentful paint, largest contentful paint\n2. **Interactivity** - First input delay, time to interactive\n3. **Layout Stability** - Cumulative layout shift\n4. **Resources** - Bundle size, image weight, request count, cache hit ratio\n5. **Comparison** - Before/after baseline diff with regression alerts\n\nBest for: web performance regression detection.',
     commands: [
       'page-load', 'interactivity', 'layout', 'resources', 'compare'
@@ -981,6 +1002,7 @@ const SKILLS = [
     webAlt: 'Lighthouse CI',
     webScore: 8,
     repo: 'https://github.com/anomalyco/opencode/tree/main/skills/performance',
+    installed: true,
     readmeSummary: '## Optimization Areas\n\n1. **Bundle Size** - Code splitting, tree shaking, dependency analysis, dynamic imports\n2. **Images** - WebP/AVIF conversion, responsive srcset, lazy loading, CDN\n3. **Caching** - Service workers, HTTP caching, stale-while-revalidate\n4. **Rendering** - Server-side rendering, hydration, virtualization for long lists\n5. **Core Web Vitals** - LCP (largest contentful paint), FID (first input delay), CLS (cumulative layout shift)\n6. **Lighthouse Audit** - Run and interpret Lighthouse scores, actionable recommendations\n\nBest for: site speed optimization, Lighthouse score improvement.',
     commands: [
       'bundle', 'images', 'caching', 'render', 'fonts', 'js'
@@ -1005,6 +1027,7 @@ const SKILLS = [
     webAlt: 'v0 by Vercel',
     webScore: 9,
     repo: 'https://github.com/anomalyco/opencode/tree/main/skills/design-consultation',
+    installed: true,
     readmeSummary: '## Design System Components\n\n1. **Aesthetic Direction** - Visual style definition, mood board, design principles\n2. **Typography System** - Type scale, font pairing, line height, responsive sizing\n3. **Color System** - Primary, neutral, semantic, accent palettes, contrast ratios\n4. **Layout Grid** - Column system, gutter widths, breakpoints, container sizing\n5. **Spacing Scale** - Consistent 4/8px base unit, padding/margin tokens\n6. **Motion Guidelines** - Duration, easing, choreography, reduced-motion preferences\n7. **Iconography** - Style, sizing, semantic usage\n8. **Component Patterns** - Cards, buttons, forms, navigation, modals, data display\n\nOutput: design system documentation with rationale and usage guidelines.',
     commands: [
       'aesthetic', 'typography', 'color', 'layout', 'spacing', 'motion'
@@ -1029,6 +1052,7 @@ const SKILLS = [
     webAlt: 'Figma AI',
     webScore: 8,
     repo: 'https://github.com/anomalyco/opencode/tree/main/skills/design-review',
+    installed: true,
     readmeSummary: '## Review Checklist\n\n1. **Visual Consistency** - Alignment, spacing rhythm, color usage, typography harmony\n2. **AI Slop Detection** - Generic stock imagery, placeholder text, inconsistent icon styles\n3. **Spacing Audit** - Check padding/margin uniformity against design tokens\n4. **Responsive Behavior** - Layout breaks, overflow, text truncation at viewport edges\n5. **Interactive States** - Hover, focus, active, disabled, error states\n6. **Fix in Source** - Each finding gets a precise CSS/component fix\n\nOutput: before/after screenshots + code-level fixes.',
     commands: [
       'visual', 'spacing', 'slop', 'fixes'
@@ -1046,12 +1070,13 @@ const SKILLS = [
   {
     name: 'design-html',
     cat: 'Design',
-    src: 'web',
+    src: 'local',
     score: 7,
     desc: 'Production HTML/CSS generation from approved mockups. Zero deps, 30KB overhead.',
     webAlt: 'v0 by Vercel',
     webScore: 9,
-    repo: 'https://github.com/anomalyco/opencode',
+    repo: 'https://github.com/anomalyco/opencode/tree/main/skills/design-html',
+    installed: true,
     commands: [
       'generate', 'mockup'
     ],
@@ -1068,12 +1093,13 @@ const SKILLS = [
   {
     name: 'design-shotgun',
     cat: 'Design',
-    src: 'web',
+    src: 'local',
     score: 6,
     desc: 'Generate multiple AI design variants, open comparison board, collect feedback.',
     webAlt: 'Google Stitch',
     webScore: 9,
-    repo: 'https://github.com/anomalyco/opencode',
+    repo: 'https://github.com/anomalyco/opencode/tree/main/skills/design-shotgun',
+    installed: true,
     commands: [
       'variants', 'compare', 'feedback'
     ],
@@ -1097,6 +1123,7 @@ const SKILLS = [
     webAlt: 'Figma AI + UX Pilot',
     webScore: 8,
     repo: 'https://github.com/anomalyco/opencode/tree/main/skills/plan-design-review',
+    installed: true,
     readmeSummary: '## Review Dimensions\n\nRate each 0-10 with explanation of what would make it a 10:\n1. Aesthetic quality - visual appeal, style coherence\n2. UX flow - task completion, cognitive load\n3. Consistency - alignment with existing design system\n4. Accessibility - color contrast, keyboard nav, screen reader\n5. Responsiveness - adapts across viewports\n6. Innovation - originality vs generic patterns\n\nBest for: design plan critique before building.',
     commands: [
       'aesthetic', 'ux', 'consistency', 'a11y', 'brand'
@@ -1114,12 +1141,13 @@ const SKILLS = [
   {
     name: 'clay-briefing',
     cat: 'Design',
-    src: 'web',
+    src: 'local',
     score: 6,
     desc: 'Light clay-toned briefing documents with sidebar nav. IBM Plex, warm palette.',
     webAlt: 'Framer AI',
     webScore: 8,
-    repo: 'https://github.com/anomalyco/opencode',
+    repo: 'https://github.com/anomalyco/opencode/tree/main/skills/clay-briefing',
+    installed: true,
     commands: [
       'brief', 'report', 'roadmap'
     ],
@@ -1136,12 +1164,13 @@ const SKILLS = [
   {
     name: 'theme-factory',
     cat: 'Design',
-    src: 'web',
+    src: 'local',
     score: 6,
     desc: 'Toolkit for styling artifacts: 10 pre-set themes with colors/fonts.',
     webAlt: 'v0 by Vercel',
     webScore: 9,
-    repo: 'https://github.com/anomalyco/opencode',
+    repo: 'https://github.com/anomalyco/opencode/tree/main/skills/theme-factory',
+    installed: true,
     commands: [
       'apply', 'list'
     ],
@@ -1158,12 +1187,13 @@ const SKILLS = [
   {
     name: 'algorithmic-art',
     cat: 'Design',
-    src: 'web',
+    src: 'local',
     score: 6,
     desc: 'p5.js generative art: seeded randomness, flow fields, particle systems.',
     webAlt: 'Midjourney / DALL-E',
     webScore: 9,
-    repo: 'https://github.com/anomalyco/opencode',
+    repo: 'https://github.com/anomalyco/opencode/tree/main/skills/algorithmic-art',
+    installed: true,
     commands: [
       'flow-field', 'particle', 'seed'
     ],
@@ -1186,6 +1216,7 @@ const SKILLS = [
     webAlt: 'v0 + Figma AI',
     webScore: 9,
     repo: 'https://github.com/anomalyco/opencode/tree/main/skills/impeccable',
+    installed: true,
     readmeSummary: '## Design Dimensions (16+)\n\n1. **UX Review** - User flows, task completion, cognitive load, error states\n2. **Visual Hierarchy** - Typography scale, color contrast, spacing rhythm, focal points\n3. **Information Architecture** - Navigation structure, content organization, findability\n4. **Accessibility** - ARIA landmarks, focus management, screen reader, color contrast, touch targets\n5. **Performance Perception** - Loading states, skeleton screens, perceived speed\n6. **Motion Design** - Transitions, easing curves, micro-interactions, choreography\n7. **Micro-interactions** - Hover states, button feedback, form validation, notifications\n8. **Responsive Design** - Breakpoint behavior, touch vs mouse, content reflow\n9. **Design Tokens** - Color, spacing, typography, shadow consistency\n10. **Del...',
     commands: [
       'ux', 'hierarchy', 'ia', 'a11y', 'performance', 'motion'
@@ -1209,6 +1240,7 @@ const SKILLS = [
     webAlt: 'Figma AI',
     webScore: 8,
     repo: 'https://github.com/anomalyco/opencode/tree/main/skills/ui-ux-pro-max',
+    installed: true,
     readmeSummary: '## Reference Categories\n\n1. **Style Library** (50+) - Card styles, navigation patterns, hero sections, form layouts, dashboard layouts\n2. **Color Palettes** (161) - Brand, neutral, semantic, gradient, dark mode, accessible combinations\n3. **Font Pairings** (57) - Serif + sans, display + body, monospace combinations with size/weight specs\n4. **UX Guidelines** (99) - Navigation, forms, search, onboarding, error handling, empty states, confirmation\n5. **Chart Types** (25) - Bar, line, area, pie, scatter, heatmap, treemap, sankey, radar, gauge, waterfall\n6. **Framework Stacks** (10) - React, Vue, Svelte, SwiftUI, Flutter, Angular, Next.js, Nuxt, Remix, Solid\n\nBest for: style exploration, UX guideline reference, cross-framework UI.',
     commands: [
       'styles', 'palettes', 'fonts', 'ux', 'charts', 'stacks'
@@ -1232,6 +1264,7 @@ const SKILLS = [
     webAlt: 'v0 by Vercel',
     webScore: 9,
     repo: 'https://github.com/anomalyco/opencode/tree/main/skills/shadcn-ui',
+    installed: true,
     readmeSummary: '## Guidance\n\n1. Component discovery - which shadcn/ui components exist and what they do\n2. Installation - npx shadcn add [component] and manual setup\n3. Customization - theme tokens, CSS variables, component overrides\n4. Best practices - form patterns, data display, responsive usage, accessibility\n5. Migration - upgrading between shadcn/ui versions\n\nBest for: shadcn/ui projects, component customization.',
     commands: [
       'discover', 'install', 'customize'
@@ -1255,6 +1288,7 @@ const SKILLS = [
     webAlt: 'v0 by Vercel',
     webScore: 9,
     repo: 'https://github.com/anomalyco/opencode/tree/main/skills/frontend-design',
+    installed: true,
     readmeSummary: '## Design Principles\n\n1. **Distinctive Identity** - Avoid generic AI visual patterns. Use personality in typography, color, spacing.\n2. **Production Quality** - Pixel-perfect alignment, proper responsive behavior, accessible markup.\n3. **Framework-Native** - Use proper component patterns for the target framework (React, Vue, etc.).\n4. **Performance First** - Minimal JS, optimized assets, proper loading states.\n5. **Design Token Driven** - Use consistent tokens for color, spacing, typography.\n\nBest for: production UI components, landing pages, feature interfaces.',
     commands: [
       'component', 'layout', 'page'
@@ -1278,6 +1312,7 @@ const SKILLS = [
     webAlt: 'Figma AI',
     webScore: 8,
     repo: 'https://github.com/anomalyco/opencode/tree/main/skills/design-md',
+    installed: true,
     readmeSummary: '## Process\n\n1. Scan project for visual patterns: colors used, spacing, typography, component styles\n2. Extract design tokens: color palette, type scale, spacing units, shadow levels\n3. Document component patterns: button styles, card layouts, form elements\n4. Synthesize into DESIGN.md with: token table, component catalog, usage guidelines\n\nBest for: design system documentation, audit.',
     commands: [
       'scan', 'extract', 'document'
@@ -1301,6 +1336,7 @@ const SKILLS = [
     webAlt: 'Google Stitch',
     webScore: 9,
     repo: 'https://github.com/anomalyco/opencode/tree/main/skills/stitch-design',
+    installed: true,
     readmeSummary: '## Workflow\n\n1. **Prompt Enhancement** - Transform vague UI ideas into structured, Stitch-optimized design prompts\n2. **Design System Synthesis** - Extract and apply design tokens, adapt to existing DESIGN.md\n3. **Screen Generation** - Generate multi-screen UI with consistent design language\n4. **Iteration** - Review, refine, regenerate with feedback\n\nBest for: UI generation, design system creation, rapid prototyping.',
     commands: [
       'enhance', 'synthesize', 'generate'
@@ -1324,6 +1360,7 @@ const SKILLS = [
     webAlt: 'Claude Artifacts',
     webScore: 8,
     repo: 'https://github.com/anomalyco/opencode/tree/main/skills/enhance-prompt',
+    installed: true,
     readmeSummary: '## Process\n\n1. Accept vague UI description\n2. Structure into: layout, color scheme, typography, components, interactions\n3. Optimize for Stitch design tool input format\n4. Add design system context and tokens\n\nBest for: prompt engineering for UI generation.',
     commands: [
       'structure', 'optimize'
@@ -1341,12 +1378,13 @@ const SKILLS = [
   {
     name: 'high-end-visual-design',
     cat: 'Design',
-    src: 'web',
+    src: 'local',
     score: 7,
     desc: 'Teaches AI high-end agency design: fonts, spacing, shadows, card structures, animations.',
     webAlt: 'Framer AI',
     webScore: 8,
-    repo: 'https://github.com/anomalyco/opencode',
+    repo: 'https://github.com/anomalyco/opencode/tree/main/skills/high-end-visual-design',
+    installed: true,
     commands: [
       'fonts', 'spacing', 'shadows', 'cards', 'animations'
     ],
@@ -1369,6 +1407,7 @@ const SKILLS = [
     webAlt: 'Figma AI + Uizard',
     webScore: 8,
     repo: 'https://github.com/anomalyco/opencode/tree/main/skills/redesign-existing-projects',
+    installed: true,
     readmeSummary: '## Process\n\n1. Full visual audit - identify AI slop patterns, generic choices, inconsistencies\n2. Quality standards - apply premium design principles (typography, spacing, color, motion)\n3. Backwards-compatible fixes - surgical CSS/component changes that don\'t break existing functionality\n4. Output - before/after comparison with code-level changes\n\nBest for: legacy UI redesign, quality upgrades.',
     commands: [
       'audit', 'upgrade'
@@ -1386,12 +1425,13 @@ const SKILLS = [
   {
     name: 'remotion',
     cat: 'Design',
-    src: 'web',
+    src: 'local',
     score: 6,
     desc: 'Generate walkthrough videos using Remotion: smooth transitions, zooming, text overlays.',
     webAlt: 'Screen Studio / Descript',
     webScore: 7,
-    repo: 'https://github.com/anomalyco/opencode',
+    repo: 'https://github.com/anomalyco/opencode/tree/main/skills/remotion',
+    installed: true,
     commands: [
       'walkthrough', 'transition', 'overlay'
     ],
@@ -1408,12 +1448,13 @@ const SKILLS = [
   {
     name: 'taste-design',
     cat: 'Design',
-    src: 'web',
+    src: 'local',
     score: 7,
     desc: 'Semantic Design System for Stitch: premium, anti-generic UI standards.',
     webAlt: 'Google Stitch',
     webScore: 9,
-    repo: 'https://github.com/anomalyco/opencode',
+    repo: 'https://github.com/anomalyco/opencode/tree/main/skills/taste-design',
+    installed: true,
     commands: [
       'standards', 'tokens'
     ],
@@ -1430,12 +1471,13 @@ const SKILLS = [
   {
     name: 'stitch-loop',
     cat: 'Design',
-    src: 'web',
+    src: 'local',
     score: 7,
     desc: 'Autonomous baton-passing loop for iterative website building with Stitch.',
     webAlt: 'Lovable',
     webScore: 8,
-    repo: 'https://github.com/anomalyco/opencode',
+    repo: 'https://github.com/anomalyco/opencode/tree/main/skills/stitch-loop',
+    installed: true,
     commands: [
       'loop', 'iterate'
     ],
@@ -1541,6 +1583,7 @@ const SKILLS = [
     desc: 'Vercel web interface guidelines: 100+ rules for accessibility, focus, forms, animation, typography, dark mode, i18n, performance.',
     url: 'https://skills.sh/vercel-labs/agent-skills/web-design-guidelines',
     repo: 'https://github.com/anomalyco/opencode/tree/main/skills/web-design-guidelines',
+    installed: true,
     readmeSummary: '## Guidelines Categories\n\n1. **Accessibility** - ARIA landmarks, focus management, color contrast, screen reader support, keyboard navigation\n2. **Focus Management** - Visible focus indicators, logical tab order, skip links, focus trapping\n3. **Forms** - Label-input association, error messaging, validation feedback, autocomplete attributes\n4. **Animation** - Reduced motion preference, duration/easing guidelines, meaningful motion\n5. **Typography** - Type scale, fluid sizing, line length, readability\n6. **Dark Mode** - color-scheme meta, CSS custom properties, image adaptation\n7. **Internationalization** - Text overflow, bidirectional layout, date/number formatting\n8. **Performance** - Loading states, code splitting, image optimization, bundle budgets\n\nOutput: actionable checklist with clic...',
     commands: [
       'accessibility', 'focus', 'forms', 'animation', 'typography', 'dark-mode', 'i18n', 'performance'
@@ -1564,6 +1607,7 @@ const SKILLS = [
     webAlt: 'v0 by Vercel',
     webScore: 9,
     repo: 'https://github.com/anomalyco/opencode/tree/main/skills/frontend-design',
+    installed: true,
     readmeSummary: '## Design Principles\n\n1. **Distinctive Identity** - Avoid generic AI visual patterns. Use personality in typography, color, spacing.\n2. **Production Quality** - Pixel-perfect alignment, proper responsive behavior, accessible markup.\n3. **Framework-Native** - Use proper component patterns for the target framework (React, Vue, etc.).\n4. **Performance First** - Minimal JS, optimized assets, proper loading states.\n5. **Design Token Driven** - Use consistent tokens for color, spacing, typography.\n\nBest for: production UI components, landing pages, feature interfaces.',
     commands: [
       'component', 'layout', 'page'
@@ -1587,6 +1631,7 @@ const SKILLS = [
     webAlt: 'v0 + Figma AI',
     webScore: 9,
     repo: 'https://github.com/anomalyco/opencode/tree/main/skills/impeccable',
+    installed: true,
     readmeSummary: '## Design Dimensions (16+)\n\n1. **UX Review** - User flows, task completion, cognitive load, error states\n2. **Visual Hierarchy** - Typography scale, color contrast, spacing rhythm, focal points\n3. **Information Architecture** - Navigation structure, content organization, findability\n4. **Accessibility** - ARIA landmarks, focus management, screen reader, color contrast, touch targets\n5. **Performance Perception** - Loading states, skeleton screens, perceived speed\n6. **Motion Design** - Transitions, easing curves, micro-interactions, choreography\n7. **Micro-interactions** - Hover states, button feedback, form validation, notifications\n8. **Responsive Design** - Breakpoint behavior, touch vs mouse, content reflow\n9. **Design Tokens** - Color, spacing, typography, shadow consistency\n10. **Del...',
     commands: [
       'ux', 'hierarchy', 'ia', 'a11y', 'performance', 'motion'
@@ -1610,6 +1655,7 @@ const SKILLS = [
     webAlt: 'Figma AI',
     webScore: 8,
     repo: 'https://github.com/anomalyco/opencode/tree/main/skills/ui-ux-pro-max',
+    installed: true,
     readmeSummary: '## Reference Categories\n\n1. **Style Library** (50+) - Card styles, navigation patterns, hero sections, form layouts, dashboard layouts\n2. **Color Palettes** (161) - Brand, neutral, semantic, gradient, dark mode, accessible combinations\n3. **Font Pairings** (57) - Serif + sans, display + body, monospace combinations with size/weight specs\n4. **UX Guidelines** (99) - Navigation, forms, search, onboarding, error handling, empty states, confirmation\n5. **Chart Types** (25) - Bar, line, area, pie, scatter, heatmap, treemap, sankey, radar, gauge, waterfall\n6. **Framework Stacks** (10) - React, Vue, Svelte, SwiftUI, Flutter, Angular, Next.js, Nuxt, Remix, Solid\n\nBest for: style exploration, UX guideline reference, cross-framework UI.',
     commands: [
       'styles', 'palettes', 'fonts', 'ux', 'charts', 'stacks'
@@ -1633,6 +1679,7 @@ const SKILLS = [
     webAlt: 'v0 by Vercel',
     webScore: 9,
     repo: 'https://github.com/anomalyco/opencode/tree/main/skills/shadcn-ui',
+    installed: true,
     readmeSummary: '## Guidance\n\n1. Component discovery - which shadcn/ui components exist and what they do\n2. Installation - npx shadcn add [component] and manual setup\n3. Customization - theme tokens, CSS variables, component overrides\n4. Best practices - form patterns, data display, responsive usage, accessibility\n5. Migration - upgrading between shadcn/ui versions\n\nBest for: shadcn/ui projects, component customization.',
     commands: [
       'discover', 'install', 'customize'
@@ -1657,6 +1704,7 @@ const SKILLS = [
     webAlt: 'Spec + Office Hours',
     webScore: 7,
     repo: 'https://github.com/anomalyco/opencode/tree/main/skills/plan-ceo-review',
+    installed: true,
     readmeSummary: '## Review Modes\n\n1. **Expansion Mode** - How can we 10x this? What adjacent opportunities exist? What\'s the asymmetric bet?\n2. **Hold Mode** - Solidify the current position. Improve defensibility, reduce churn, optimize unit economics.\n3. **Reduction Mode** - Cut scope ruthlessly. What\'s the minimal valuable slice? Kill underperforming features.\n4. **Pivot Mode** - The problem might be wrong. Reframe the question entirely.\n\n## Process\n1. Restate the problem in one sentence\n2. Identify assumptions being made\n3. Challenge each assumption\n4. Propose the most ambitious viable approach\n5. Score for risk/impact/cost\n\nBest for: early strategy, scope evaluation.',
     commands: [
       'expansion', 'hold', 'reduction', 'kill'
@@ -1674,12 +1722,13 @@ const SKILLS = [
   {
     name: 'plan-tune',
     cat: 'Project Planning',
-    src: 'web',
+    src: 'local',
     score: 6,
     desc: 'Self-tuning question sensitivity + developer psychographic profile.',
     webAlt: 'N/A',
     webScore: 0,
-    repo: 'https://github.com/anomalyco/opencode',
+    repo: 'https://github.com/anomalyco/opencode/tree/main/skills/plan-tune',
+    installed: true,
     commands: [
       'tune', 'profile'
     ],
@@ -1703,6 +1752,7 @@ const SKILLS = [
     webAlt: 'Spec',
     webScore: 7,
     repo: 'https://github.com/anomalyco/opencode/tree/main/skills/office-hours',
+    installed: true,
     readmeSummary: '## Startup Mode (6 Forcing Questions)\n1. Who is the customer and what is their problem?\n2. How do you know it\'s a real problem worth solving?\n3. Why are you the right team to solve it?\n4. What\'s your path to the first 10 customers?\n5. How will you make money (eventually)?\n6. What\'s the biggest risk and how will you mitigate it?\n\n## Builder Mode (Design Thinking)\n1. Empathize - Who uses this and in what context?\n2. Define - What\'s the core need or pain point?\n3. Ideate - Brainstorm 3+ approaches\n4. Prototype - Sketch the solution\n5. Test - How will you validate it?\n\nOutput: structured design doc.',
     commands: [
       'startup', 'builder'
@@ -1727,6 +1777,7 @@ const SKILLS = [
     webAlt: 'Spec',
     webScore: 7,
     repo: 'https://github.com/anomalyco/opencode/tree/main/skills/autoplan',
+    installed: true,
     readmeSummary: '## Pipeline\n\nSequentially runs these reviews and aggregates results:\n\n1. **CEO Review** - Strategic soundness, scope, 10x potential (plan-ceo-review)\n2. **Design Review** - Aesthetic quality, UX, visual consistency (design-review)\n3. **Engineering Review** - Architecture, data flow, edge cases (plan-eng-review)\n4. **DX Review** - Developer experience, API ergonomics, onboarding friction\n\n## Auto-Decision Principles\n1. If CEO says stop - stop\n2. If all reviews pass - proceed\n3. If mixed signals - highlight conflicts with rationale\n4. If any review has critical blockers - do not proceed\n\nBest for: full plan review pipeline.',
     commands: [
       'ceo-review', 'design-review', 'eng-review', 'dx-review'
@@ -1751,6 +1802,7 @@ const SKILLS = [
     webAlt: 'Sprintly / Linear',
     webScore: 7,
     repo: 'https://github.com/anomalyco/opencode/tree/main/skills/retro',
+    installed: true,
     readmeSummary: '## Process\n\n1. Analyze commit history for the period: frequency, authors, scope, message quality\n2. Review work patterns: branch structure, PR size, review latency\n3. Check code quality trends: lint errors, test counts, type coverage\n4. Track metrics: velocity, churn, rework rate\n5. Output: data-driven retrospective with actionable recommendations\n\nBest for: weekly engineering retros.',
     commands: [
       'commits', 'patterns', 'quality', 'trends'
@@ -1775,6 +1827,7 @@ const SKILLS = [
     webAlt: 'Linear + AI',
     webScore: 7,
     repo: 'https://github.com/anomalyco/opencode/tree/main/skills/spec',
+    installed: true,
     readmeSummary: '## 5-Phase Process\n\n1. **Clarify** - Ask questions to resolve ambiguity. Define scope boundaries.\n2. **Structure** - Organize into sections: background, requirements, technical approach, acceptance criteria.\n3. **Detail** - Fill in exact API shapes, component props, data models, error states.\n4. **Validate** - Check internal consistency, completeness, testability.\n5. **Output** - File as GitHub issue or generate spec document.\n\nBest for: spec writing, ticket creation.',
     commands: [
       'clarify', 'structure', 'write', 'review', 'handoff'
@@ -1798,6 +1851,7 @@ const SKILLS = [
     webAlt: 'N/A',
     webScore: 0,
     repo: 'https://github.com/anomalyco/opencode/tree/main/skills/write-implementation-plan',
+    installed: true,
     readmeSummary: '## Plan Structure\n\n1. **Goal** - One-line summary of what this plan achieves\n2. **Prerequisites** - What must be in place before starting\n3. **Phases** - Vertical slices (not horizontal layers). Each phase is independently ship-able.\n   - Phase N: Goal, files, approach, risks\n4. **File Manifest** - Exact paths to create/modify\n5. **Dependencies** - Phase ordering and blocking relationships\n6. **Verification** - How to confirm each phase is complete\n\nBest for: implementation plan for agent handoff.',
     commands: [
       'goal', 'prerequisites', 'phases', 'risks', 'verification'
@@ -1821,6 +1875,7 @@ const SKILLS = [
     webAlt: 'N/A',
     webScore: 0,
     repo: 'https://github.com/anomalyco/opencode/tree/main/skills/planseal',
+    installed: true,
     readmeSummary: '## Plan Profiles\n\n1. **Focused** - Small scope, single work-package, fast execution\n2. **Standard** - Multiple work-packages, moderate complexity\n3. **Migration** - Data/schema migrations, backwards compatibility focus\n4. **Master** - Multi-team, multi-phase, cross-cutting concerns\n\n## Mandatory Elements\n- **GORE Goal Traceability** - Every action links back to a stated goal\n- **Grounded Evidence** - Decisions backed by codebase analysis\n- **Work-package DAG** - Directed acyclic graph of dependencies\n- **Verification Gate** - Each phase has a defined pass/fail criteria\n- **Rollback Plan** - How to undo if things go wrong\n- **Readiness Verdict** - Go / No-go / Conditional\n\nBest for: implementation plans, migration plans, architecture plans.',
     commands: [
       'focused', 'standard', 'migration', 'master', 'review', 'repair'
@@ -1844,6 +1899,7 @@ const SKILLS = [
     webAlt: 'N/A',
     webScore: 0,
     repo: 'https://github.com/anomalyco/opencode/tree/main/skills/grill-with-docs',
+    installed: true,
     readmeSummary: 'Run a `/grilling` session, using the `/domain-modeling` skill.',
     commands: [
       'grill', 'domain-model'
@@ -1867,6 +1923,7 @@ const SKILLS = [
     webAlt: 'Linear Projects / Jira Roadmap',
     webScore: 7,
     repo: 'https://github.com/anomalyco/opencode/tree/main/skills/wayfinder',
+    installed: true,
     readmeSummary: 'A loose idea has arrived - too big for one agent session, and wrapped in fog: the way from here to the **destination** isn\'t visible yet. Wayfinding is about finding that way, not charging at the destination. This skill charts the way as a **shared map** on the repo\'s issue tracker, then works its **decision tickets** - questions whose resolution is a decision, not slices of a build to execute - one at a time until the route is clear.\n\nThe destination varies per effort, and naming it is the first act of charting - it shapes every ticket. It might be a spec to hand off and iterate on, a decision to lock before planning starts, or a change made in place like a data-structure migration. The map is domain-agnostic - engineering work, course content, whatever fits the shape.\n\n## Plan, don\'t do\n...',
     commands: [
       'discover', 'map', 'resolve'
@@ -1890,6 +1947,7 @@ const SKILLS = [
     webAlt: 'Claude Code',
     webScore: 10,
     repo: 'https://github.com/anomalyco/opencode/tree/main/skills/implement',
+    installed: true,
     readmeSummary: 'Implement the work described by the user in the spec or tickets.\n\nUse /tdd where possible, at pre-agreed seams.\n\nRun typechecking regularly, single test files regularly, and the full test suite once at the end.\n\nOnce done, use /code-review to review the work.\n\nCommit your work to the current branch.',
     commands: [
       'fix', 'feature', 'multi-phase'
@@ -1913,6 +1971,7 @@ const SKILLS = [
     webAlt: 'Claude Code',
     webScore: 10,
     repo: 'https://github.com/anomalyco/opencode/tree/main/skills/rebuild-feature',
+    installed: true,
     readmeSummary: '## Process\n\n1. **Audit** - Review the existing implementation for quality issues, technical debt, edge cases\n2. **Plan** - Design the production-quality replacement with proper architecture\n3. **Rebuild** - Implement the new version surgically, replacing the old code\n4. **Verify** - Ensure feature parity and improved quality\n\nBest for: rebuilding poorly-implemented features.',
     commands: [
       'audit', 'plan', 'rebuild'
@@ -1936,6 +1995,7 @@ const SKILLS = [
     webAlt: 'v0 / Bolt.new',
     webScore: 9,
     repo: 'https://github.com/anomalyco/opencode/tree/main/skills/prototype',
+    installed: true,
     readmeSummary: '# Prototype\n\nA prototype is **throwaway code that answers a question**. The question decides the shape.\n\n## Pick a branch\n\nIdentify which question is being answered - from the user\'s prompt, the surrounding code, or by asking if the user is around:\n\n- **"Does this logic / state model feel right?"** → [LOGIC.md](LOGIC.md). Build a tiny interactive terminal app that pushes the state machine through cases that are hard to reason about on paper.\n- **"What should this look like?"** → [UI.md](UI.md). Generate several radically different UI variations on a single route, switchable via a URL search param and a floating bottom bar.\n\nThe two branches produce very different artifacts - getting this wrong wastes the whole prototype. If the question is genuinely ambiguous and the user isn\'t reachable, ...',
     commands: [
       'terminal', 'ui', 'variations'
@@ -1953,12 +2013,13 @@ const SKILLS = [
   {
     name: 'react:components',
     cat: 'Code Generation',
-    src: 'web',
+    src: 'local',
     score: 7,
     desc: 'Convert Stitch designs into modular Vite + React components with AST validation.',
     webAlt: 'v0 by Vercel',
     webScore: 9,
-    repo: 'https://github.com/anomalyco/opencode',
+    repo: 'https://github.com/anomalyco/opencode/tree/main/skills/react-components',
+    installed: true,
     commands: [
       'convert', 'validate'
     ],
@@ -2066,6 +2127,7 @@ const SKILLS = [
     webAlt: 'Mintlify / GitBook AI',
     webScore: 7,
     repo: 'https://github.com/anomalyco/opencode/tree/main/skills/document-generate',
+    installed: true,
     readmeSummary: '## Diataxis Framework\n\n1. **Tutorial** - Step-by-step learning-oriented guide for newcomers\n2. **How-to Guide** - Task-oriented recipes for specific goals\n3. **Reference** - Information-oriented technical descriptions (API, config, commands)\n4. **Explanation** - Understanding-oriented background and context\n\nBest for: project documentation from scratch.',
     commands: [
       'tutorial', 'how-to', 'reference', 'explanation'
@@ -2090,6 +2152,7 @@ const SKILLS = [
     webAlt: 'Mintlify',
     webScore: 7,
     repo: 'https://github.com/anomalyco/opencode/tree/main/skills/document-release',
+    installed: true,
     readmeSummary: '## Process\n\n1. **Diff Review** - Check what changed since last release\n2. **Coverage Map** - Update Diataxis coverage across tutorial/how-to/reference/explanation\n3. **Sync Docs** - Update README, ARCHITECTURE, CONTRIBUTING, CHANGELOG\n4. **Diagram Drift** - Detect and fix out-of-date diagrams\n\nBest for: post-release documentation sync.',
     commands: [
       'diff', 'coverage', 'sync'
@@ -2113,6 +2176,7 @@ const SKILLS = [
     webAlt: 'N/A',
     webScore: 0,
     repo: 'https://github.com/anomalyco/opencode/tree/main/skills/teach',
+    installed: true,
     readmeSummary: 'The user has asked you to teach them something. This is a stateful request - they intend to learn the topic over multiple sessions.\n\n## Teaching Workspace\n\nTreat the current directory as a teaching workspace. The state of their learning is captured in this directory in several files:\n\n- `MISSION.md`: A document capturing the _reason_ the user is interested in the topic. This should be used to ground all teaching. Use the format in [MISSION-FORMAT.md](./MISSION-FORMAT.md).\n- `./reference/*.html`: A directory of reference materials. These are the compressed learnings from the lessons - cheat sheets, reference algorithms, syntax, yoga poses, glossaries. They are the raw units of learning. They should be beautiful documents which print out well, and are designed for quick reference.\n- `RESOURC...',
     commands: [
       'lesson', 'reference', 'quiz', 'record'
@@ -2137,6 +2201,7 @@ const SKILLS = [
     webAlt: 'Firecrawl / Apify',
     webScore: 8,
     repo: 'https://github.com/anomalyco/opencode/tree/main/skills/scrape',
+    installed: true,
     readmeSummary: '## Process\n\n1. **Prototype** - Navigate to target site, identify data elements using browse skill\n2. **Extract** - Define extraction pattern (CSS selectors, XPath, text patterns)\n3. **Persist** - Use skillify to create a permanent ~200ms scrape skill\n4. **Monitor** - Re-run periodically for updated data\n\nBest for: structured data extraction, site monitoring.',
     commands: [
       'prototype', 'extract', 'persist'
@@ -2160,6 +2225,7 @@ const SKILLS = [
     webAlt: 'Pandas / OpenPyXL',
     webScore: 7,
     repo: 'https://github.com/anomalyco/opencode/tree/main/skills/xlsx',
+    installed: true,
     readmeSummary: '## Capabilities\n\n- Create new XLSX workbooks with multiple sheets\n- Read and extract data from existing spreadsheets\n- Formulas: SUM, AVERAGE, VLOOKUP, pivot tables\n- Formatting: cell styles, colors, borders, number formats\n- Charting: bar, line, pie, scatter charts with proper axes\n- Data cleaning: deduplication, normalization, validation\n\nBest for: spreadsheet automation, data export.',
     commands: [
       'create', 'read', 'edit', 'formula', 'chart'
@@ -2183,6 +2249,7 @@ const SKILLS = [
     webAlt: 'Pandoc / LibreOffice',
     webScore: 7,
     repo: 'https://github.com/anomalyco/opencode/tree/main/skills/docx',
+    installed: true,
     readmeSummary: '## Capabilities\n\n- Create new DOCX documents with proper structure\n- Read and extract content from existing DOCX files\n- Edit: add/remove/modify sections, paragraphs, tables\n- Formatting: TOC, headings, page numbers, letterheads\n- Images: embed with proper sizing and positioning\n- Tracked changes for collaborative editing\n- Templates: use existing DOCX as template\n\nBest for: Word document generation, report automation.',
     commands: [
       'create', 'read', 'edit', 'format'
@@ -2206,6 +2273,7 @@ const SKILLS = [
     webAlt: 'Pandoc / LibreOffice',
     webScore: 7,
     repo: 'https://github.com/anomalyco/opencode/tree/main/skills/pptx',
+    installed: true,
     readmeSummary: '## Capabilities\n\n- Create new PPTX presentations with multiple slides\n- Templates: use existing templates as base\n- Layouts: title slide, content, section headers, comparison\n- Charts: bar, line, pie with proper styling\n- Speaker notes for presentation delivery\n- Images and media embedding\n\nBest for: presentation generation, slide automation.',
     commands: [
       'create', 'read', 'edit', 'chart'
@@ -2229,6 +2297,7 @@ const SKILLS = [
     webAlt: 'Pandoc / LibreOffice',
     webScore: 7,
     repo: 'https://github.com/anomalyco/opencode/tree/main/skills/pdf',
+    installed: true,
     readmeSummary: '## Capabilities\n\n- **Read** - Extract text, tables, metadata from existing PDFs\n- **Create** - Generate PDFs with reportlab (headings, paragraphs, images, tables)\n- **Review** - Render pages as images for visual inspection\n- **Manipulate** - Merge, split, rotate, watermark PDFs\n- **Extraction** - Text extraction with pdfplumber, table extraction\n\nBest for: PDF generation, visual review, text extraction.',
     commands: [
       'read', 'create', 'review'
@@ -2246,12 +2315,13 @@ const SKILLS = [
   {
     name: 'military-ops-innovation-adviser',
     cat: 'Automation',
-    src: 'web',
+    src: 'local',
     score: 6,
     desc: 'Identify and architect internal apps/automation in military/operational contexts.',
     webAlt: 'N/A (domain-specific)',
     webScore: 0,
-    repo: 'https://github.com/anomalyco/opencode',
+    repo: 'https://github.com/anomalyco/opencode/tree/main/skills/military-ops-innovation-adviser',
+    installed: true,
     commands: [
       'discover', 'architect'
     ],
@@ -2274,6 +2344,7 @@ const SKILLS = [
     webAlt: 'N/A',
     webScore: 0,
     repo: 'https://github.com/anomalyco/opencode/tree/main/skills/wizard',
+    installed: true,
     readmeSummary: '# Wizard\n\nA **wizard** is a bash script that walks a human, step by step, through a manual procedure that\'s tedious to do by hand and tedious to re-explain to an AI every time. It opens each URL, says exactly what to click and copy, captures the values, writes them where they belong (`.env`, GitHub secrets), confirms at every stage, and shows how much is left. It might configure third-party services, run a one-off migration, or move the project from one state to another.\n\nThe delightful UX is already solved by [template.sh](template.sh) - progress with time-remaining, confirmation gates, cross-platform URL opening (including WSL), hidden secret entry, idempotent `.env` upserts, `gh secret`/`gh variable` writes, and a closing summary. **Your job is only to scope the procedure and author its...',
     commands: [
       'generate', 'run'
@@ -2298,6 +2369,7 @@ const SKILLS = [
     webAlt: 'Playwright',
     webScore: 9,
     repo: 'https://github.com/anomalyco/opencode/tree/main/skills/browse',
+    installed: true,
     readmeSummary: '## Capabilities\n\n1. **Navigate** - Go to URLs, wait for page load, handle redirects\n2. **Interact** - Click, type, select, hover, scroll\n3. **Extract** - Read page text, attributes, HTML structure\n4. **Assert** - Check element presence, visibility, content, state\n5. **Screenshot** - Full page, element, viewport captures\n6. **Form Testing** - Fill, submit, validate error states, check validation messages\n\nBest for: quick QA, dogfooding, form testing.',
     commands: [
       'navigate', 'interact', 'extract', 'assert', 'screenshot', 'form'
@@ -2315,12 +2387,13 @@ const SKILLS = [
   {
     name: 'setup-browser-cookies',
     cat: 'Browser/QA',
-    src: 'web',
+    src: 'local',
     score: 6,
     desc: 'Import Chrome cookies into headless browse for authenticated testing.',
     webAlt: 'Playwright storageState',
     webScore: 8,
-    repo: 'https://github.com/anomalyco/opencode',
+    repo: 'https://github.com/anomalyco/opencode/tree/main/skills/setup-browser-cookies',
+    installed: true,
     commands: [
       'import', 'pick'
     ],
@@ -2337,12 +2410,13 @@ const SKILLS = [
   {
     name: 'pair-agent',
     cat: 'Browser/QA',
-    src: 'web',
+    src: 'local',
     score: 7,
     desc: 'Pair remote AI agent with your browser: scoped tab, setup key.',
     webAlt: 'BrowserStack Live',
     webScore: 6,
-    repo: 'https://github.com/anomalyco/opencode',
+    repo: 'https://github.com/anomalyco/opencode/tree/main/skills/pair-agent',
+    installed: true,
     commands: [
       'pair', 'scoped'
     ],
@@ -2359,12 +2433,13 @@ const SKILLS = [
   {
     name: 'open-gstack-browser',
     cat: 'Browser/QA',
-    src: 'web',
+    src: 'local',
     score: 7,
     desc: 'Launch AI-controlled Chromium with sidebar extension, live activity feed.',
     webAlt: 'Playwright',
     webScore: 9,
-    repo: 'https://github.com/anomalyco/opencode',
+    repo: 'https://github.com/anomalyco/opencode/tree/main/skills/open-gstack-browser',
+    installed: true,
     commands: [
       'launch', 'feed'
     ],
@@ -2387,6 +2462,7 @@ const SKILLS = [
     webAlt: 'Playwright',
     webScore: 9,
     repo: 'https://github.com/anomalyco/opencode/tree/main/skills/agent-browser',
+    installed: true,
     readmeSummary: '## Features\n\n1. **Session Continuity** - Persistent browser session across commands\n2. **Accessibility Tree** - Snapshot-based element selection by accessible roles/names\n3. **15+ Command Types** - Navigate, click, type, select, hover, scroll, screenshot, extract, wait, assert, cookie, network\n4. **3 Browser Modes** - Headless, visible, cloud (remote)\n5. **Fast Execution** - ~100ms per command via CDP direct control\n\nBest for: browser automation, E2E testing, form filling, screenshots.',
     commands: [
       'navigate', 'click', 'type', 'select', 'hover', 'scroll', 'screenshot', 'extract', 'wait', 'assert', 'cookie', 'network'
@@ -2411,6 +2487,7 @@ const SKILLS = [
     webAlt: 'Artificial Analysis',
     webScore: 8,
     repo: 'https://github.com/anomalyco/opencode/tree/main/skills/benchmark-models',
+    installed: true,
     readmeSummary: '## Comparative Analysis\n\nRun side-by-side comparisons across models:\n\n1. **Quality** - Same prompt, compare output quality and correctness\n2. **Latency** - Time to first token, total generation time\n3. **Token Usage** - Input/output token counts, efficiency\n4. **Cost** - API cost per run, cost per quality point\n5. **Strengths** - Which model excels at which task type\n\nBest for: model selection, cost optimization.',
     commands: [
       'quality', 'latency', 'tokens', 'cost'
@@ -2455,6 +2532,7 @@ const SKILLS = [
     webAlt: 'N/A',
     webScore: 0,
     repo: 'https://github.com/anomalyco/opencode/tree/main/skills/caveman',
+    installed: true,
     readmeSummary: '## Mode\n\nIn caveman mode, communication is stripped to essentials:\n- No articles (a, an, the)\n- No pleasantries\n- No filler phrases\n- Technical accuracy preserved 100%\n- Direct commands and observations only\n\nBest for: token-conscious sessions, reducing API costs.',
     commands: [
       'compress', 'stripped'
@@ -2478,6 +2556,7 @@ const SKILLS = [
     webAlt: 'N/A (web search)',
     webScore: 0,
     repo: 'https://github.com/anomalyco/opencode/tree/main/skills/last30days',
+    installed: true,
     readmeSummary: '## Process\n\n1. Accept research topic\n2. Search across platforms: Reddit, X, YouTube, TikTok, Hacker News, GitHub\n3. Aggregate findings by sentiment, frequency, key themes\n4. Summarize with source links and representative quotes\n5. Identify trends and outliers\n\nBest for: market research, trend spotting.',
     commands: [
       'reddit', 'twitter', 'youtube', 'tiktok', 'hn', 'github'
@@ -2501,6 +2580,7 @@ const SKILLS = [
     webAlt: 'N/A (web search)',
     webScore: 0,
     repo: 'https://github.com/anomalyco/opencode/tree/main/skills/research',
+    installed: true,
     readmeSummary: 'Spin up a **background agent** to do the research, so you keep working while it reads.\n\nIts job:\n\n1. Investigate the question against **primary sources** - official docs, source code, specs, first-party APIs - not a secondary write-up of them. Follow every claim back to the source that owns it.\n2. Write the findings to a single Markdown file, citing each claim\'s source.\n3. Save it where the repo already keeps such notes; match the existing convention, and if there is none, put it somewhere sensible and say where.',
     commands: [
       'investigate', 'capture'
@@ -2524,6 +2604,7 @@ const SKILLS = [
     webAlt: 'Augment Code / Sourcegraph',
     webScore: 9,
     repo: 'https://github.com/anomalyco/opencode/tree/main/skills/understand',
+    installed: true,
     readmeSummary: '## Process\n\n1. **Index** - Scan the codebase, extract files, imports, exports, type definitions\n2. **Graph** - Build an interactive knowledge graph showing:\n   - Module/component relationships\n   - Import dependency chains\n   - Architecture layers\n   - Data flow paths\n3. **Query** - Answer questions about the codebase using the graph\n4. **Visualize** - Launch interactive web dashboard for exploration\n\nBest for: codebase onboarding, architecture discovery.',
     commands: [
       'index', 'graph', 'explore'
@@ -2727,6 +2808,7 @@ const SKILLS = [
     webAlt: 'FastMCP / MCP SDK',
     webScore: 7,
     repo: 'https://github.com/anomalyco/opencode/tree/main/skills/mcp-builder',
+    installed: true,
     readmeSummary: '## MCP Server Creation\n\n### Supported Languages\n- **Python** - FastMCP SDK\n- **TypeScript** - MCP SDK (npm)\n\n### Structure\n1. Define the tool\'s purpose and input schema\n2. Implement the tool handler with validation\n3. Register resources if needed\n4. Add error handling and logging\n5. Test with MCP inspector\n\n### Best Practices\n- Use typed inputs with clear descriptions\n- Handle errors gracefully with descriptive messages\n- Keep tool scope narrow and focused\n- Include usage examples in tool descriptions\n\nBest for: building MCP tools for LLMs.',
     commands: [
       'python', 'typescript'
@@ -2751,6 +2833,7 @@ const SKILLS = [
     webAlt: 'Excalidraw + Mermaid Live',
     webScore: 8,
     repo: 'https://github.com/anomalyco/opencode/tree/main/skills/diagram',
+    installed: true,
     readmeSummary: '## Process\n\n1. Accept English description of the diagram\n2. Generate Mermaid.js source code\n3. Render to SVG + PNG\n4. Generate Excalidraw-compatible source for editing\n5. Output all three formats\n\n### Supported Diagram Types\n- Flowcharts, sequence diagrams, class diagrams, ERD\n- Gantt, pie chart, git graph, mindmap\n- State diagrams, user journey, C4 model\n\nBest for: architecture diagrams, flowcharts, decision trees.',
     commands: [
       'mermaid', 'excalidraw', 'svg', 'png'
@@ -2775,6 +2858,7 @@ const SKILLS = [
     webAlt: 'Pandoc / WeasyPrint',
     webScore: 8,
     repo: 'https://github.com/anomalyco/opencode/tree/main/skills/make-pdf',
+    installed: true,
     readmeSummary: '## Process\n\n1. Accept Markdown input\n2. Apply formatting: margins, font sizing, page breaks, headers\n3. Add cover page with title/metadata\n4. Generate table of contents\n5. Apply DRAFT watermark if requested\n6. Output publication-quality PDF\n\n### Features\n- Page numbers and headers/footers\n- Multi-level TOC\n- Code syntax highlighting\n- Image embedding\n- Custom cover design\n\nBest for: document generation, report output.',
     commands: [
       'generate', 'watermark'
@@ -2799,6 +2883,7 @@ const SKILLS = [
     webAlt: 'Git worktree',
     webScore: 6,
     repo: 'https://github.com/anomalyco/opencode/tree/main/skills/freeze',
+    installed: true,
     readmeSummary: '## Usage\n\nRun `/freeze <directory>` to restrict all file edits to within the specified directory.\n\nThis prevents accidental modifications outside the target scope - useful for focused debugging, preventing scope creep during agent sessions.\n\nBest for: focused debugging, preventing scope creep.',
     commands: [
       'restrict'
@@ -2823,6 +2908,7 @@ const SKILLS = [
     webAlt: 'N/A',
     webScore: 0,
     repo: 'https://github.com/anomalyco/opencode/tree/main/skills/unfreeze',
+    installed: true,
     readmeSummary: '## Usage\n\nRun `/unfreeze` to clear any active `/freeze` restriction.\n\nThis releases the edit boundary set by `/freeze`, allowing edits to any directory again.\n\nBest for: unlocking edit scope after focused debugging.',
     commands: [
       'release'
@@ -2847,6 +2933,7 @@ const SKILLS = [
     webAlt: 'Datadog RUM / Sentry',
     webScore: 9,
     repo: 'https://github.com/anomalyco/opencode/tree/main/skills/canary',
+    installed: true,
     readmeSummary: '## Process\n\n1. Navigate to deployed site\n2. Run health checks on critical pages\n3. Monitor console for errors (500s, JS exceptions)\n4. Check performance regressions (load time, LCP)\n5. Verify key user flows\n6. Compare against pre-deploy baseline\n\nBest for: post-deploy verification.',
     commands: [
       'check', 'monitor', 'compare'
@@ -2864,12 +2951,13 @@ const SKILLS = [
   {
     name: 'setup-deploy',
     cat: 'DevOps',
-    src: 'web',
+    src: 'local',
     score: 6,
     desc: 'Configure deploy settings for /land-and-deploy: platform detection, health checks.',
     webAlt: 'Vercel / Netlify',
     webScore: 7,
-    repo: 'https://github.com/anomalyco/opencode',
+    repo: 'https://github.com/anomalyco/opencode/tree/main/skills/setup-deploy',
+    installed: true,
     commands: [
       'detect', 'configure'
     ],
@@ -2886,12 +2974,13 @@ const SKILLS = [
   {
     name: 'landing-report',
     cat: 'DevOps',
-    src: 'web',
+    src: 'local',
     score: 6,
     desc: 'Queue dashboard: VERSION slots, open PRs, sibling workspace WIP.',
     webAlt: 'GitHub Projects',
     webScore: 7,
-    repo: 'https://github.com/anomalyco/opencode',
+    repo: 'https://github.com/anomalyco/opencode/tree/main/skills/landing-report',
+    installed: true,
     commands: [
       'queue', 'status'
     ],
@@ -2908,12 +2997,13 @@ const SKILLS = [
   {
     name: 'sync-gbrain',
     cat: 'DevOps',
-    src: 'web',
+    src: 'local',
     score: 6,
     desc: 'Keep gbrain current with repo code and agent search guidance.',
     webAlt: 'Sourcegraph Cody',
     webScore: 8,
-    repo: 'https://github.com/anomalyco/opencode',
+    repo: 'https://github.com/anomalyco/opencode/tree/main/skills/sync-gbrain',
+    installed: true,
     commands: [
       'sync', 'register'
     ],
@@ -2930,12 +3020,13 @@ const SKILLS = [
   {
     name: 'setup-gbrain',
     cat: 'DevOps',
-    src: 'web',
+    src: 'local',
     score: 6,
     desc: 'Set up gbrain for this coding agent: install CLI, init PGLite/Supabase brain, register MCP, capture trust policy.',
     webAlt: 'Sourcegraph Cody',
     webScore: 8,
-    repo: 'https://github.com/anomalyco/opencode',
+    repo: 'https://github.com/anomalyco/opencode/tree/main/skills/setup-gbrain',
+    installed: true,
     commands: [
       'install', 'init', 'register'
     ],
@@ -2959,6 +3050,7 @@ const SKILLS = [
     webAlt: 'GitHub Actions + Release Please',
     webScore: 8,
     repo: 'https://github.com/anomalyco/opencode/tree/main/skills/ship',
+    installed: true,
     readmeSummary: '## Workflow\n\n1. **Verify** - Run tests, check merge base is clean\n2. **Diff Review** - Inspect the full diff for unintended changes\n3. **VERSION Bump** - Update version following semver (conventional commits)\n4. **CHANGELOG** - Generate release notes from commit messages\n5. **Commit** - Create a structured commit\n6. **Push + PR** - Push branch, open PR with generated description\n\nBest for: structured release workflow.',
     commands: [
       'verify', 'diff', 'version', 'changelog', 'commit', 'push', 'pr'
@@ -2983,6 +3075,7 @@ const SKILLS = [
     webAlt: 'Vercel / Railway auto-deploy',
     webScore: 8,
     repo: 'https://github.com/anomalyco/opencode/tree/main/skills/land-and-deploy',
+    installed: true,
     readmeSummary: '## Workflow\n\n1. **Land** - Merge the approved PR\n2. **Deploy** - Trigger deployment pipeline (platform auto-detection)\n3. **Verify** - Run canary health checks on deployed version\n4. **Monitor** - Watch for post-deploy errors and performance regression\n\nBest for: production deployment with verification.',
     commands: [
       'land', 'deploy', 'verify', 'monitor'
@@ -3006,6 +3099,7 @@ const SKILLS = [
     webAlt: 'N/A',
     webScore: 0,
     repo: 'https://github.com/anomalyco/opencode/tree/main/skills/ai-session-handoff',
+    installed: true,
     readmeSummary: '## Process\n\n1. **Audit** - Review the current session\'s trajectory: what was done, what was discovered, what changed\n2. **Git State** - Capture diff, untracked files, branch, recent commits\n3. **Decisions** - Summarize key decisions made and their rationale\n4. **Remaining Work** - List unfinished tasks in priority order\n5. **Handoff Doc** - Produce a compact plan that allows zero-context-loss continuation\n\nBest for: long session continuation, complex multi-session work.',
     commands: [
       'audit', 'capture', 'handoff'
@@ -3029,6 +3123,7 @@ const SKILLS = [
     webAlt: 'N/A',
     webScore: 0,
     repo: 'https://github.com/anomalyco/opencode/tree/main/skills/handoff',
+    installed: true,
     readmeSummary: 'Write a handoff document summarising the current conversation so a fresh agent can continue the work. Save to the temporary directory of the user\'s OS - not the current workspace.\n\nInclude a "suggested skills" section in the document, which suggests skills that the agent should invoke.\n\nDo not duplicate content already captured in other artifacts (specs, plans, ADRs, issues, commits, diffs). Reference them by path or URL instead.\n\nRedact any sensitive information, such as API keys, passwords, or personally identifiable information.\n\nIf the user passed arguments, treat them as a description of what the next session will focus on and tailor the doc accordingly.',
     commands: [
       'summarize', 'save'
@@ -3053,6 +3148,7 @@ const SKILLS = [
     webAlt: 'N/A',
     webScore: 0,
     repo: 'https://github.com/anomalyco/opencode/tree/main/skills/context-save',
+    installed: true,
     readmeSummary: '## Usage\n\nRun `/context-save` to snapshot:\n- Current git state (branch, diff, untracked files)\n- Key decisions made during the session\n- Remaining work items\n- Open questions or blockers\n\nThis produces a save file that can be restored with `/context-restore`.\n\nBest for: mid-session checkpointing.',
     commands: [
       'save', 'checkpoint'
@@ -3077,6 +3173,7 @@ const SKILLS = [
     webAlt: 'N/A',
     webScore: 0,
     repo: 'https://github.com/anomalyco/opencode/tree/main/skills/context-restore',
+    installed: true,
     readmeSummary: '## Usage\n\nRun `/context-restore` to load a previously saved context:\n- Restore git state awareness\n- Re-load key decisions and rationale\n- View remaining work items\n- Resume from where the last session left off\n\nBest for: resuming interrupted work.',
     commands: [
       'restore', 'resume'
@@ -3100,6 +3197,7 @@ const SKILLS = [
     webAlt: 'N/A',
     webScore: 0,
     repo: 'https://github.com/anomalyco/opencode/tree/main/skills/skill-creator',
+    installed: true,
     readmeSummary: '## Full Skill Lifecycle\n\n1. **Create** - Scaffold a new skill with SKILL.md, directory structure, and metadata\n2. **Modify** - Edit existing skills to refine behavior, add detail\n3. **Evaluate** - Run test cases against the skill to verify it triggers correctly and produces the right output\n4. **Benchmark** - Compare skill variants for accuracy and completeness\n5. **Optimize Triggering** - Improve the name/description/frontmatter to ensure AI selects the right skill\n\nBest for: building new skills.',
     commands: [
       'create', 'modify', 'evaluate', 'benchmark'
@@ -3117,12 +3215,13 @@ const SKILLS = [
   {
     name: 'write-a-skill',
     cat: 'Meta',
-    src: 'web',
+    src: 'local',
     score: 6,
     desc: 'Create new agent skills with proper structure and progressive disclosure.',
     webAlt: 'N/A',
     webScore: 0,
-    repo: 'https://github.com/anomalyco/opencode',
+    repo: 'https://github.com/anomalyco/opencode/tree/main/skills/write-a-skill',
+    installed: true,
     commands: [
       'scaffold', 'bundle'
     ],
@@ -3139,12 +3238,13 @@ const SKILLS = [
   {
     name: 'gstack',
     cat: 'Meta',
-    src: 'web',
+    src: 'local',
     score: 6,
     desc: 'Router for gstack suite: sends requests to right skill (planning, review, QA, etc.).',
     webAlt: 'N/A',
     webScore: 0,
-    repo: 'https://github.com/anomalyco/opencode',
+    repo: 'https://github.com/anomalyco/opencode/tree/main/skills/gstack',
+    installed: true,
     commands: [
       'route'
     ],
@@ -3161,12 +3261,13 @@ const SKILLS = [
   {
     name: 'learn',
     cat: 'Meta',
-    src: 'web',
+    src: 'local',
     score: 6,
     desc: 'Manage project learnings: review, search, prune, export cross-session.',
     webAlt: 'N/A',
     webScore: 0,
-    repo: 'https://github.com/anomalyco/opencode',
+    repo: 'https://github.com/anomalyco/opencode/tree/main/skills/learn',
+    installed: true,
     commands: [
       'review', 'search', 'prune', 'export'
     ],
@@ -3183,12 +3284,13 @@ const SKILLS = [
   {
     name: 'find-skills',
     cat: 'Meta',
-    src: 'web',
+    src: 'local',
     score: 5,
     desc: 'Discover and install agent skills for specific capabilities.',
     webAlt: 'N/A',
     webScore: 0,
-    repo: 'https://github.com/anomalyco/opencode',
+    repo: 'https://github.com/anomalyco/opencode/tree/main/skills/find-skills',
+    installed: true,
     commands: [
       'discover', 'install'
     ],
@@ -3205,12 +3307,13 @@ const SKILLS = [
   {
     name: 'opencode-agents-reformatter',
     cat: 'Meta',
-    src: 'web',
+    src: 'local',
     score: 6,
     desc: 'Reformat Claude Code rule files into opencode-compatible format. Split AGENTS.md.',
     webAlt: 'N/A',
     webScore: 0,
-    repo: 'https://github.com/anomalyco/opencode',
+    repo: 'https://github.com/anomalyco/opencode/tree/main/skills/opencode-agents-reformatter',
+    installed: true,
     commands: [
       'reformat', 'split'
     ],
@@ -3234,6 +3337,7 @@ const SKILLS = [
     webAlt: 'N/A',
     webScore: 0,
     repo: 'https://github.com/anomalyco/opencode/tree/main/skills/skillify',
+    installed: true,
     readmeSummary: '## Process\n\n1. **Run Scrape** - Execute a scrape using browse or scrape skill\n2. **Verify** - Confirm the data extraction is correct and complete\n3. **Codify** - Transform the ad-hoc scrape into a repeatable browser-skill\n4. **Persist** - Save as a permanent skill for ~200ms future calls\n\nBest for: persisting scraped data flows.',
     commands: [
       'codify', 'persist'
@@ -3251,12 +3355,13 @@ const SKILLS = [
   {
     name: 'gstack-upgrade',
     cat: 'Meta',
-    src: 'web',
+    src: 'local',
     score: 5,
     desc: 'Upgrade gstack to the latest version: detects global vs vendored install, shows changelog.',
     webAlt: 'npm update',
     webScore: 5,
-    repo: 'https://github.com/anomalyco/opencode',
+    repo: 'https://github.com/anomalyco/opencode/tree/main/skills/gstack-upgrade',
+    installed: true,
     commands: [
       'detect', 'upgrade'
     ],
@@ -3323,6 +3428,7 @@ const SKILLS = [
     webAlt: 'N/A',
     webScore: 0,
     repo: 'https://github.com/anomalyco/opencode/tree/main/skills/chief-of-staff',
+    installed: true,
     readmeSummary: 'You are a chief of staff, co-ordinating subagents and schedules to pursue a long-running goal. All work happens in background subagents; communicate through context pointers (research notes, commits), never duplicated content. Track tactical (immediate task) and strategic (improve the next task) work simultaneously.',
     commands: [
       'coordinate', 'schedule', 'subagents'
@@ -3346,6 +3452,7 @@ const SKILLS = [
     webAlt: 'N/A',
     webScore: 0,
     repo: 'https://github.com/anomalyco/opencode/tree/main/skills/implement-spec',
+    installed: true,
     readmeSummary: 'The tickets form a task graph with blocking relationships, so there is always a frontier of ready tickets. Implementer subagents each take one ticket on its own worktree/branch, build with tdd, and merge onto the integration branch. Open a draft PR once commits exist.',
     commands: [
       'frontier', 'worktree', 'integrate', 'tdd'
@@ -3369,6 +3476,7 @@ const SKILLS = [
     webAlt: 'GitHub PR templates',
     webScore: 5,
     repo: 'https://github.com/anomalyco/opencode/tree/main/skills/pr',
+    installed: true,
     readmeSummary: 'Write the PR body as Summary (diagram, diff-sketch or tree), Evidence (before/after screenshots or test runs), and Merge Danger (one-way vs two-way door plus one-word blast radius). Template only, no automation.',
     commands: [
       'summary', 'evidence', 'merge-danger'
@@ -3392,6 +3500,7 @@ const SKILLS = [
     webAlt: 'N/A',
     webScore: 0,
     repo: 'https://github.com/anomalyco/opencode/tree/main/skills/wait-what',
+    installed: true,
     readmeSummary: 'That last message did not land: re-pitch it with a little context, in ASD-STE100 Simplified Technical English, using the ubiquitous language from GLOSSARY.md (follow GLOSSARY-MAP.md when several exist).',
     commands: [
       're-pitch'
@@ -3415,6 +3524,7 @@ const SKILLS = [
     webAlt: 'N/A',
     webScore: 0,
     repo: 'https://github.com/anomalyco/opencode/tree/main/skills/writing-for-agents',
+    installed: true,
     readmeSummary: 'A context pointer names out-of-context material and encodes when to reach it; its wording decides triggering reliability. Budget two loads: context load (always-loaded tokens every turn) and cognitive load (the human as index). Consult SKILL-MECHANICS.md when the document is a skill.',
     commands: [
       'pointer', 'context-load', 'prune'
@@ -3438,6 +3548,7 @@ const SKILLS = [
     webAlt: 'N/A',
     webScore: 0,
     repo: 'https://github.com/anomalyco/opencode/tree/main/skills/session-retro',
+    installed: true,
     readmeSummary: 'Look at the session through navigation (hidden dependencies, pointer opportunities), automated checks (could lint/type/tests have caught it, is a guardrail missing), coding standards (mechanical violations get deterministic checks, judgement calls go to review), steering-file bloat, tool economy and information access. Present candidates ordered by severity.',
     commands: [
       'navigate', 'guardrail', 'standards'
@@ -3450,6 +3561,54 @@ const SKILLS = [
       strengths: 'Environment-focused findings, severity-ordered candidates',
       weaknesses: 'Needs writing-for-agents style guide for output polish',
       best: 'Post-session environment improvement',
+    },
+  },
+  {
+    name: 'playwright',
+    cat: 'Browser/QA',
+    src: 'local',
+    score: 7,
+    desc: 'CLI-first terminal browser automation via playwright-cli (or bundled wrapper): navigation, form filling, snapshots, screenshots, data extraction, UI-flow debugging. Not the test runner.',
+    webAlt: 'Playwright test runner',
+    webScore: 8,
+    repo: 'https://github.com/anomalyco/opencode/tree/main/skills/playwright',
+    installed: true,
+    readmeSummary: 'Drive a real browser from the terminal using playwright-cli, preferring the bundled wrapper so it works without a global install. Check npx availability first, snapshot and select elements, screenshot liberally. Do not pivot to @playwright/test unless the user explicitly asks for test files.',
+    commands: [
+      'navigate', 'snapshot', 'screenshot', 'extract'
+    ],
+    detail: {
+      langs: 'JS/TS (CLI)',
+      ides: 'Terminal',
+      cost: 'Free (Apache 2.0)',
+      speed: 'Fast',
+      strengths: 'CLI-first, no global install needed via wrapper, snapshot refs',
+      weaknesses: 'Terminal-only, single browser session',
+      best: 'Terminal browser automation, UI-flow debugging',
+    },
+  },
+  {
+    name: 'lighthouse-ci',
+    cat: 'Performance',
+    src: 'local',
+    score: 7,
+    desc: 'Lighthouse skill (frontmatter-less, loaded by directory name): run performance, accessibility, SEO and best-practice audits in CI with budgets and regression enforcement.',
+    webAlt: 'WebPageTest',
+    webScore: 7,
+    repo: 'https://github.com/anomalyco/opencode/tree/main/skills/lighthouse-ci',
+    installed: true,
+    readmeSummary: 'Install @lhci/cli, run lhci autorun against a served URL with filesystem upload, and enforce budgets plus assertions from .lighthouserc.js so CI fails on regressions. Note: this SKILL.md has no frontmatter block.',
+    commands: [
+      'autorun', 'budgets', 'assert'
+    ],
+    detail: {
+      langs: 'JS/TS (CLI)',
+      ides: 'CI, Terminal',
+      cost: 'Free (Apache 2.0)',
+      speed: 'Medium (audit run)',
+      strengths: 'CI-native budgets, upload targets, trend tracking',
+      weaknesses: 'Single-page audits, needs a served URL',
+      best: 'Performance regression gating in CI',
     },
   },
 ];
