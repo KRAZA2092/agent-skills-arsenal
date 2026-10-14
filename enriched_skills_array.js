@@ -1,3 +1,4 @@
+// eslint-disable-next-line no-unused-vars -- standalone data module mirrored into index.html
 const SKILLS = [
   {
     name: 'investigate',
