@@ -1700,6 +1700,30 @@
     },
   },
   {
+    name: 'reverse-engineer-anything',
+    cat: 'Reverse Engineering',
+    src: 'local',
+    score: 9,
+    desc: 'REA: reverse engineer native binaries, Electron/JS apps, .NET, APKs, firmware, and websites with evidence-backed MCP/CLI tools.',
+    webAlt: 'Ghidra / IDA Pro',
+    webScore: 8,
+    repo: 'https://github.com/morluto/rea',
+    installed: true,
+    readmeSummary: '## Workflow\n\n1. **Route the target** - pick the right REA tool for the supplied artifact: native binary, ASAR/JavaScript tree, .NET assembly, APK, firmware, browser page, or capture.\n2. **Work summary-first** - start with overviews and retained Evidence IDs, then drill into focused follow-ups.\n3. **Plan broader investigations** - trace features across modules, reuse prior evidence, and keep a finding ledger with confidence and unknowns.\n4. **Finish with evidence** - separate observations, inferences, and unknowns; tie conclusions to Evidence IDs.\n\nNative analysis uses an existing Hopper, Ghidra, or IDA install. Static JavaScript/.NET inspection needs no native engine. The skill supplies instructions only; `npx rea-agents setup` registers the MCP server.\n\nBest for: decompilation, binary/app analysis, feature reconstruction.',
+    commands: [
+      'analyze', 'decompile', 'trace', 'inspect', 'recover'
+    ],
+    detail: {
+      langs: 'Native, JS/Electron, .NET, APK, WASM, firmware',
+      ides: 'MCP, CLI',
+      cost: 'Free (MIT) + optional paid engines',
+      speed: 'Medium (engine startup)',
+      strengths: 'Evidence-backed results, broad target coverage, local analysis, MCP + CLI',
+      weaknesses: 'Native analysis needs Hopper/Ghidra/IDA, setup required',
+      best: 'Decompilation, feature reconstruction, binary/app analysis',
+    },
+  },
+  {
     name: 'benchmark',
     cat: 'Performance',
     src: 'local',
@@ -2369,6 +2393,30 @@
       strengths: '100+ rules, ARIA/focus/forms/i18n/dark mode/touch, VS Code clickable output',
       weaknesses: 'Vercel-flavored (some Next.js bias), needs manual file selection',
       best: 'UI/UX audits, accessibility checks, design system compliance',
+    },
+  },
+  {
+    name: 'diagram-design',
+    cat: 'Design',
+    src: 'local',
+    score: 9,
+    desc: 'Editorial diagrams as one self-contained HTML + inline SVG: 45 types, brand onboarding, draw.io/Mermaid/Excalidraw import, SVG/PNG export.',
+    webAlt: 'Excalidraw / draw.io',
+    webScore: 8,
+    repo: 'https://github.com/cathrynlavery/diagram-design',
+    installed: true,
+    readmeSummary: '## Diagram Design\n\n- 45 diagram types: architecture, flowchart, sequence, ER, timeline, swimlane, quadrant, Sankey, Wardley, Gantt, UML, and more\n- One self-contained HTML file with inline SVG; no build step, shadows, or Mermaid slop\n- Brand onboarding pulls palette and fonts from a website, with WCAG AA contrast checks\n- Imports and redraws .drawio, Mermaid, and .excalidraw sources\n- Export dials: format (HTML/SVG/PNG), size, detail, audience\n- Optional accessible motion patterns; static by default\n\nBest for: publishable architecture, flow, and data diagrams.',
+    commands: [
+      'diagram', 'onboard', 'import', 'export'
+    ],
+    detail: {
+      langs: 'HTML, SVG',
+      ides: 'Claude Code, Codex, Cursor, OpenCode',
+      cost: 'Free (MIT)',
+      speed: 'Medium',
+      strengths: '45 diagram types, brand-matched palette/fonts, self-contained HTML/SVG, import from draw.io/Mermaid/Excalidraw',
+      weaknesses: 'Not an editable source format; layout can vary between runs',
+      best: 'Publishable architecture, flow and data diagrams',
     },
   },
   {
@@ -4177,6 +4225,7 @@
     desc: 'Open-source framework for turning HTML, CSS, media, and seekable animations into deterministic MP4 videos. Built for AI agents.',
     url: 'https://github.com/heygen-com/hyperframes',
     repo: 'https://github.com/anomalyco/opencode/tree/main/skills/HyperFrames',
+    installed: true,
     readmeSummary: '## Overview\n\nHyperFrames (by HeyGen) turns HTML compositions into rendered video. Author a scene as HTML/CSS/JS, and HyperFrames plays it through a headless browser and encodes to MP4. Deterministic, frame-by-frame rendering.\n\n## Quick Start\n\n```bash\nnpx skills add heygen-com/hyperframes   # Install agent skills\nnpx hyperframes init my-video           # Create a project\nnpx hyperframes preview                 # Live preview in browser\nnpx hyperframes render --output out.mp4 # Render to MP4\n```\n\n## Key Skills (via `npx skills add`)\n\n| Skill | Purpose |\n|---|---|\n| `/hyperframes` | Entry skill - routes "make me a video" to the right workflow |\n| `/hyperframes-core` | Composition contract - HTML structure, data-* attributes, clips, tracks |\n| `/hyperframes-animation` | GSAP/Lottie/Three.js/An...',
     commands: [
       'render', 'compose', 'animate'
@@ -5270,13 +5319,13 @@
 
       // ========= CATEGORIES =========
       const CAT_ORDER = [
-        'Debugging', 'Code Review', 'Testing', 'Security', 'Performance',
+        'Debugging', 'Code Review', 'Testing', 'Security', 'Reverse Engineering', 'Performance',
         'Design', 'UI/UX', 'Project Planning', 'Code Generation', 'Documentation',
         'Data Processing', 'Automation', 'Browser/QA', 'AI/LLM', 'Research',
         'Architecture & Design', 'APIs', 'Utility', 'DevOps', 'Deployment', 'Video', 'iOS', 'Meta',
       ]
       const CAT_ICONS = {
-        Debugging:'\uD83D\uDD0D','Code Review':'\uD83D\uDC40',Testing:'\u2705',Security:'\uD83D\uDD12',
+        Debugging:'\uD83D\uDD0D','Code Review':'\uD83D\uDC40',Testing:'\u2705',Security:'\uD83D\uDD12','Reverse Engineering':'\uD83D\uDD2C',
         Performance:'\u26A1',Design:'\uD83C\uDFA8','UI/UX':'\uD83D\uDD8C\uFE0F',
         'Project Planning':'\uD83D\uDCCA','Code Generation':'\u2328\uFE0F',Documentation:'\uD83D\uDCC4',
         'Data Processing':'\uD83D\uDDC2\uFE0F',Automation:'\u2699\uFE0F','Browser/QA':'\uD83C\uDF10',
